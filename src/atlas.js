@@ -30,9 +30,9 @@ function makeTerrain(world) {
   surface.rotateX(-Math.PI / 2);
   const positions = surface.attributes.position;
   const colors = [];
-  const valley = new Color('#758ab5');
-  const grass = new Color('#c2d1ee');
-  const summit = new Color('#f2f6ff');
+  const valley = new Color('#6a6966');
+  const grass = new Color('#c5c3be');
+  const summit = new Color('#f9f9f7');
   const shade = new Color();
 
   for (let index = 0; index < positions.count; index++) {
@@ -68,12 +68,12 @@ function makeTerrain(world) {
     }
   }
   const lines = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(contours, 3));
-  world.add(new LineSegments(lines, new LineBasicMaterial({ color: '#435e92', transparent: true, opacity: 0.28 })));
+  world.add(new LineSegments(lines, new LineBasicMaterial({ color: '#33322e', transparent: true, opacity: 0.28 })));
 
   const bands = [
-    [0.27, 0.057, '#9baecd'], [0.075, -0.115, '#ebf1ff'],
-    [0.10, -0.203, '#91a4c8'], [0.10, -0.303, '#738ab6'],
-    [0.17, -0.438, '#5e76a6'], [0.055, -0.55, '#a8bcdf'],
+    [0.27, 0.057, '#898982'], [0.075, -0.115, '#eee'],
+    [0.10, -0.203, '#84837f'], [0.10, -0.303, '#74736e'],
+    [0.17, -0.438, '#51514c'], [0.055, -0.55, '#a8a7a3'],
   ];
   for (const [thickness, y, color] of bands) {
     const layer = new Mesh(new BoxGeometry(width, thickness, depth), new MeshStandardMaterial({ color, roughness: 1 }));
@@ -95,7 +95,7 @@ function makeRoutes(world) {
       coordinates.push(new Vector3(a, heightAt(a, b) + 0.04, b));
     }
     const route = new Line(new BufferGeometry().setFromPoints(coordinates),
-      new LineDashedMaterial({ color: '#2759d1', dashSize: 0.095, gapSize: 0.065, transparent: true, opacity: 0.94 }));
+      new LineDashedMaterial({ color: '#e63224', dashSize: 0.095, gapSize: 0.065, transparent: true, opacity: 0.94 }));
     route.computeLineDistances();
     world.add(route);
   }
@@ -122,9 +122,9 @@ export function createAtlas(stage) {
   scene.add(world);
   makeTerrain(world);
   const points = makeRoutes(world);
-  scene.add(new AmbientLight('#f7faff', 0.27));
-  scene.add(new HemisphereLight('#f6faff', '#6075ad', 2.0));
-  const sun = new DirectionalLight('#fbfdff', 2.1);
+  scene.add(new AmbientLight('#fafafa', 0.27));
+  scene.add(new HemisphereLight('#f8f8f7', '#777770', 2.0));
+  const sun = new DirectionalLight('#fff', 2.1);
   sun.position.set(-7, 10, -3);
   scene.add(sun);
 
@@ -157,6 +157,7 @@ export function createAtlas(stage) {
     );
     camera.lookAt(lookAt);
     renderer.render(scene, camera);
+    stage.style.setProperty('--compass', `${angle}rad`);
 
     pins.forEach((pin, index) => {
       projected.copy(points[index]).project(camera);
@@ -164,7 +165,7 @@ export function createAtlas(stage) {
       const y = (-projected.y * 0.5 + 0.5) * viewHeight;
       pin.style.setProperty('--pin-x', `${x}px`);
       pin.style.setProperty('--pin-y', `${y}px`);
-      pin.classList.toggle('pin-flip', x > viewWidth * 0.79);
+      pin.classList.toggle('pin-flip', x > viewWidth - pin.offsetWidth);
     });
 
     if (Math.abs(targetAngle - angle) + Math.abs(targetElevation - elevation) > 0.001) requestRender();

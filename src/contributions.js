@@ -28,7 +28,7 @@ export const contributions = [
     steps: [
       ['Map loading', 'Parsing allocated more than it needed to, and the object-bounds API needed consistent behavior.'],
       ['Parsing and bounds', 'I cut parsing allocations, aligned the object-bounds API, and added UV helpers.'],
-      ['Up to 27% faster', 'Median map load time improved by up to 27%, according to the measurements listed in my résumé.'],
+      ['Up to 27% faster', 'The changes reduced median map load time by up to 27%.'],
     ],
   },
   {
@@ -48,7 +48,7 @@ export const contributions = [
     steps: [
       ['Missing FX rates', 'When an exchange rate was unavailable, pricing needed to retain the listing’s native currency. Sub-satoshi rates also needed special handling.'],
       ['Currency and search', 'I kept native currency when rates were missing, corrected sub-satoshi conversion, and contributed NIP-19 search support.'],
-      ['Corrected conversion', 'One résumé example is a 50,000 KRW listing converting to 35,714 satoshis. Two pull requests were merged.'],
+      ['Corrected conversion', 'A listing priced at 50,000 KRW converted to 35,714 satoshis. Two pull requests were merged.'],
     ],
   },
   {

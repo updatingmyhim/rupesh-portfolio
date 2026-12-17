@@ -1,6 +1,12 @@
-# Rupesh Kumar V S — Engineering Atlas
+# Rupesh Kumar V S — Portfolio
 
-A portfolio built from Rupesh’s résumé. The home page includes a procedural Three.js terrain with links to projects, professional experience, open-source contributions, education, and research. Open-source contributions have interactive three-step walkthroughs with manual stepping and optional playback.
+[Live portfolio](https://updatingmyhim.github.io/rupesh-portfolio/)
+
+The portfolio presents six software projects, four roles and contributions to 15 open-source organizations. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
+
+Each organization has a three-step walkthrough with optional playback and links to upstream projects. The 3D map uses Three.js and loads on demand.
+
+The `main` branch holds the source. GitHub Pages serves the compiled contents of `dist/` from the root of `gh-pages` with a `.nojekyll` file. Rebuild and publish that branch after changing the source.
 
 ## Run locally
 
@@ -18,6 +24,7 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 - `src/content.js` contains project details, experience, and skills.
 - `src/contributions.js` contains the résumé-based contribution walkthroughs and upstream links.
 - `index.html` contains the introduction, education, research, and contact links.
+- `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/atlas.js` defines the terrain geometry, trails, and map pins.
 - `public/rupesh-kumar-resume.pdf` is the web copy of the résumé with the phone number removed.
 

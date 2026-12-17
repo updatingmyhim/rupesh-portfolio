@@ -8,12 +8,16 @@ const logoPath = (id) => `${import.meta.env.BASE_URL}brands/${id === 'layer5' ? 
 export function mountWalkthrough(root) {
   root.innerHTML = `
     <nav class="contribution-picker" aria-label="Open-source organizations">
-      ${contributions.map((entry, index) => `
+      ${contributions
+        .map(
+          (entry, index) => `
         <button class="org-option" type="button" data-org="${index}" aria-pressed="false" aria-controls="walkthrough-player">
           <img src="${logoPath(entry.id)}" alt="" width="32" height="32" loading="lazy" decoding="async">
           <span>${entry.name}</span>
         </button>
-      `).join('')}
+      `,
+        )
+        .join('')}
     </nav>
     <section class="walkthrough-player" id="walkthrough-player" aria-labelledby="walkthrough-title">
       <header class="walkthrough-header">
@@ -58,23 +62,30 @@ export function mountWalkthrough(root) {
   let scene = 0;
   let timer = null;
   let playing = false;
+  let elapsed = 0;
+  let started;
+  panel.style.setProperty('--scene-duration', sceneDuration + 'ms');
 
   function updatePlayback(active) {
+    if (playing && !active) elapsed = Math.min(sceneDuration, performance.now() - started + elapsed);
     playing = active;
     clearTimeout(timer);
     play.classList.toggle('playing', active);
     play.querySelector('.play-label').textContent = active ? 'Pause' : 'Play';
     panel.classList.toggle('playing', active);
     if (active) {
+      panel.style.setProperty('--elapsed', -elapsed + 'ms');
+      started = performance.now();
       timer = setTimeout(() => {
         if (scene === sceneNames.length - 1) updatePlayback(false);
         else showScene(scene + 1);
-      }, sceneDuration);
+      }, sceneDuration - elapsed);
     }
   }
 
   function showScene(index) {
     scene = index;
+    elapsed = 0;
     const entry = contributions[org];
     const [title, description] = entry.steps[index];
     stage.dataset.step = index;
@@ -82,16 +93,26 @@ export function mountWalkthrough(root) {
     copy.querySelector('.scene-title').textContent = title;
     copy.querySelector('.scene-description').textContent = description;
     const diagram = stage.querySelector('.scene-diagram');
-    diagram.innerHTML = entry.steps.map(([label], step) => `
+    diagram.innerHTML = entry.steps
+      .map(
+        ([label], step) => `
       <li class="${step === index ? 'current' : ''}">
         <span class="diagram-mark"></span><div><span class="micro">${sceneNames[step]}</span><strong>${label}</strong></div>
-      </li>`).join('');
+      </li>`,
+      )
+      .join('');
     stepButtons.forEach((button, step) => button.setAttribute('aria-pressed', String(step === index)));
     previous.disabled = index === 0;
     next.disabled = index === sceneNames.length - 1;
     if (typeof copy.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       copy.getAnimations().forEach((animation) => animation.cancel());
-      copy.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 280, easing: 'ease-out' });
+      copy.animate(
+        [
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 280, easing: 'ease-out' },
+      );
     }
     updatePlayback(playing);
   }
@@ -108,7 +129,10 @@ export function mountWalkthrough(root) {
     panel.querySelector('.merge-count').textContent = entry.kind;
     const sources = panel.querySelector('.walkthrough-sources');
     sources.replaceChildren();
-    for (const [url, label] of [[entry.source, entry.sourceLabel ?? 'Upstream repository'], [entry.extraSource, entry.extraLabel]]) {
+    for (const [url, label] of [
+      [entry.source, entry.sourceLabel ?? 'Upstream repository'],
+      [entry.extraSource, entry.extraLabel],
+    ]) {
       if (!url) continue;
       const link = document.createElement('a');
       link.href = url;
@@ -130,7 +154,7 @@ export function mountWalkthrough(root) {
   previous.addEventListener('click', () => selectScene(scene - 1));
   next.addEventListener('click', () => selectScene(scene + 1));
   play.addEventListener('click', () => {
-    if (!playing && scene === sceneNames.length - 1) showScene(0);
+    if (!playing && elapsed >= sceneDuration) showScene(0);
     updatePlayback(!playing);
   });
 

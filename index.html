@@ -1,51 +1,261 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Rupesh Kumar V S builds full-stack systems, contributes to open source, and studies computer science engineering in Chennai, India. Explore his engineering portfolio.">
-  <meta property="og:title" content="Rupesh Kumar V S — Engineering Atlas">
-  <meta property="og:description" content="Projects, open source, and experience across full-stack engineering, AI and Web3.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Rupesh Kumar V S — Engineering Atlas</title>
-  <script type="module" src="/src/main.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#work">Skip to selected work</a>
-  <header class="header wrap" id="top">
-    <a class="wordmark" href="#top" aria-label="Rupesh Kumar V S, home"><span class="monogram">RK</span><span>Rupesh Kumar V S</span></a>
-    <nav aria-label="Primary">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#open-source">Open source</a><a href="#about">About</a>
-    </nav>
-    <a class="header-contact" href="#contact">Get in touch</a>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Rupesh Kumar V S builds full-stack systems, contributes to open source, and studies computer science engineering in Chennai, India. Explore his engineering portfolio."
+    />
+    <meta property="og:title" content="Rupesh Kumar V S — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Projects, open source, and experience across full-stack engineering, AI and Web3."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preload" as="image" href="/summit.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin />
+    <meta property="og:image" content="https://updatingmyhim.github.io/rupesh-portfolio/summit.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Rupesh Kumar V S — Software Engineer</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#work">Skip to selected work</a>
+    <header class="header wrap" id="top">
+      <a class="wordmark" href="#top" aria-label="Rupesh Kumar V S, home">RK<span>.</span></a>
+      <nav aria-label="Primary" id="primary">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#open-source">Open source</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-contact" href="#contact"><i data-lucide="mail"></i>Get in touch</a>
+      <button
+        class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-controls="primary"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu"></i><i data-lucide="x"></i>
+      </button>
+    </header>
 
-  <main>
-    <section class="hero wrap" aria-labelledby="intro">
-      <div class="intro">
-        <p class="micro intro-label"><span></span> Engineering portfolio</p>
-        <h1 id="intro">Rupesh<br>Kumar <em>V S</em></h1>
-        <p class="lead">I build software for systems where getting it right matters.</p>
-        <p class="intro-detail">Computer science engineering student in Chennai, working across full-stack software, AI, and Web3.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#work">Explore my work</a>
-          <a class="quiet-link" href="./rupesh-kumar-resume.pdf" target="_blank" rel="noopener">Résumé <span class="file-type">PDF</span></a>
+    <main>
+      <section class="hero" aria-labelledby="intro">
+        <div class="landscape" aria-hidden="true">
+          <img src="/summit.webp" alt="" width="1774" height="887" fetchpriority="high" />
+        </div>
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <p class="location">
+              <span class="signal"></span>Chennai, India <span class="separator"></span
+              ><time id="local-time"></time>
+            </p>
+            <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
+            <p class="lead">Software engineer &amp; open&#8209;source contributor.</p>
+            <p class="intro-detail">I build AI agents, developer tools, and real-time systems.</p>
+            <div class="hero-actions">
+              <button class="button primary" id="start-reel" aria-haspopup="dialog">
+                <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
+              </button>
+              <a class="resume-link" href="./rupesh-kumar-resume.pdf" target="_blank" rel="noopener">
+                <i data-lucide="file-text"></i>Résumé
+              </a>
+            </div>
+          </div>
+          <div class="hero-footer">
+            <a class="scroll-link" href="#work"
+              ><span aria-hidden="true" class="mouse"></span>Scroll to explore</a
+            >
+            <button class="map-open" aria-haspopup="dialog"><i data-lucide="layers"></i>3D map</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap portfolio">
+        <aside class="rail">
+          <nav aria-label="Portfolio sections">
+            <a href="#work" aria-current="location">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#open-source">Open source</a>
+            <a href="#about">About</a>
+          </nav>
+          <div class="rail-links">
+            <a href="#top"><i data-lucide="arrow-up"></i>Back to top</a>
+            <a href="mailto:vsrupeshoffl@gmail.com"><i data-lucide="mail"></i>Email</a>
+            <a href="./rupesh-kumar-resume.pdf" target="_blank" rel="noopener"
+              ><i data-lucide="file-text"></i>Résumé</a
+            >
+            <a href="https://github.com/rupeshkumarvs" target="_blank" rel="noopener"
+              ><i data-lucide="github"></i>GitHub</a
+            >
+            <a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener"
+              ><i data-lucide="linkedin"></i>LinkedIn</a
+            >
+          </div>
+        </aside>
+        <div class="portfolio-content">
+          <section class="section" id="work">
+            <div class="section-top">
+              <h2>Selected work<span>.</span></h2>
+              <button class="text-button" id="work-reel" aria-haspopup="dialog">
+                <i data-lucide="circle-play"></i>Play showreel
+              </button>
+            </div>
+            <div class="projects" id="project-list"></div>
+          </section>
+
+          <section class="experience-section" id="experience">
+            <div class="section experience-grid">
+              <div class="experience-intro">
+                <h2>Experience<span>.</span></h2>
+                <figure class="orbit">
+                  <img
+                    src="/cubesat.webp"
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    alt="Illustration of a CubeSat above Earth"
+                  />
+                  <figcaption>CubeSat illustration <span>Paris, 2026</span></figcaption>
+                </figure>
+              </div>
+              <div class="timeline" id="experience-list"></div>
+            </div>
+          </section>
+
+          <section class="section" id="open-source">
+            <div class="section-top">
+              <div>
+                <h2>Open source<span>.</span></h2>
+              </div>
+              <p>
+                29 merged pull requests across 15 organizations, including 25 I authored. I’ve also opened 76
+                issues in external repositories.
+              </p>
+            </div>
+            <div class="contribution-studio" id="contribution-list"></div>
+          </section>
+
+          <section class="about-section" id="about">
+            <div class="section">
+              <div class="section-top">
+                <div>
+                  <h2>About me<span>.</span></h2>
+                </div>
+                <p>I’m Rupesh Kumar V S, a computer science engineering student based in Chennai, India.</p>
+              </div>
+              <div class="bio-grid">
+                <article>
+                  <p class="micro">2024–2028 · Chennai, India</p>
+                  <h3>Chennai Institute of Technology</h3>
+                  <p>B.E. in Computer Science Engineering · CGPA 8.2 / 10</p>
+                  <p>
+                    Chennai Institute of Technology and The Times of India recognized my selection as the only
+                    Indian student in the 42-person BYOS-1 program.
+                  </p>
+                  <p>
+                    In March 2025, I joined an engineering program in Germany with visits to BMW, Airbus, VW
+                    Autostadt, Porsche, and the Technical University of Munich. I also joined a data science
+                    and AI program at UPEC and the University of Lille in France.
+                  </p>
+                </article>
+                <article>
+                  <p class="micro">2026 · Preprint</p>
+                  <h3>Deterministic Verification Outperforms Frontier LLM Judges for Agent-Skill Security</h3>
+                  <p>
+                    A gated synthetic benchmark and adversarial evasion tournament. The preprint compares a
+                    rule-based verifier with four LLM judges on 17,354 labeled examples of agent skills and
+                    MCP tools, reporting 90.7% verdict accuracy and zero unsafe approvals for the rule-based
+                    verifier.
+                  </p>
+                  <a
+                    class="quiet-link"
+                    href="https://github.com/Anonymous-Agent-skills/STAMP"
+                    target="_blank"
+                    rel="noopener"
+                    >Research repository</a
+                  >
+                </article>
+                <article>
+                  <p class="micro">Technical skills</p>
+                  <h3>Tools I work with</h3>
+                  <div class="skills" id="skill-list"></div>
+                </article>
+                <article>
+                  <p class="micro">Community and learning</p>
+                  <h3>Outside the classroom</h3>
+                  <ul class="plain-list">
+                    <li>LeetCode Knight (1938), Codeforces 1600+, CodeChef 4-star (1674)</li>
+                    <li>Finalist at 25+ hackathons and Youth Talk 2025 Chennai semifinalist</li>
+                    <li>Charter member, Toastmasters International, India (Mar–Oct 2025)</li>
+                    <li>
+                      Cisco CCNA, AWS Cloud Practitioner Essentials, ServiceNow Creator Studio Delivery
+                      Accreditation, and Claude Code 101
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
+      <footer id="contact" class="footer">
+        <div class="wrap footer-inner">
+          <div>
+            <p class="micro">Rupesh Kumar V S · Chennai, India</p>
+            <h2>Let’s talk<span>.</span></h2>
+            <a class="email" href="mailto:vsrupeshoffl@gmail.com">vsrupeshoffl@gmail.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/rupeshkumarvs" target="_blank" rel="noopener">GitHub</a
+            ><a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener">LinkedIn</a
+            ><a href="#top">Back to top</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <dialog class="map-dialog" aria-labelledby="map-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close 3D map"><i data-lucide="x"></i></button>
+      </form>
       <div class="atlas" id="atlas">
         <div class="atlas-stage">
           <div class="atlas-grid" aria-hidden="true"></div>
           <div class="atlas-fallback" aria-hidden="true"></div>
-          <div class="atlas-top"><div><span class="micro atlas-title">Engineering Atlas</span><span class="atlas-subtitle">Interactive portfolio map</span></div><button type="button" class="map-reset" aria-label="Reset map view" title="Reset map view" disabled>⟳</button></div>
+          <div class="atlas-top">
+            <div>
+              <span class="micro atlas-title" id="map-title">Engineering Atlas</span
+              ><span class="atlas-subtitle">Interactive portfolio map</span>
+            </div>
+            <button
+              type="button"
+              class="map-reset"
+              aria-label="Reset map view"
+              title="Reset map view"
+              disabled
+            >
+              ⟳
+            </button>
+          </div>
           <canvas class="terrain" aria-hidden="true"></canvas>
           <div class="map-pins">
-            <a class="map-pin" href="#work" data-point="0"><span class="pin-dot"></span><span>Projects</span></a>
-            <a class="map-pin" href="#experience" data-point="1"><span class="pin-dot"></span><span>Experience</span></a>
-            <a class="map-pin" href="#open-source" data-point="2"><span class="pin-dot"></span><span>Open source</span></a>
-            <a class="map-pin" href="#about" data-point="3"><span class="pin-dot"></span><span>About</span></a>
+            <a class="map-pin" href="#work" data-point="0"
+              ><span class="pin-dot"></span><span>Projects</span></a
+            >
+            <a class="map-pin" href="#experience" data-point="1"
+              ><span class="pin-dot"></span><span>Experience</span></a
+            >
+            <a class="map-pin" href="#open-source" data-point="2"
+              ><span class="pin-dot"></span><span>Open source</span></a
+            >
+            <a class="map-pin" href="#about" data-point="3"
+              ><span class="pin-dot"></span><span>About</span></a
+            >
           </div>
           <div class="atlas-bottom">
             <span class="micro map-instruction">Choose a map pin</span>
@@ -53,74 +263,49 @@
           </div>
         </div>
       </div>
-    </section>
+    </dialog>
 
-    <div class="field-strip">
-      <div class="wrap field-inner">
-        <span class="location"><span class="target" aria-hidden="true">◎</span> Chennai, India <span class="coords">13.08° N / 80.27° E</span></span>
-        <div><strong>29</strong><span>Merged PRs</span></div>
-        <div><strong>15</strong><span>Open-source organizations</span></div>
-        <div><strong>6</strong><span>Featured builds</span></div>
-      </div>
-    </div>
-
-    <section class="wrap section" id="work">
-      <div class="section-top"><div><h2>Selected work<span>.</span></h2></div><p>Six builds across cloud infrastructure, applied AI, payments, and real-time systems.</p></div>
-      <div class="projects" id="project-list"></div>
-    </section>
-
-    <section class="experience-section" id="experience">
-      <div class="wrap section experience-grid">
-        <div><p class="micro label">Professional experience</p><h2>In the field<span>.</span></h2><p class="section-summary">From integrating a CubeSat in Paris to shipping backend features in Chennai.</p></div>
-        <div class="timeline" id="experience-list"></div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="open-source">
-      <div class="section-top"><div><h2>Open source<span>.</span></h2></div><p>29 merged pull requests across 15 organizations, including 25 I authored. I’ve also opened 76 issues in external repositories.</p></div>
-      <div class="contribution-studio" id="contribution-list"></div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="wrap section">
-        <div class="section-top"><div><p class="micro label">Education and research</p><h2>Beyond the build<span>.</span></h2></div><p>Computer science, research, and engineering programs in India and Europe.</p></div>
-        <div class="bio-grid">
-          <article>
-            <p class="micro">2024–2028 · Chennai, India</p><h3>Chennai Institute of Technology</h3><p>B.E. in Computer Science Engineering · CGPA 8.2 / 10</p>
-            <p>Chennai Institute of Technology and The Times of India recognized my selection as the only Indian student in the 42-person BYOS-1 program.</p>
-            <p>In March 2025, I joined an engineering program in Germany with visits to BMW, Airbus, VW Autostadt, Porsche, and the Technical University of Munich. I also joined a data science and AI program at UPEC and the University of Lille in France.</p>
-          </article>
-          <article>
-            <p class="micro">2026 · Preprint</p><h3>Deterministic Verification Outperforms Frontier LLM Judges for Agent-Skill Security</h3><p>A gated synthetic benchmark and adversarial evasion tournament. The preprint compares a rule-based verifier with four LLM judges on 17,354 labeled examples of agent skills and MCP tools, reporting 90.7% verdict accuracy and zero unsafe approvals for the rule-based verifier.</p><a class="quiet-link" href="https://github.com/Anonymous-Agent-skills/STAMP" target="_blank" rel="noopener">Research repository</a>
-          </article>
-          <article><p class="micro">Technical skills</p><h3>Tools I work with</h3><div class="skills" id="skill-list"></div></article>
-          <article>
-            <p class="micro">Community and learning</p><h3>Outside the classroom</h3>
-            <ul class="plain-list"><li>LeetCode Knight (1938), Codeforces 1600+, CodeChef 4-star (1674)</li><li>Finalist at 25+ hackathons and Youth Talk 2025 Chennai semifinalist</li><li>Charter member, Toastmasters International, India (Mar–Oct 2025)</li><li>Cisco CCNA, AWS Cloud Practitioner Essentials, ServiceNow Creator Studio Delivery Accreditation, and Claude Code 101</li></ul>
-          </article>
+    <dialog class="reel" aria-label="Project showreel">
+      <header class="reel-header">
+        <p>Rupesh Kumar <span>/</span> Selected work</p>
+        <form method="dialog">
+          <button class="icon-button" aria-label="Close showreel"><i data-lucide="x"></i></button>
+        </form>
+      </header>
+      <div class="reel-frame"></div>
+      <div class="reel-controls">
+        <div class="reel-track">
+          <input type="range" min="0" step="0.1" value="0" aria-label="Showreel position" />
+        </div>
+        <div class="transport">
+          <button class="icon-button" data-previous aria-label="Previous project">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button class="icon-button" data-play aria-label="Pause showreel">
+            <i data-lucide="pause"></i><i data-lucide="play"></i><i data-lucide="rotate-ccw"></i>
+          </button>
+          <button class="icon-button" data-next aria-label="Next project">
+            <i data-lucide="skip-forward"></i>
+          </button>
+          <output class="timestamp"></output>
+          <button class="details-link" type="button">View project</button>
         </div>
       </div>
-    </section>
+    </dialog>
 
-    <footer id="contact" class="footer">
-      <div class="wrap footer-inner">
-        <div><p class="micro">Contact · Chennai, India</p><h2>Let’s talk<span>.</span></h2><a class="email" href="mailto:vsrupeshoffl@gmail.com">vsrupeshoffl@gmail.com</a></div>
-        <div class="footer-links"><a href="https://github.com/rupeshkumarvs" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></div>
+    <dialog class="case-dialog" aria-labelledby="case-title">
+      <div class="case-content">
+        <form method="dialog">
+          <button class="dialog-close" aria-label="Close project details"><i data-lucide="x"></i></button>
+        </form>
+        <p class="micro label" id="case-category"></p>
+        <h2 id="case-title"></h2>
+        <p class="case-lead" id="case-summary"></p>
+        <div class="case-metrics" id="case-metrics"></div>
+        <h3>How it works</h3>
+        <ul id="case-details"></ul>
+        <a class="button primary" id="case-link" target="_blank" rel="noopener">View source on GitHub</a>
       </div>
-    </footer>
-  </main>
-
-  <dialog class="case-dialog" aria-labelledby="case-title">
-    <div class="case-content">
-      <form method="dialog"><button class="dialog-close" aria-label="Close project details">×</button></form>
-      <p class="micro label" id="case-category"></p>
-      <h2 id="case-title"></h2>
-      <p class="case-lead" id="case-summary"></p>
-      <div class="case-metrics" id="case-metrics"></div>
-      <h3>How it works</h3>
-      <ul id="case-details"></ul>
-      <a class="button primary" id="case-link" target="_blank" rel="noopener">View source on GitHub</a>
-    </div>
-  </dialog>
-</body>
+    </dialog>
+  </body>
 </html>
