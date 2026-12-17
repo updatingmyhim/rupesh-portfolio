@@ -3,6 +3,7 @@ import './atlas.css';
 import {
   createIcons,
   ArrowUp,
+  ArrowDownRight,
   CirclePlay,
   FileText,
   Github,
@@ -78,6 +79,7 @@ const openContribution = mountWalkthrough(document.querySelector('#contribution-
 createIcons({
   icons: {
     ArrowUp,
+    ArrowDownRight,
     CirclePlay,
     FileText,
     Github,
@@ -121,7 +123,7 @@ document.querySelectorAll('[data-project]').forEach((button) => {
 setupReel(viewProject);
 
 const map = document.querySelector('.map-dialog');
-setupGlobe(map, openContribution);
+setupGlobe(map, openContribution, viewProject);
 for (const dialog of [projectDialog, map]) {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

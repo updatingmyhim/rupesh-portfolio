@@ -1,7 +1,7 @@
 export const projects = [
   {
     name: 'PayeeProof', category: 'Payments · Web3', theme: 'payee',
-    summary: 'An accounts-payable agent that verifies who gets paid before it releases funds to construction subcontractors.',
+    summary: 'I built an agent that checks every invoice seven ways before releasing a subcontractor’s payment.',
     metrics: [['7', 'invoice checks'], ['1', 'authorized contract'], ['120', 'blocks per grant']],
     diagram: ['Invoice', 'Verify', 'Settle'],
     details: [
@@ -13,7 +13,7 @@ export const projects = [
   },
   {
     name: 'Night Shift', category: 'Cloud · Voice AI', theme: 'night',
-    summary: 'A voice on-call assistant that traces AWS incidents and acts after the engineer gives explicit spoken approval.',
+    summary: 'My voice agent traced AWS incidents and verified recovery in 2.4–5.5 minutes with spoken approval.',
     metrics: [['2.4–5.5 min', 'verified recovery'], ['3', 'allowlisted fixes'], ['405', 'tests']],
     diagram: ['Alarm', 'Diagnose', 'Approve'],
     details: [
@@ -25,7 +25,7 @@ export const projects = [
   },
   {
     name: 'Flag-bisect', category: 'Developer tools · Reliability', theme: 'flag',
-    summary: 'Preview who a feature flag will affect, then isolate the flag behind a live outage.',
+    summary: 'Four probes found the faulty feature flag in my outage drill. The incident was resolved in eight minutes.',
     metrics: [['5,004', 'identities modeled'], ['4', 'canary probes'], ['392', 'tests']],
     diagram: ['Rehearse', 'Probe', 'Isolate'],
     details: [
@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     name: 'RIPPLE', category: 'AI agents · Incident response', theme: 'ripple',
-    summary: 'Maps the downstream effects of a change and routes remediation decisions to their owners.',
+    summary: 'I built 22 workflows to trace the impact of a change and route each decision to the right person.',
     metrics: [['22', 'workflows'], ['383', 'tests'], ['93.9%', 'benchmark recall']],
     diagram: ['Change', 'Impact', 'Review'],
     details: [
@@ -49,7 +49,7 @@ export const projects = [
   },
   {
     name: 'ContextCourt', category: 'Atlassian Forge · Applied AI', theme: 'context',
-    summary: 'Surfaces work in Jira or Confluence that contradicts a decision the team already recorded.',
+    summary: 'My app checked a 2,000-comment issue for conflicting decisions in 0.36 seconds.',
     metrics: [['8', 'evidence gates'], ['260', 'evaluation scenarios'], ['783', 'passing tests']],
     diagram: ['Retrieve', 'Compare', 'Review'],
     details: [
@@ -61,7 +61,7 @@ export const projects = [
   },
   {
     name: 'QNX-TWIG', category: 'Embedded · Real-time systems', theme: 'qnx',
-    summary: 'Tests new control software inside a running real-time system and rolls it back on a missed deadline.',
+    summary: 'My 100 Hz control loop rolled back unsafe changes in 50 of 50 runs. Median rollback took 1.59 ms.',
     metrics: [['100 Hz', 'control loop'], ['1.59 ms', 'median rollback'], ['50 / 50', 'on-target rollbacks']],
     diagram: ['Test', 'Watch', 'Roll back'],
     details: [
@@ -77,7 +77,7 @@ export const experiences = [
   {
     organization: 'Académie Spatiale d’Île-de-France', role: 'Systems Engineer · CubeSat Integration',
     date: 'Jun 2026', place: 'Paris, France',
-    text: 'Coordinated integration across six CubeSat subsystems under ONERA, CNES, and Airbus. Managed subsystem interfaces and verification. The 42-person international cohort built a functional prototype in five days.',
+    text: 'I was the only Indian selected for BYOS-1, a team of 42 engineers from 12 countries. I coordinated integration across six satellite subsystems under ONERA, CNES and Airbus. In five days, we built a working CubeSat prototype.',
   },
   {
     organization: 'Indian Bank', role: 'IT Systems Intern · Banking Systems & Automation',

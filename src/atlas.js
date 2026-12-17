@@ -5,7 +5,7 @@ import earth from 'world-atlas/countries-110m.json';
 const rad = Math.PI / 180;
 const tau = Math.PI * 2;
 const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
-const ids = { 356: 'IN', 250: 'FR', 840: 'US', 826: 'GB', 276: 'DE' };
+
 const origin = point(80.27, 13.08); // Chennai
 
 function point(lon, lat) {
@@ -15,7 +15,8 @@ function point(lon, lat) {
 
 // Sample the country polygons only once. Rings taper towards the poles so
 // the distance between dots stays approximately constant on the sphere.
-function buildWorld() {
+function buildWorld(places) {
+  const ids = Object.fromEntries(places.map((p) => [p.iso, p.code]));
   const map = document.createElement('canvas');
   map.width = 1440;
   map.height = 720;
@@ -87,7 +88,8 @@ function arcTo(end) {
 export function createGlobe(dialog, countries, select) {
   const canvas = dialog.querySelector('.planet');
   const ctx = canvas.getContext('2d');
-  const { dots, borders, grid, countryAt } = buildWorld();
+  const { dots, borders, grid, countryAt } = buildWorld(countries);
+  let enabled = new Set(countries.map((c) => c.code));
   const spin = dialog.querySelector('.globe-spin');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const markers = countries.map((country) => {
@@ -177,7 +179,7 @@ export function createGlobe(dialog, countries, select) {
       if (v.z < 0) continue;
       const x = cx + v.x * r,
         y = cy - v.y * r;
-      const bucket = dot.code && selected === dot.code ? 2 : dot.code ? 1 : 0;
+      const bucket = dot.code && selected === dot.code ? 2 : enabled.has(dot.code) ? 1 : 0;
       const d = size * (0.48 + 0.52 * v.z);
       paths[bucket].moveTo(x + d, y);
       paths[bucket].arc(x, y, d, 0, tau);
@@ -190,15 +192,22 @@ export function createGlobe(dialog, countries, select) {
 
   function drawConnections(now) {
     for (const marker of markers) {
+      if (!enabled.has(marker.code)) {
+        marker.el.hidden = true;
+        marker.visible = false;
+        continue;
+      }
       const v = project(marker.anchor);
       marker.x = cx + v.x * radius;
       marker.y = cy - v.y * radius;
-      marker.el.hidden = v.z < 0.04;
-      if (marker.el.hidden && selected !== marker.code) continue;
+      marker.visible = v.z >= 0.04;
+      marker.depth = v.z;
+      marker.el.hidden = !marker.visible;
+      if (!marker.visible && selected !== marker.code) continue;
       const emphasis = marker.code === selected;
       ctx.beginPath();
       path(marker.arc, true);
-      ctx.strokeStyle = emphasis ? '#ef3828' : '#e44938a8';
+      ctx.strokeStyle = emphasis ? '#ef3828' : '#e449387a';
       ctx.lineWidth = emphasis ? 1.8 : 1.1;
       ctx.stroke();
       if (!motion.matches && now - started < 3200) {
@@ -222,10 +231,18 @@ export function createGlobe(dialog, countries, select) {
   // countries independently selectable even on narrow phone screens.
   function placeLabels() {
     const compact = w < 500;
-    const gap = compact ? 37 : 47;
-    const visible = markers.filter((m) => !m.el.hidden);
+    const gap = compact ? 36 : 45;
+    const capacity = Math.max(1, Math.floor((h - 5) / gap));
+    const visible = markers.filter((m) => m.visible);
     for (const side of [-1, 1]) {
-      const items = visible.filter((m) => (m.x < cx ? -1 : 1) === side).sort((a, b) => a.y - b.y);
+      const onSide = visible.filter((m) => (m.x < cx ? -1 : 1) === side);
+      // At very small sizes keep the selected label and the nearest
+      // countries. Unlabelled dots still work by touch or via the list.
+      const priority = (m) =>
+        m.code === selected ? 10 : m.depth + (m.entries[0].type === 'office' ? 0 : 0.23);
+      onSide.sort((a, b) => priority(b) - priority(a));
+      onSide.forEach((m, i) => (m.el.hidden = i >= capacity));
+      const items = onSide.slice(0, capacity).sort((a, b) => a.y - b.y);
       let prev = gap / 2 + 2;
       for (const item of items) {
         item.top = Math.max(prev, item.y);
@@ -267,9 +284,9 @@ export function createGlobe(dialog, countries, select) {
     const normal = new Vector3(a, b, Math.sqrt(1 - a * a - b * b));
     normal.applyMatrix4(camera.clone().transpose());
     const code = countryAt(normal);
-    if (code) return countries.find((country) => country.code === code);
+    if (enabled.has(code)) return countries.find((country) => country.code === code);
     return markers
-      .filter((marker) => !marker.el.hidden)
+      .filter((marker) => marker.visible)
       .map((marker) => ({
         marker,
         distance: Math.hypot(marker.x - x, marker.y - y),
@@ -322,7 +339,7 @@ export function createGlobe(dialog, countries, select) {
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    for (const item of markers) item.el.hidden = false;
+    for (const item of markers) item.el.hidden = !enabled.has(item.code);
     for (const item of markers) item.width = item.el.offsetWidth;
     request();
   }
@@ -395,6 +412,10 @@ export function createGlobe(dialog, countries, select) {
   new ResizeObserver(resize).observe(canvas);
   motion.addEventListener('change', () => rotate(false));
   return {
+    filter(groups) {
+      enabled = new Set(groups.map((group) => group.code));
+      if (active) resize();
+    },
     focus,
     open(country) {
       active = true;

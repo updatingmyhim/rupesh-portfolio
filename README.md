@@ -2,7 +2,7 @@
 
 [Live portfolio](https://updatingmyhim.github.io/rupesh-portfolio/)
 
-The portfolio presents six software projects, four roles and contributions to 15 open-source organizations. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
+The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
 
 Each organization has a three-step walkthrough with optional playback and links to upstream projects. The [3D globe](https://updatingmyhim.github.io/rupesh-portfolio/#globe) loads on demand from the home page or Open source section.
 
@@ -25,15 +25,15 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 - `src/contributions.js` contains the résumé-based contribution walkthroughs and upstream links.
 - `index.html` contains the introduction, education, research, and contact links.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
-- `src/globe-menu.js` lists the countries, organizations, work locations and study visits.
+- `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
 - `src/atlas.js` projects the globe, borders and routes from Chennai using Three.js vectors and matrices with a Canvas renderer.
 - `public/rupesh-kumar-resume.pdf` is the web copy of the résumé with the phone number removed.
 
 ## Globe data
 
-Drag the globe, focus it and use the arrow keys, or press Play to spin. Select a highlighted country, its label or a row in the country directory. Each organization opens the matching walkthrough, work entry or education section. The directory also works without the globe renderer. Reduced motion skips animated transitions.
+Drag the globe, focus it and use the arrow keys, or press Play to spin. Select a highlighted country, its label or a row in the country directory. The directory links to contribution walkthroughs, issue-report organizations, experience entries, study visits, project demos and published office directories. The directory also works without the globe renderer. Reduced motion skips animated transitions.
 
-Markers indicate countries. Routes are visual links from Chennai. Work and academic entries use the locations in the résumé. Open-source organizations use the following documented bases.
+Markers identify countries, using a representative point or a documented location. Routes show connections from Chennai. The number of countries includes the office and platform locations below. It is not a count of countries visited. Work and academic entries use the locations in the résumé. Open-source organizations use the following documented bases.
 
 - [Juspay](https://juspay.io/about) has its headquarters in Bengaluru, India.
 - [Kestra](https://kestra.io/about-us) lists headquarters in both France and the United States.
@@ -42,6 +42,21 @@ Markers indicate countries. Routes are visual links from Chennai. Work and acade
 - [Layer5](https://layer5.io/company/about) has its headquarters in Austin, United States, and an engineering office in Edinburgh, United Kingdom.
 
 Organizations with more than one listed base share the same walkthrough. The Global group holds contributions without a verified organizational country. Personal maintainer locations and research funding sources are excluded.
+
+### Other connections
+
+Issue reports are credited separately from pull requests. The résumé supplies the list of organizations and aggregate outcomes. Links point to the organizations or projects, without claiming individual issue numbers. Bitcoin Core appears in the Global group.
+
+- [Hugging Face](https://github.com/huggingface) lists New York and Paris. [Mistral AI](https://mistral.ai/legal/) lists Paris and [Google DeepMind](https://deepmind.google/careers/) lists London.
+- [NVIDIA](https://github.com/NVIDIA), [Meta](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm), [Jane Street](https://www.janestreet.com/contact-us/) and [Hudson River Trading](https://www.hudsonrivertrading.com/contact/) have US offices.
+- [CERN](https://home.cern/contact) has a Geneva address in Switzerland.
+
+The project platform filter connects a project to the organization behind a tool it uses. It does not imply employment, sponsorship or a partnership.
+
+- QNX-TWIG uses [QNX](https://www.qnx.com/company/contact/) from Ottawa, Canada. ContextCourt uses [Atlassian](https://www.atlassian.com/company/contact) Forge from Sydney, Australia.
+- Night Shift uses [AWS](https://aws.amazon.com/legal/marketingentities/) from the US. Flag-bisect uses [Flagsmith](https://github.com/Flagsmith) from London, UK.
+
+The other offices filter links to [Juspay](https://juspay.io/about) in Brazil, Ireland, Singapore and the United Arab Emirates and [Straive](https://www.straive.com/contact-us/) in Nicaragua, the Philippines, Singapore and Vietnam. These are selected office locations. Rupesh’s Straive internship was in Chennai, India.
 
 The geographic data comes from [Natural Earth](https://www.naturalearthdata.com/) at 1:110 million scale, distributed by [world-atlas](https://github.com/topojson/world-atlas). See [third-party notices](public/third-party-notices.txt).
 
@@ -64,3 +79,19 @@ Project icons and organization avatars identify the upstream projects. Kartograf
 - [shopstr](https://avatars.githubusercontent.com/u/143222659?v=4&s=160)
 - [stable](https://raw.githubusercontent.com/toneloc/stable-channels/main/ios/StableChannels/StableChannels/Assets.xcassets/AppIcon.appiconset/180.png)
 - [tiled](https://raw.githubusercontent.com/mapeditor/tiled/master/src/tiledapp/images/tiled.xcassets/tiled-icon-mac.appiconset/icon_128x128.png)
+- [huggingface](https://avatars.githubusercontent.com/u/25720743?v=4&s=160)
+- [deepmind](https://avatars.githubusercontent.com/u/8596759?v=4&s=160)
+- [mistral](https://avatars.githubusercontent.com/u/132372032?v=4&s=160)
+- [nvidia](https://avatars.githubusercontent.com/u/1728152?v=4&s=160)
+- [meta](https://avatars.githubusercontent.com/u/69631?v=4&s=160)
+- [janestreet](https://avatars.githubusercontent.com/u/3384712?v=4&s=160)
+- [hrt](https://avatars.githubusercontent.com/u/40407330?v=4&s=160)
+- [cern](https://avatars.githubusercontent.com/u/320945?v=4&s=160)
+- [bitcoin](https://avatars.githubusercontent.com/u/528860?v=4&s=160)
+- [atlassian](https://avatars.githubusercontent.com/u/168166?v=4&s=160)
+- [qnx](https://avatars.githubusercontent.com/u/29576842?v=4&s=160)
+- [tum](https://avatars.githubusercontent.com/u/169093022?v=4&s=160)
+- [airbus](https://avatars.githubusercontent.com/u/52286344?v=4&s=160)
+- [straive](https://www.straive.com/wp-content/uploads/2024/05/straive-favicon.png)
+- [flagsmith](https://avatars.githubusercontent.com/u/58150233?v=4&s=160)
+- [aws](https://avatars.githubusercontent.com/u/2232217?v=4&s=160)

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Rupesh Kumar V S builds full-stack systems, contributes to open source, and studies computer science engineering in Chennai, India. Explore his engineering portfolio."
+      content="Rupesh Kumar V S builds AI agents and real-time systems. Explore his open-source contributions across 15 organizations and his CubeSat integration work in Paris."
     />
     <meta property="og:title" content="Rupesh Kumar V S — Software Engineer" />
     <meta
@@ -54,8 +54,8 @@
               ><time id="local-time"></time>
             </p>
             <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
-            <p class="lead">Software engineer &amp; open&#8209;source contributor.</p>
-            <p class="intro-detail">I build AI agents, developer tools, and real-time systems.</p>
+            <p class="lead">I build AI agents and real-time systems.</p>
+            <p class="intro-detail">India’s sole representative at the BYOS-1 CubeSat program.</p>
             <div class="hero-actions">
               <button class="button primary" id="start-reel" aria-haspopup="dialog">
                 <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
@@ -74,6 +74,32 @@
         </div>
       </section>
 
+      <section class="proof wrap" aria-label="Career highlights">
+        <a href="#experience"
+          ><strong>1 <em>of</em> 42</strong
+          ><span>Selected worldwide for BYOS-1<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
+        ></a>
+        <a href="#open-source"
+          ><strong>29</strong
+          ><span
+            >Merged PRs across 15 organizations<i
+              data-lucide="arrow-down-right"
+              class="proof-arrow"
+            ></i></span
+        ></a>
+        <a href="#competition"
+          ><strong>25<em>+</em></strong
+          ><span>Hackathon finals<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
+        ></a>
+        <a href="#research"
+          ><strong>17,354</strong
+          ><span
+            >Examples in my AI benchmark<i
+              data-lucide="arrow-down-right"
+              class="proof-arrow"
+            ></i></span
+        ></a>
+      </section>
       <div class="wrap portfolio">
         <aside class="rail">
           <nav aria-label="Portfolio sections">
@@ -135,11 +161,20 @@
                 </button>
               </div>
               <p>
-                29 merged pull requests across 15 organizations, including 25 I authored. I’ve also opened 76
-                issues in external repositories.
+                I contributed to 29 merged pull requests across 15 organizations and authored 25 of them. In
+                rs-tiled, my changes cut median map load time by up to 27%.
               </p>
             </div>
             <div class="contribution-studio" id="contribution-list"></div>
+            <section class="issue-portfolio" id="issues" aria-labelledby="issues-title">
+              <p class="micro">Open-source issue reports</p>
+              <h3 id="issues-title">76 issues opened<span>.</span></h3>
+              <p>
+                I filed reports in projects including the nine below. Of the 76 issues I opened, 21 were
+                marked complete. I fixed several myself through merged pull requests.
+              </p>
+              <div class="report-logos"></div>
+            </section>
           </section>
 
           <section class="about-section" id="about">
@@ -148,7 +183,11 @@
                 <div>
                   <h2>About me<span>.</span></h2>
                 </div>
-                <p>I’m Rupesh Kumar V S, a computer science engineering student based in Chennai, India.</p>
+                <p>
+                  I’m Rupesh Kumar V S, a computer science engineering student in Chennai. I work on software
+                  that has to make the right call under pressure, from verifying payments to rolling back a
+                  control loop.
+                </p>
               </div>
               <div class="bio-grid">
                 <article>
@@ -165,14 +204,13 @@
                     and AI program at UPEC and the University of Lille in France.
                   </p>
                 </article>
-                <article>
-                  <p class="micro">2026 · Preprint</p>
+                <article id="research">
+                  <p class="micro">2026 · Research preprint</p>
                   <h3>Deterministic Verification Outperforms Frontier LLM Judges for Agent-Skill Security</h3>
                   <p>
-                    A gated synthetic benchmark and adversarial evasion tournament. The preprint compares a
-                    rule-based verifier with four LLM judges on 17,354 labeled examples of agent skills and
-                    MCP tools, reporting 90.7% verdict accuracy and zero unsafe approvals for the rule-based
-                    verifier.
+                    I tested a rule-based verifier against four frontier language models on 17,354 labeled
+                    examples of agent skills and MCP tools. The verifier reached 90.7% accuracy with zero
+                    unsafe approvals. The strongest model reached 87.7% accuracy on the same benchmark.
                   </p>
                   <a
                     class="quiet-link"
@@ -187,12 +225,12 @@
                   <h3>Tools I work with</h3>
                   <div class="skills" id="skill-list"></div>
                 </article>
-                <article>
-                  <p class="micro">Community and learning</p>
-                  <h3>Outside the classroom</h3>
+                <article id="competition">
+                  <p class="micro">Competitive programming &amp; community</p>
+                  <h3>25+ hackathon finals. LeetCode Knight.</h3>
                   <ul class="plain-list">
                     <li>LeetCode Knight (1938), Codeforces 1600+, CodeChef 4-star (1674)</li>
-                    <li>Finalist at 25+ hackathons and Youth Talk 2025 Chennai semifinalist</li>
+                    <li>Youth Talk 2025 Chennai semifinalist</li>
                     <li>Charter member, Toastmasters International, India (Mar–Oct 2025)</li>
                     <li>
                       Cisco CCNA, AWS Cloud Practitioner Essentials, ServiceNow Creator Studio Delivery
@@ -227,7 +265,7 @@
         <header class="world-header">
           <div>
             <h2 id="map-title">Organization globe<span>.</span></h2>
-            <p>Open source, experience and education</p>
+            <p class="globe-subtitle"></p>
           </div>
           <form method="dialog">
             <button class="dialog-close" aria-label="Close globe"><i data-lucide="x"></i></button>
@@ -246,6 +284,7 @@
             </div>
             <div class="globe-tools">
               <span class="globe-hint"><i data-lucide="move"></i>Drag to rotate</span>
+              <button type="button" class="global-choice" data-country="GL" hidden></button>
               <button
                 class="globe-spin"
                 type="button"
@@ -263,10 +302,19 @@
           </div>
           <div class="country-panel">
             <div class="directory-head">
-              <p class="micro" id="country-title">Explore by country</p>
+              <label class="filter-label">
+                <select aria-label="Filter globe connections" class="globe-filter">
+                  <option value="all">All connections</option>
+                  <option value="merge">Pull requests</option>
+                  <option value="issue">Issues opened</option>
+                  <option value="work">Work &amp; education</option>
+                  <option value="project">Project platforms</option>
+                  <option value="office">Other offices</option>
+                </select>
+              </label>
               <button class="show-countries" type="button">Show all</button>
             </div>
-            <div class="country-list" role="group" aria-labelledby="country-title"></div>
+            <div class="country-list" role="group" aria-label="Explore by country"></div>
           </div>
         </div>
       </div>
