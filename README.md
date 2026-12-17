@@ -14,6 +14,12 @@ Use the country filter to narrow the list, or select a flag on a walkthrough to 
 
 The `main` branch holds the source. GitHub Pages serves the compiled contents of `dist/` from the root of `gh-pages` with a `.nojekyll` file. Rebuild and publish that branch after changing the source.
 
+## Prepare photos for review
+
+Open the [photo packer](https://updatingmyhim.github.io/rupesh-portfolio/images/), add up to 24 images, and optionally choose portfolio sections or write notes. Preview the sheets and check for sensitive details before sharing. Use **Download ZIP** to save a batch. All processing runs in your browser. No photos or notes are uploaded to GitHub.
+
+For a quick review, open only `manifest.json` and the small `review-*.jpg` sheets. The numbers match the images in `photos/`, which are sized up to 1920 pixels on the long edge. Keep the original files for any larger crops.
+
 ## Run locally
 
 This static site uses Astro 6.3.8. Use Node.js 22.12+ and npm 9.6.5 or newer.
