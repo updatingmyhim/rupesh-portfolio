@@ -151,12 +151,12 @@ export function mountFlight() {
   }
 
   function paint(p) {
-    const gone = ease(0.018, 0.22, p);
-    const arrive = ease(0.165, 0.337, p);
+    const gone = ease(0.029, 0.158, p);
+    const arrive = ease(0.158, 0.275, p);
     const leave = ease(0.495, 0.62, p);
     const ascent = ease(0, 0.39, p);
     const dissolve = ease(0.536, 0.684, p);
-    const chapter = p < 0.2 ? 0 : p < 0.615 ? 1 : 2;
+    const chapter = p < 0.158 ? 0 : p < 0.615 ? 1 : 2;
     if (chapter !== currentChapter) {
       currentChapter = chapter;
       intro.inert = chapter !== 0;
@@ -166,21 +166,27 @@ export function mountFlight() {
     }
     hero.classList.toggle('in-orbit', p > 0.085);
     progress.forEach((button, i) => {
-      button.style.setProperty('--fill', clamp((p - [0, 0.2, 0.615][i]) / [0.2, 0.415, 0.385][i]));
+      button.style.setProperty('--fill', clamp((p - [0, 0.158, 0.615][i]) / [0.158, 0.457, 0.385][i]));
     });
     intro.style.opacity = 1 - gone;
     intro.style.transform = 'translate3d(0,' + -76 * gone + 'px,0)';
     mission.style.opacity = arrive * (1 - leave);
-    mission.style.transform = 'translate3d(0,' + ((1 - arrive) * 52 - leave * 45) + 'px,0)';
-    mountains.style.transform = 'translate3d(0,' + ascent * 41 + '%,0) scale(' + (1 + ascent * 0.09) + ')';
-    mountains.style.opacity = 1 - ease(0.01, 0.29, p);
+    mission.style.transform = 'translate3d(0,' + ((1 - arrive) * (mobile ? 12 : 42) - leave * 45) + 'px,0)';
+    mountains.style.transform =
+      'translate3d(0,' + ease(0, 0.29, p) * 45 + '%,0) scale(' + (1 + ascent * 0.09) + ')';
+    mountains.style.opacity = 1 - ease(0.013, 0.239, p);
     craft.style.setProperty('--rise', ascent);
     craft.style.setProperty('--arc', 1 - ease(0.04, 0.195, p));
     craft.style.setProperty('--converge', dissolve);
     craft.style.opacity = 1 - dissolve;
     rotation = ease(0.015, 0.483, p) + dissolve * 0.58;
-    spread = ease(0.125, 0.442, p) * (1 - dissolve);
-    craft.style.setProperty('--assembly', ease(0.29, 0.84, spread));
+    const unfold = ease(0.207, 0.435, p);
+    spread = unfold * (1 - dissolve);
+    // Hold the chassis together for the close view of the lens.
+    const detail = ease(0.082, 0.205, p) * (1 - ease(0.212, 0.315, p));
+    craft.style.setProperty('--detail', detail);
+    craft.style.setProperty('--optic', ease(0.142, 0.169, p));
+    craft.style.setProperty('--assembly', ease(0.225, 0.425, unfold));
     rings.style.opacity = ease(0.12, 0.35, p) * (1 - dissolve);
     rings.style.transform =
       'translate(-50%,-50%) rotate(' + (p * 153 - 108) + 'deg) scale(' + (1 - 0.5 * dissolve) + ')';

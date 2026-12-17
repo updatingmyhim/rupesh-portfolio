@@ -17,8 +17,8 @@
 }
 .flight .hero {
   background: #fff;
-  --craft-x: 70%;
-  --craft-y: 28%;
+  --craft-x: 72%;
+  --craft-y: 27%;
 }
 .flight .landscape {
   height: clamp(48%, 33vw, 53%);
@@ -60,9 +60,12 @@
   --rise: 0;
   --converge: 0;
   --assembly: 0;
+  --detail: 0;
+  --optic: 0;
   top: calc(var(--craft-y) + (50% - var(--craft-y)) * var(--rise));
   left: calc(var(--craft-x) + (72% - var(--craft-x)) * var(--rise) - 22% * var(--converge));
-  transform: translate(-50%, -50%) scale(calc(0.56 + 0.71 * var(--rise) - 1.15 * var(--converge)));
+  transform: translate(-50%, -50%)
+    scale(calc(0.61 + 0.66 * var(--rise) + 0.25 * var(--detail) - 1.15 * var(--converge)));
 }
 .craft :is(img, canvas) {
   display: block;
@@ -80,7 +83,10 @@
   transform: rotate(calc(38deg * var(--rise)));
 }
 .craft-cover {
-  opacity: calc(1 - var(--assembly));
+  opacity: calc(1 - var(--optic));
+}
+.craft-optic {
+  opacity: calc(var(--optic) * (1 - var(--assembly)));
 }
 .craft-assembly {
   opacity: var(--assembly);
@@ -425,7 +431,7 @@
 }
 @media (max-width: 760px) {
   .flight .hero {
-    --craft-x: 63%;
+    --craft-x: 61%;
     --craft-y: 54%;
   }
   .flight .intro {
@@ -448,7 +454,8 @@
     width: min(86vw, 43svh);
     left: calc(var(--craft-x) + (50% - var(--craft-x)) * var(--rise));
     top: calc(var(--craft-y) + (63% - var(--craft-y)) * var(--rise));
-    transform: translate(-50%, -50%) scale(calc(0.56 + 0.82 * var(--rise) - 1.35 * var(--converge)));
+    transform: translate(-50%, -50%)
+      scale(calc(0.6 + 0.78 * var(--rise) + 0.28 * var(--detail) - 1.35 * var(--converge)));
   }
   .orbital-lines {
     top: 63%;
@@ -586,7 +593,8 @@
     --craft-y: 61%;
   }
   .craft {
-    transform: translate(-50%, -50%) scale(calc(0.47 + 0.91 * var(--rise) - 1.35 * var(--converge)));
+    transform: translate(-50%, -50%)
+      scale(calc(0.47 + 0.91 * var(--rise) + 0.25 * var(--detail) - 1.35 * var(--converge)));
   }
   .flight .landscape {
     height: 32%;

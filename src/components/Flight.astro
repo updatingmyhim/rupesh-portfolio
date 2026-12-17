@@ -38,13 +38,21 @@ const base = import.meta.env.BASE_URL;
       </svg>
       <img
         class="craft-cover"
-        src={base + 'craft.webp'}
+        src={base + 'craft.webp?v=2'}
         width="1000"
         height="1000"
         alt=""
         fetchpriority="high"
       />
-      <img class="craft-assembly" src={base + 'assembly.webp'} width="1000" height="1000" alt="" />
+      <img
+        class="craft-optic"
+        src={base + 'cubesat.webp?v=2'}
+        width="1400"
+        height="1400"
+        alt=""
+        fetchpriority="low"
+      />
+      <img class="craft-assembly" src={base + 'assembly.webp?v=2'} width="1000" height="1000" alt="" />
       <canvas class="spacecraft"></canvas>
     </div>
     <div class="wrap hero-inner">

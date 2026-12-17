@@ -4,7 +4,7 @@
 
 The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. The project covers also advance and rewind with the scroll position.
 
-The Three.js CubeSat is an original illustration of a 1U satellite. It shows the integration concept and does not reproduce the team's engineering drawings. The browser draws it only while it is visible and moving. On devices without WebGL 2, two stills rendered from the same model show the assembly stages. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
+The Three.js CubeSat is a concept model illustrating integration of a 1U satellite. Its optics, solar cells and electronics are illustrative. The brushed metal enclosure and convex glass reflect a virtual lighting studio as the lens turns toward the viewer. The optical head lifts off its mount as the chassis opens. The browser updates the model only while visible. On devices without WebGL 2, three stills rendered from the same model show the assembled satellite, the lens and the separated parts. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
 
 The [open-source showcase](https://updatingmyhim.github.io/rupesh-portfolio/#open-source) presents the problem, code change and outcome for each organization. Play highlights runs the Juspay, rs-tiled and Scikit-HEP stories in sequence. Select a metric to jump to the result. Share an individual walkthrough using its permalink, for example [Scikit-HEP](https://updatingmyhim.github.io/rupesh-portfolio/#oss-scikit-hep).
 
@@ -32,7 +32,8 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 - `src/upstream.js` holds selected commit links. The visuals in `src/diagrams.js` illustrate the steps, and `src/walkthrough.js` controls playback.
 - `src/pages/index.astro` contains the main layout, education, research, and contact links.
 - `src/components/Flight.astro` defines the opening scenes. `src/flight.js` maps scroll position to the model and logo transforms. `src/flight.css` styles the scenes and logo surfaces.
-- `src/satellite.js` builds and lights the Three.js model. The fallback files are `public/craft.webp` and `public/assembly.webp`.
+- `src/satellite.js` builds the Three.js geometry and controls the assembly. `src/optics.js` creates the studio lighting, lens, metal and circuit finishes.
+- `public/craft.webp`, `public/cubesat.webp` and `public/assembly.webp` use poses `(0, 0)`, `(0.29, 0)` and `(1, 1)` for rotation progress and panel separation. The Experience image is a close crop of the lens pose.
 - `src/components/Work.astro` renders the six project cards at build time.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
