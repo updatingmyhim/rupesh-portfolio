@@ -1,273 +1,424 @@
-import {
-  AmbientLight, BoxGeometry, BufferGeometry, Color, DirectionalLight, Float32BufferAttribute,
-  Group, HemisphereLight, LineBasicMaterial, LineDashedMaterial, LineSegments, Line,
-  Mesh, MeshStandardMaterial, OrthographicCamera, PlaneGeometry, Scene, Vector3, WebGLRenderer,
-} from 'three';
+import { Matrix4, Vector3 } from 'three';
+import { feature, mesh } from 'topojson-client';
+import earth from 'world-atlas/countries-110m.json';
 
-const width = 8.5;
-const depth = 6.3;
-const resolution = 110;
-const peaks = [
-  [-2.3, -1.32, 2.06, 1.22, 0.9], [-0.75, -1.7, 1.66, 1.3, 0.83],
-  [1.05, -1.54, 1.3, 1.65, 0.86], [2.9, -0.57, 1.48, 0.76, 1.02],
-  [-2.7, 1.4, 1.0, 1.04, 0.82], [0.1, 1.6, 1.16, 1.08, 0.89],
-  [2.25, 1.53, 1.69, 0.91, 0.85], [0.1, 0.1, 0.43, 1.11, 0.8],
-];
-const stations = [[-1.92, -1.36], [2.9, -0.53], [-2.65, 1.64], [1.65, 1.88]];
+const rad = Math.PI / 180;
+const tau = Math.PI * 2;
+const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
+const ids = { 356: 'IN', 250: 'FR', 840: 'US', 826: 'GB', 276: 'DE' };
+const origin = point(80.27, 13.08); // Chennai
 
-function heightAt(x, z) {
-  let height = 0.15;
-  for (const [px, pz, elevation, sx, sz] of peaks) {
-    height += elevation * Math.exp(-(((x - px) / sx) ** 2 + ((z - pz) / sz) ** 2));
-  }
-  const detail = Math.sin(x * 5.9 + Math.sin(z * 5)) * Math.sin(z * 6.8 - Math.cos(x * 3.8)) * 0.093;
-  const edge = Math.min(1, (width / 2 - Math.abs(x)) * 1.7, (depth / 2 - Math.abs(z)) * 1.7);
-  return 0.19 + Math.max(0, edge) * (height + detail) * 0.89;
+function point(lon, lat) {
+  const ring = Math.cos(lat * rad);
+  return new Vector3(Math.sin(lon * rad) * ring, Math.sin(lat * rad), Math.cos(lon * rad) * ring);
 }
 
-function makeTerrain(world) {
-  const surface = new PlaneGeometry(width, depth, resolution, resolution);
-  surface.rotateX(-Math.PI / 2);
-  const positions = surface.attributes.position;
-  const colors = [];
-  const valley = new Color('#6a6966');
-  const grass = new Color('#c5c3be');
-  const summit = new Color('#f9f9f7');
-  const shade = new Color();
+// Sample the country polygons only once. Rings taper towards the poles so
+// the distance between dots stays approximately constant on the sphere.
+function buildWorld() {
+  const map = document.createElement('canvas');
+  map.width = 1440;
+  map.height = 720;
+  const ctx = map.getContext('2d', { willReadFrequently: true });
+  const countries = earth.objects.countries;
+  const codes = [];
+  feature(earth, countries).features.forEach(({ id, geometry }, index) => {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    codes[index + 1] = ids[Number(id)];
+    ctx.fillStyle = `rgb(${index + 1} 0 0)`;
+    for (const polygon of polygons) {
+      ctx.beginPath();
+      for (const ring of polygon) {
+        for (const [i, [lon, lat]] of ring.entries()) {
+          const x = (lon + 180) * 4,
+            y = (90 - lat) * 4;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+      ctx.fill('evenodd');
+    }
+  });
+  const pixels = ctx.getImageData(0, 0, map.width, map.height).data;
+  const dots = [];
+  for (let lat = -89; lat < 90; lat += 0.99) {
+    const count = Math.round(310 * Math.cos(lat * rad));
+    for (let i = 0; i < count; i++) {
+      const lon = ((i + 0.5) * 360) / count - 180;
+      const at = (Math.floor((90 - lat) * 4) * map.width + Math.floor((180 + lon) * 4)) * 4;
+      if (pixels[at + 3] < 128) continue;
+      const dot = point(lon, lat);
+      dot.code = codes[pixels[at]];
+      dots.push(dot);
+    }
+  }
+  const borders = mesh(earth, countries).coordinates.map((line) => line.map((p) => point(...p)));
+  const grid = [];
+  for (let lon = -180; lon < 180; lon += 20) {
+    grid.push(Array.from({ length: 91 }, (_, i) => point(lon, i * 2 - 90)));
+  }
+  for (let lat = -75; lat <= 75; lat += 15) {
+    grid.push(Array.from({ length: 181 }, (_, i) => point(i * 2, lat)));
+  }
+  function countryAt(p) {
+    const lon = Math.atan2(p.x, p.z) / rad;
+    const lat = Math.asin(clamp(p.y, -1, 1)) / rad;
+    const x = clamp(Math.floor((180 + lon) * 4), 0, map.width - 1);
+    const y = clamp(Math.floor((90 - lat) * 4), 0, map.height - 1);
+    return codes[pixels[(y * map.width + x) * 4]];
+  }
+  return { dots, borders, grid, countryAt };
+}
 
-  for (let index = 0; index < positions.count; index++) {
-    const x = positions.getX(index);
-    const z = positions.getZ(index);
-    const y = heightAt(x, z);
-    positions.setY(index, y);
-    shade.copy(valley).lerp(grass, Math.min(1, y / 1.5));
-    shade.lerp(summit, Math.max(0, y - 1.35) / 1.35);
-    shade.multiplyScalar(0.98 + Math.sin(x * 223.5 + z * 187.3) * 0.035);
-    colors.push(shade.r, shade.g, shade.b);
+function arcTo(end) {
+  const angle = origin.angleTo(end);
+  const axis = new Vector3().crossVectors(origin, end).normalize();
+  return Array.from({ length: 101 }, (_, i) => {
+    const t = i / 100;
+    const height = Math.sin(t * Math.PI) * Math.min(0.12, 0.135 * angle);
+    return origin
+      .clone()
+      .applyAxisAngle(axis, t * angle)
+      .multiplyScalar(1 + height);
+  });
+}
+
+export function createGlobe(dialog, countries, select) {
+  const canvas = dialog.querySelector('.planet');
+  const ctx = canvas.getContext('2d');
+  const { dots, borders, grid, countryAt } = buildWorld();
+  const spin = dialog.querySelector('.globe-spin');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const markers = countries.map((country) => {
+    const anchor = point(...country.point);
+    return {
+      ...country,
+      anchor,
+      arc: arcTo(anchor),
+      el: dialog.querySelector(`.globe-pin[data-country="${country.code}"]`),
+      x: 0,
+      y: 0,
+    };
+  });
+  const camera = new Matrix4(),
+    rotation = new Matrix4();
+  const screen = new Vector3();
+  let w, h, cx, cy, radius;
+  let lon = 36,
+    lat = 27,
+    goalLon = lon,
+    goalLat = lat;
+  let frame = 0,
+    active = false,
+    drag = null,
+    spinning = false,
+    last = 0,
+    started = 0;
+  let selected = 'IN';
+  let scale = 1;
+
+  function project(p) {
+    return screen.copy(p).applyMatrix4(camera);
+  }
+  function path(points, raised = false) {
+    let inside = false;
+    for (const p of points) {
+      const v = project(p);
+      // The far hemisphere is occluded except where an elevated arc clears the limb.
+      if (v.z < 0 && (!raised || v.x * v.x + v.y * v.y < 1)) {
+        inside = false;
+        continue;
+      }
+      const x = cx + v.x * radius,
+        y = cy - v.y * radius;
+      if (inside) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y);
+      inside = true;
+    }
+  }
+  function lines(paths, color, width) {
+    ctx.beginPath();
+    for (const group of paths) path(group);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  function circle(x, y, size, fill) {
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, tau);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  function drawPlanet() {
+    const r = radius;
+    ctx.save();
+    ctx.shadowBlur = (r * 0.085 * canvas.width) / w;
+    ctx.shadowOffsetY = (r * 0.05 * canvas.width) / w;
+    ctx.shadowColor = '#14283c24';
+    circle(cx, cy, r, '#fff');
+    ctx.restore();
+    const ocean = ctx.createRadialGradient(cx - 0.31 * r, cy - 0.37 * r, 0.07 * r, cx, cy, r);
+    ocean.addColorStop(0, '#fff');
+    ocean.addColorStop(0.7, '#f4f5f6');
+    ocean.addColorStop(0.96, '#e0e4e8');
+    ocean.addColorStop(1, '#f9fafb');
+    circle(cx, cy, r, ocean);
+    ctx.strokeStyle = '#cdd2d8';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    lines(grid, '#59657124', 0.65);
+    lines(borders, '#52607052', 0.68);
+
+    const size = Math.max(0.6, r * 0.0058);
+    const paths = [new Path2D(), new Path2D(), new Path2D()];
+    for (const dot of dots) {
+      const v = project(dot);
+      if (v.z < 0) continue;
+      const x = cx + v.x * r,
+        y = cy - v.y * r;
+      const bucket = dot.code && selected === dot.code ? 2 : dot.code ? 1 : 0;
+      const d = size * (0.48 + 0.52 * v.z);
+      paths[bucket].moveTo(x + d, y);
+      paths[bucket].arc(x, y, d, 0, tau);
+    }
+    ['#88919b', '#3a424e', '#ed4937'].forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fill(paths[i]);
+    });
   }
 
-  surface.setAttribute('color', new Float32BufferAttribute(colors, 3));
-  surface.computeVertexNormals();
-  world.add(new Mesh(surface, new MeshStandardMaterial({ vertexColors: true, roughness: 0.92 })));
-
-  // Trace iso-elevation lines through each terrain triangle.
-  const contours = [];
-  const face = [new Vector3(), new Vector3(), new Vector3()];
-  for (let index = 0; index < surface.index.count; index += 3) {
-    face.forEach((point, corner) => point.fromBufferAttribute(positions, surface.index.getX(index + corner)));
-    const low = Math.min(...face.map((point) => point.y));
-    const high = Math.max(...face.map((point) => point.y));
-    for (let level = Math.ceil(low / 0.13) * 0.13; level < high; level += 0.13) {
-      for (let edge = 0; edge < 3; edge++) {
-        const start = face[edge];
-        const end = face[(edge + 1) % 3];
-        if ((start.y <= level) === (end.y <= level)) continue;
-        const fraction = (level - start.y) / (end.y - start.y);
-        contours.push(start.x + fraction * (end.x - start.x), level + 0.008, start.z + fraction * (end.z - start.z));
+  function drawConnections(now) {
+    for (const marker of markers) {
+      const v = project(marker.anchor);
+      marker.x = cx + v.x * radius;
+      marker.y = cy - v.y * radius;
+      marker.el.hidden = v.z < 0.04;
+      if (marker.el.hidden && selected !== marker.code) continue;
+      const emphasis = marker.code === selected;
+      ctx.beginPath();
+      path(marker.arc, true);
+      ctx.strokeStyle = emphasis ? '#ef3828' : '#e44938a8';
+      ctx.lineWidth = emphasis ? 1.8 : 1.1;
+      ctx.stroke();
+      if (!motion.matches && now - started < 3200) {
+        const t = ((now - started) / 3200) % 1;
+        const p = project(marker.arc[clamp(Math.floor(t * 100), 0, 100)]);
+        if (p.z > 0 || p.x * p.x + p.y * p.y > 1)
+          circle(cx + p.x * radius, cy - p.y * radius, 2.6, '#e93121');
       }
     }
-  }
-  const lines = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(contours, 3));
-  world.add(new LineSegments(lines, new LineBasicMaterial({ color: '#33322e', transparent: true, opacity: 0.28 })));
-
-  const bands = [
-    [0.27, 0.057, '#898982'], [0.075, -0.115, '#eee'],
-    [0.10, -0.203, '#84837f'], [0.10, -0.303, '#74736e'],
-    [0.17, -0.438, '#51514c'], [0.055, -0.55, '#a8a7a3'],
-  ];
-  for (const [thickness, y, color] of bands) {
-    const layer = new Mesh(new BoxGeometry(width, thickness, depth), new MeshStandardMaterial({ color, roughness: 1 }));
-    layer.position.y = y;
-    world.add(layer);
-  }
-}
-
-function makeRoutes(world) {
-  const stationPositions = stations.map(([x, z]) => new Vector3(x, heightAt(x, z) + 0.07, z));
-  const split = [0.18, 0.68];
-
-  for (const [index, [x, z]] of stations.entries()) {
-    const coordinates = [];
-    for (let step = 0; step <= 42; step++) {
-      const t = step / 42;
-      const a = (1 - t) * x + t * split[0] + Math.sin(t * Math.PI) * (index % 2 === 0 ? 0.34 : -0.34);
-      const b = (1 - t) * z + t * split[1] + Math.sin(t * Math.PI * 2) * 0.19;
-      coordinates.push(new Vector3(a, heightAt(a, b) + 0.04, b));
+    const home = project(origin);
+    if (home.z > 0) {
+      const x = cx + home.x * radius,
+        y = cy - home.y * radius;
+      circle(x, y, 10, '#ef38282b');
+      circle(x, y, 5, '#fff');
+      circle(x, y, 3.5, '#ef3828');
     }
-    const route = new Line(new BufferGeometry().setFromPoints(coordinates),
-      new LineDashedMaterial({ color: '#e63224', dashSize: 0.095, gapSize: 0.065, transparent: true, opacity: 0.94 }));
-    route.computeLineDistances();
-    world.add(route);
   }
 
-  return stationPositions;
-}
-
-export function createAtlas(stage) {
-  const canvas = stage.querySelector('canvas');
-  const pins = [...stage.querySelectorAll('.map-pin')];
-  const reset = stage.querySelector('.map-reset');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let renderer;
-
-  try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-  } catch {
-    return;
+  // Labels slide along the sides of the sphere. Keep nearby European
+  // countries independently selectable even on narrow phone screens.
+  function placeLabels() {
+    const compact = w < 500;
+    const gap = compact ? 37 : 47;
+    const visible = markers.filter((m) => !m.el.hidden);
+    for (const side of [-1, 1]) {
+      const items = visible.filter((m) => (m.x < cx ? -1 : 1) === side).sort((a, b) => a.y - b.y);
+      let prev = gap / 2 + 2;
+      for (const item of items) {
+        item.top = Math.max(prev, item.y);
+        prev = item.top + gap;
+      }
+      let bottom = h - gap / 2 - 2;
+      for (const item of items.reverse()) {
+        item.top = Math.min(bottom, item.top);
+        bottom = item.top - gap;
+        const width = item.width;
+        const edge =
+          side < 0
+            ? Math.max(7 + width, Math.min(cx - radius * 0.5, item.x - 25))
+            : Math.min(w - 7 - width, Math.max(cx + radius * 0.5, item.x + 25));
+        const left = side < 0 ? edge - width : edge;
+        item.el.style.transform = `translate3d(${Math.round(left)}px,${Math.round(item.top)}px,0) translateY(-50%)`;
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y);
+        ctx.lineTo(edge + side * 3, item.top);
+        ctx.strokeStyle = item.code === selected ? '#e23222' : '#484c5288';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    for (const item of visible) {
+      circle(item.x, item.y, 5.2, '#fff');
+      circle(item.x, item.y, 3.8, item.code === selected ? '#ef3828' : '#21262d');
+    }
   }
 
-  const scene = new Scene();
-  const camera = new OrthographicCamera(-6, 6, 4, -4, 0.1, 80);
-  const world = new Group();
-  scene.add(world);
-  makeTerrain(world);
-  const points = makeRoutes(world);
-  scene.add(new AmbientLight('#fafafa', 0.27));
-  scene.add(new HemisphereLight('#f8f8f7', '#777770', 2.0));
-  const sun = new DirectionalLight('#fff', 2.1);
-  sun.position.set(-7, 10, -3);
-  scene.add(sun);
+  // Invert the camera rotation for hit testing on the visible hemisphere.
+  function pick(event) {
+    const bounds = canvas.getBoundingClientRect();
+    const x = event.clientX - bounds.left,
+      y = event.clientY - bounds.top;
+    const a = (x - cx) / radius,
+      b = (cy - y) / radius;
+    if (a * a + b * b > 1) return;
+    const normal = new Vector3(a, b, Math.sqrt(1 - a * a - b * b));
+    normal.applyMatrix4(camera.clone().transpose());
+    const code = countryAt(normal);
+    if (code) return countries.find((country) => country.code === code);
+    return markers
+      .filter((marker) => !marker.el.hidden)
+      .map((marker) => ({
+        marker,
+        distance: Math.hypot(marker.x - x, marker.y - y),
+      }))
+      .filter((item) => item.distance < 11)
+      .sort((a, b) => a.distance - b.distance)[0]?.marker;
+  }
 
-  const initialAngle = 0.60;
-  const initialElevation = 0.69;
-  let angle = initialAngle;
-  let elevation = initialElevation;
-  let targetAngle = initialAngle;
-  let targetElevation = initialElevation;
-  let frame = 0;
-  let drag = null;
-  let viewWidth = 1;
-  let viewHeight = 1;
-  let active = true;
-  let contextLost = false;
-  const projected = new Vector3();
-  const lookAt = new Vector3(0, 0.72, 0);
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-  function render() {
+  function draw(now) {
     frame = 0;
-    if (!active || contextLost) return;
-    const ease = motion.matches ? 1 : 0.14;
-    angle += (targetAngle - angle) * ease;
-    elevation += (targetElevation - elevation) * ease;
-    camera.position.set(
-      Math.sin(angle) * Math.cos(elevation) * 17,
-      Math.sin(elevation) * 17 + lookAt.y,
-      Math.cos(angle) * Math.cos(elevation) * 17,
-    );
-    camera.lookAt(lookAt);
-    renderer.render(scene, camera);
-    stage.style.setProperty('--compass', `${angle}rad`);
-
-    pins.forEach((pin, index) => {
-      projected.copy(points[index]).project(camera);
-      const x = (projected.x * 0.5 + 0.5) * viewWidth;
-      const y = (-projected.y * 0.5 + 0.5) * viewHeight;
-      pin.style.setProperty('--pin-x', `${x}px`);
-      pin.style.setProperty('--pin-y', `${y}px`);
-      pin.classList.toggle('pin-flip', x > viewWidth - pin.offsetWidth);
+    if (!active || !w || !h) return;
+    const step = clamp(now - last, 0, 60);
+    last = now;
+    if (spinning && !drag) goalLon += step * 0.008;
+    const blend = motion.matches || drag ? 1 : 1 - Math.exp(-step / 155);
+    lon += (goalLon - lon) * blend;
+    lat += (goalLat - lat) * blend;
+    scale += (1 - scale) * blend;
+    radius = Math.min(w * 0.417, h * 0.452) * scale;
+    camera.makeRotationX(lat * rad).multiply(rotation.makeRotationY(-lon * rad));
+    ctx.clearRect(0, 0, w, h);
+    drawPlanet();
+    drawConnections(now);
+    placeLabels();
+    if (
+      spinning ||
+      Math.abs(lon - goalLon) + Math.abs(lat - goalLat) > 0.01 ||
+      (!motion.matches && now - started < 3200)
+    )
+      request();
+  }
+  function request() {
+    if (frame || !active) return;
+    frame = requestAnimationFrame((now) => {
+      if (!drag && now - last < 30 && !motion.matches) {
+        frame = 0;
+        request();
+        return;
+      }
+      draw(now);
     });
-
-    if (Math.abs(targetAngle - angle) + Math.abs(targetElevation - elevation) > 0.001) requestRender();
   }
-
-  function requestRender() {
-    if (!frame && active && !contextLost) frame = requestAnimationFrame(render);
-  }
-
   function resize() {
-    viewWidth = stage.clientWidth;
-    viewHeight = stage.clientHeight;
-    if (!viewWidth || !viewHeight) return;
-    const ratio = viewWidth / viewHeight;
-    const halfWidth = Math.max(6.0, 4.24 * ratio);
-    camera.left = -halfWidth;
-    camera.right = halfWidth;
-    camera.top = halfWidth / ratio;
-    camera.bottom = -camera.top;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
-    renderer.setSize(viewWidth, viewHeight, false);
-    requestRender();
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    if (!w || !h) return;
+    cx = w / 2;
+    cy = h / 2;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    for (const item of markers) item.el.hidden = false;
+    for (const item of markers) item.width = item.el.offsetWidth;
+    request();
   }
-
-  function resetView() {
-    targetAngle = initialAngle;
-    targetElevation = initialElevation;
-    requestRender();
+  function rotate(state) {
+    spinning = state;
+    spin.setAttribute('aria-pressed', String(state));
+    spin.title = state ? 'Pause rotation' : 'Start rotation';
+    spin.setAttribute('aria-label', spin.title);
+    request();
+  }
+  function moveTo(x, y) {
+    goalLon = lon + ((((x - lon) % 360) + 540) % 360) - 180;
+    goalLat = y;
+    rotate(false);
+  }
+  function focus(country) {
+    selected = country.code;
+    started = performance.now();
+    if (!country.point) {
+      if (!motion.matches) rotate(true);
+      else moveTo(0, 20);
+      return;
+    }
+    if (country.code === 'US') moveTo(-86, 33);
+    else moveTo(...country.point);
   }
 
   canvas.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || drag) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    if (drag || event.button !== 0) return;
+    rotate(false);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, lon, lat };
     canvas.setPointerCapture(event.pointerId);
-    stage.classList.add('dragging');
+    canvas.classList.add('turning');
   });
-
   canvas.addEventListener('pointermove', (event) => {
-    if (drag?.id !== event.pointerId) return;
-    targetAngle -= (event.clientX - drag.x) * 0.009;
-    if (event.pointerType !== 'touch') {
-      targetElevation = clamp(targetElevation + (event.clientY - drag.y) * 0.006, 0.47, 1.14);
+    if (!drag) {
+      if (event.pointerType === 'mouse') canvas.classList.toggle('on-country', Boolean(pick(event)));
+      return;
     }
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-    requestRender();
+    if (event.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
+    drag.moved = true;
+    goalLon = drag.lon - ((event.clientX - drag.x) * 68) / radius;
+    goalLat = clamp(drag.lat + ((event.clientY - drag.y) * 68) / radius, -80, 80);
+    request();
   });
-
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    canvas.addEventListener(type, (event) => {
-      if (drag?.id !== event.pointerId) return;
-      drag = null;
-      stage.classList.remove('dragging');
-    });
+  function release() {
+    canvas.classList.remove('turning');
+    drag = null;
   }
-
-  reset.addEventListener('click', resetView);
-  reset.disabled = false;
-  stage.tabIndex = 0;
-  stage.setAttribute('role', 'region');
-  stage.setAttribute('aria-label', 'Interactive portfolio map. Use arrow keys to rotate or tilt.');
-  stage.addEventListener('keydown', (event) => {
-    if (event.target !== stage) return;
-    const adjustments = {
-      ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, 0.11], ArrowDown: [0, -0.11],
-    };
-    if (!adjustments[event.key]) return;
+  canvas.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== drag?.id || drag.moved) return;
+    const country = pick(event);
+    if (country) select(country);
+  });
+  canvas.addEventListener('lostpointercapture', release);
+  canvas.addEventListener('keydown', (event) => {
+    const delta = { ArrowUp: [0, 12], ArrowDown: [0, -12], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[
+      event.key
+    ];
+    if (!delta) return;
     event.preventDefault();
-    const [rotation, tilt] = adjustments[event.key];
-    targetAngle += rotation;
-    targetElevation = clamp(targetElevation + tilt, 0.47, 1.14);
-    requestRender();
+    rotate(false);
+    goalLon += delta[0];
+    goalLat = clamp(goalLat + delta[1], -80, 80);
   });
-
-  canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault();
-    contextLost = true;
-    stage.classList.remove('is-3d');
-    stage.tabIndex = -1;
-    reset.disabled = true;
-    stage.querySelector('.map-instruction').textContent = 'Choose a map pin';
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
-    contextLost = false;
-    enable();
-    resize();
-  });
-
-  function enable() {
-    stage.classList.add('is-3d');
-    stage.tabIndex = 0;
-    reset.disabled = false;
-    stage.querySelector('.map-instruction').textContent = 'Drag to rotate · Select a pin';
-  }
-
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([entry]) => {
-    active = entry.isIntersecting;
-    requestRender();
-  }).observe(stage);
-
-  enable();
-  resize();
+  spin.addEventListener('click', () => rotate(!spinning));
+  spin.disabled = false;
+  dialog.querySelector('.globe-reset').disabled = false;
+  new ResizeObserver(resize).observe(canvas);
+  motion.addEventListener('change', () => rotate(false));
+  return {
+    focus,
+    open(country) {
+      active = true;
+      last = started = performance.now();
+      lon = motion.matches ? 36 : 13;
+      lat = 27;
+      scale = motion.matches ? 1 : 0.84;
+      selected = country.code;
+      resize();
+      if (country.code === 'IN') moveTo(36, 27);
+      else focus(country);
+    },
+    reset() {
+      moveTo(36, 27);
+    },
+    overview() {
+      selected = null;
+      moveTo(36, 27);
+    },
+    close() {
+      active = false;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      release();
+    },
+  };
 }

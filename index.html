@@ -69,7 +69,7 @@
             <a class="scroll-link" href="#work"
               ><span aria-hidden="true" class="mouse"></span>Scroll to explore</a
             >
-            <button class="map-open" aria-haspopup="dialog"><i data-lucide="layers"></i>3D map</button>
+            <button class="map-open" aria-haspopup="dialog"><i data-lucide="earth"></i>3D globe</button>
           </div>
         </div>
       </section>
@@ -130,6 +130,9 @@
             <div class="section-top">
               <div>
                 <h2>Open source<span>.</span></h2>
+                <button class="text-button globe-link" aria-haspopup="dialog">
+                  <i data-lucide="earth"></i>Explore by country
+                </button>
               </div>
               <p>
                 29 merged pull requests across 15 organizations, including 25 I authored. I’ve also opened 76
@@ -220,46 +223,50 @@
     </main>
 
     <dialog class="map-dialog" aria-labelledby="map-title">
-      <form method="dialog">
-        <button class="dialog-close" aria-label="Close 3D map"><i data-lucide="x"></i></button>
-      </form>
-      <div class="atlas" id="atlas">
-        <div class="atlas-stage">
-          <div class="atlas-grid" aria-hidden="true"></div>
-          <div class="atlas-fallback" aria-hidden="true"></div>
-          <div class="atlas-top">
-            <div>
-              <span class="micro atlas-title" id="map-title">Engineering Atlas</span
-              ><span class="atlas-subtitle">Interactive portfolio map</span>
+      <div class="world">
+        <header class="world-header">
+          <div>
+            <h2 id="map-title">Organization globe<span>.</span></h2>
+            <p>Open source, experience and education</p>
+          </div>
+          <form method="dialog">
+            <button class="dialog-close" aria-label="Close globe"><i data-lucide="x"></i></button>
+          </form>
+        </header>
+        <div class="world-grid">
+          <div class="globe-view">
+            <div class="globe-stage">
+              <canvas
+                class="planet"
+                tabindex="0"
+                aria-label="Interactive globe. Drag or use the arrow keys to rotate. Use the country list to explore organizations."
+              ></canvas>
+              <div class="globe-labels"></div>
+              <p class="globe-loading" role="status">Loading globe…</p>
             </div>
-            <button
-              type="button"
-              class="map-reset"
-              aria-label="Reset map view"
-              title="Reset map view"
-              disabled
-            >
-              ⟳
-            </button>
+            <div class="globe-tools">
+              <span class="globe-hint"><i data-lucide="move"></i>Drag to rotate</span>
+              <button
+                class="globe-spin"
+                type="button"
+                aria-label="Start rotation"
+                title="Start rotation"
+                aria-pressed="false"
+                disabled
+              >
+                <i data-lucide="play"></i><i data-lucide="pause"></i>
+              </button>
+              <button class="globe-reset" type="button" title="Reset globe" aria-label="Reset globe" disabled>
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
           </div>
-          <canvas class="terrain" aria-hidden="true"></canvas>
-          <div class="map-pins">
-            <a class="map-pin" href="#work" data-point="0"
-              ><span class="pin-dot"></span><span>Projects</span></a
-            >
-            <a class="map-pin" href="#experience" data-point="1"
-              ><span class="pin-dot"></span><span>Experience</span></a
-            >
-            <a class="map-pin" href="#open-source" data-point="2"
-              ><span class="pin-dot"></span><span>Open source</span></a
-            >
-            <a class="map-pin" href="#about" data-point="3"
-              ><span class="pin-dot"></span><span>About</span></a
-            >
-          </div>
-          <div class="atlas-bottom">
-            <span class="micro map-instruction">Choose a map pin</span>
-            <span class="compass" aria-hidden="true"><span>N</span><i></i></span>
+          <div class="country-panel">
+            <div class="directory-head">
+              <p class="micro" id="country-title">Explore by country</p>
+              <button class="show-countries" type="button">Show all</button>
+            </div>
+            <div class="country-list" role="group" aria-labelledby="country-title"></div>
           </div>
         </div>
       </div>

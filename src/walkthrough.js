@@ -3,7 +3,8 @@ import './walkthrough.css';
 
 const sceneNames = ['Problem', 'What I changed', 'Result'];
 const sceneDuration = 6800;
-const logoPath = (id) => `${import.meta.env.BASE_URL}brands/${id === 'layer5' ? 'layer5.svg' : id + '.webp'}`;
+export const logoPath = (id) =>
+  `${import.meta.env.BASE_URL}brands/${id === 'layer5' ? 'layer5.svg' : id + '.webp'}`;
 
 export function mountWalkthrough(root) {
   root.innerHTML = `
@@ -166,4 +167,11 @@ export function mountWalkthrough(root) {
   });
 
   selectOrg(0);
+
+  return (id) => {
+    const index = contributions.findIndex((entry) => entry.id === id);
+    if (index < 0) return;
+    selectOrg(index);
+    return panel;
+  };
 }

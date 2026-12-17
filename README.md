@@ -4,7 +4,7 @@
 
 The portfolio presents six software projects, four roles and contributions to 15 open-source organizations. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
 
-Each organization has a three-step walkthrough with optional playback and links to upstream projects. The 3D map uses Three.js and loads on demand.
+Each organization has a three-step walkthrough with optional playback and links to upstream projects. The [3D globe](https://updatingmyhim.github.io/rupesh-portfolio/#globe) loads on demand from the home page or Open source section.
 
 The `main` branch holds the source. GitHub Pages serves the compiled contents of `dist/` from the root of `gh-pages` with a `.nojekyll` file. Rebuild and publish that branch after changing the source.
 
@@ -25,10 +25,25 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 - `src/contributions.js` contains the résumé-based contribution walkthroughs and upstream links.
 - `index.html` contains the introduction, education, research, and contact links.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
-- `src/atlas.js` defines the terrain geometry, trails, and map pins.
+- `src/globe-menu.js` lists the countries, organizations, work locations and study visits.
+- `src/atlas.js` projects the globe, borders and routes from Chennai using Three.js vectors and matrices with a Canvas renderer.
 - `public/rupesh-kumar-resume.pdf` is the web copy of the résumé with the phone number removed.
 
-Drag on the terrain or focus the map and use the arrow keys. The reset button restores the initial view. Reduced-motion settings disable animated interpolation. The map still shows its four section links when WebGL is unavailable.
+## Globe data
+
+Drag the globe, focus it and use the arrow keys, or press Play to spin. Select a highlighted country, its label or a row in the country directory. Each organization opens the matching walkthrough, work entry or education section. The directory also works without the globe renderer. Reduced motion skips animated transitions.
+
+Markers indicate countries. Routes are visual links from Chennai. Work and academic entries use the locations in the résumé. Open-source organizations use the following documented bases.
+
+- [Juspay](https://juspay.io/about) has its headquarters in Bengaluru, India.
+- [Kestra](https://kestra.io/about-us) lists headquarters in both France and the United States.
+- [Shopstr Markets](https://github.com/shopstr-eng) and [OpenMetadata](https://github.com/open-metadata) list the United States on GitHub.
+- The [Python Software Foundation](https://www.python.org/psf/records/) is domiciled in Delaware, United States.
+- [Layer5](https://layer5.io/company/about) has its headquarters in Austin, United States, and an engineering office in Edinburgh, United Kingdom.
+
+Organizations with more than one listed base share the same walkthrough. The Global group holds contributions without a verified organizational country. Personal maintainer locations and research funding sources are excluded.
+
+The geographic data comes from [Natural Earth](https://www.naturalearthdata.com/) at 1:110 million scale, distributed by [world-atlas](https://github.com/topojson/world-atlas). See [third-party notices](public/third-party-notices.txt).
 
 ## Brand asset sources
 

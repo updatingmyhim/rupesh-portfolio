@@ -7,7 +7,8 @@ import {
   FileText,
   Github,
   Linkedin,
-  Layers,
+  Earth,
+  Move,
   Mail,
   Menu,
   Pause,
@@ -21,6 +22,7 @@ import {
 import { projects, experiences, skills } from './content.js';
 import { mountWalkthrough } from './walkthrough.js';
 import { createCovers } from './visuals.js';
+import { setupGlobe } from './globe-menu.js';
 import { setupReel } from './reel.js';
 
 const timeInChennai = new Intl.DateTimeFormat('en-US', {
@@ -72,7 +74,7 @@ document.querySelector('#experience-list').innerHTML = experiences
   )
   .join('');
 document.querySelector('#skill-list').innerHTML = skills.map((skill) => `<span>${skill}</span>`).join('');
-mountWalkthrough(document.querySelector('#contribution-list'));
+const openContribution = mountWalkthrough(document.querySelector('#contribution-list'));
 createIcons({
   icons: {
     ArrowUp,
@@ -80,7 +82,8 @@ createIcons({
     FileText,
     Github,
     Linkedin,
-    Layers,
+    Earth,
+    Move,
     Mail,
     Menu,
     Pause,
@@ -118,20 +121,7 @@ document.querySelectorAll('[data-project]').forEach((button) => {
 setupReel(viewProject);
 
 const map = document.querySelector('.map-dialog');
-let atlasRequested = false;
-document.querySelector('.map-open').addEventListener('click', () => {
-  map.showModal();
-  if (atlasRequested) return;
-  atlasRequested = true;
-  import('./atlas.js')
-    .then(({ createAtlas }) => createAtlas(map.querySelector('.atlas-stage')))
-    .catch(() => {
-      atlasRequested = false;
-    });
-});
-map.querySelectorAll('.map-pin').forEach((pin) => {
-  pin.addEventListener('click', () => map.close());
-});
+setupGlobe(map, openContribution);
 for (const dialog of [projectDialog, map]) {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
