@@ -1,3 +1,10 @@
+---
+import Flight from '../components/Flight.astro';
+import Work from '../components/Work.astro';
+import { experiences, skills } from '../content.js';
+const base = import.meta.env.BASE_URL;
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -14,12 +21,14 @@
       content="Projects, open source, and experience across full-stack engineering, AI and Web3."
     />
     <meta property="og:type" content="website" />
-    <link rel="preload" as="image" href="/summit.webp" fetchpriority="high" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin />
+    <link rel="preload" as="image" href={base + 'summit.webp'} fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href={base + 'fonts/dm-sans.woff2'} crossorigin />
     <meta property="og:image" content="https://updatingmyhim.github.io/rupesh-portfolio/summit.webp" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
     <title>Rupesh Kumar V S — Software Engineer</title>
-    <script type="module" src="/src/main.js"></script>
+    <script>
+      import '../main.js';
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to selected work</a>
@@ -43,58 +52,30 @@
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="intro">
-        <div class="landscape" aria-hidden="true">
-          <img src="/summit.webp" alt="" width="1774" height="887" fetchpriority="high" />
-        </div>
-        <div class="wrap hero-inner">
-          <div class="intro">
-            <p class="location">
-              <span class="signal"></span>Chennai, India <span class="separator"></span
-              ><time id="local-time"></time>
-            </p>
-            <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
-            <p class="lead">I build AI agents and real-time systems.</p>
-            <p class="intro-detail">India’s sole representative at the BYOS-1 CubeSat program.</p>
-            <div class="hero-actions">
-              <button class="button primary" id="start-reel" aria-haspopup="dialog">
-                <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
-              </button>
-              <a class="resume-link" href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener">
-                <i data-lucide="file-text"></i>Résumé
-              </a>
-            </div>
-          </div>
-          <div class="hero-footer">
-            <a class="scroll-link" href="#work"
-              ><span aria-hidden="true" class="mouse"></span>Scroll to explore</a
-            >
-            <button class="map-open" aria-haspopup="dialog"><i data-lucide="earth"></i>3D globe</button>
-          </div>
-        </div>
-      </section>
+      <Flight />
 
       <section class="proof wrap" aria-label="Career highlights">
         <a href="#experience"
-          ><strong>1 <em>of</em> 42</strong
-          ><span>Selected worldwide for BYOS-1<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
-        ></a>
+          ><strong>1 <em>of</em> 42</strong><span
+            >Selected worldwide for BYOS-1<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
+          ></a
+        >
         <a href="#open-source"
-          ><strong>29</strong
-          ><span
-            >Merged PRs across 15 organizations<i
-              data-lucide="arrow-down-right"
-              class="proof-arrow"
+          ><strong>29</strong><span
+            >Merged PRs across 15 organizations<i data-lucide="arrow-down-right" class="proof-arrow"
             ></i></span
-        ></a>
+          ></a
+        >
         <a href="#competition"
-          ><strong>25<em>+</em></strong
-          ><span>Hackathon finals<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
-        ></a>
+          ><strong>25<em>+</em></strong><span
+            >Hackathon finals<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
+          ></a
+        >
         <a href="#research"
-          ><strong>17,354</strong
-          ><span>Examples in my AI benchmark<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
-        ></a>
+          ><strong>17,354</strong><span
+            >Examples in my AI benchmark<i data-lucide="arrow-down-right" class="proof-arrow"></i></span
+          ></a
+        >
       </section>
       <div class="wrap portfolio">
         <aside class="rail">
@@ -110,7 +91,11 @@
             <a href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener"
               ><i data-lucide="file-text"></i>Résumé</a
             >
-            <span class="github-handle"><i data-lucide="github" aria-hidden="true"></i><span class="sr-only">GitHub </span>victrvondoom</span>
+            <span class="github-handle"
+              ><i data-lucide="github" aria-hidden="true"></i><span class="sr-only"
+                >GitHub
+              </span>victrvondoom</span
+            >
             <a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener"
               ><i data-lucide="linkedin"></i>LinkedIn</a
             >
@@ -124,7 +109,7 @@
                 <i data-lucide="circle-play"></i>Play showreel
               </button>
             </div>
-            <div class="projects" id="project-list"></div>
+            <Work />
           </section>
 
           <section class="experience-section" id="experience">
@@ -133,7 +118,7 @@
                 <h2>Experience<span>.</span></h2>
                 <figure class="orbit">
                   <img
-                    src="/cubesat.webp"
+                    src={base + 'cubesat.webp'}
                     width="1254"
                     height="1254"
                     loading="lazy"
@@ -142,7 +127,20 @@
                   <figcaption>CubeSat illustration <span>Paris, 2026</span></figcaption>
                 </figure>
               </div>
-              <div class="timeline" id="experience-list"></div>
+              <div class="timeline" id="experience-list">
+                {
+                  experiences.map((item) => (
+                    <article>
+                      <p class="micro">
+                        {item.date} · {item.place}
+                      </p>
+                      <h3>{item.organization}</h3>
+                      <p class="role">{item.role}</p>
+                      <p>{item.text}</p>
+                    </article>
+                  ))
+                }
+              </div>
             </div>
           </section>
 
@@ -166,16 +164,37 @@
             </div>
             <div class="impact-picks" aria-label="Featured engineering results">
               <button data-feature="juspay">
-                <span>Juspay <i data-lucide="arrow-down-right"></i></span><strong>3</strong>Race conditions
-                fixed
+                <span
+                  ><img
+                    class="brand-mini"
+                    alt=""
+                    width="26"
+                    height="26"
+                    src={base + 'brands/juspay.webp'}
+                  />Juspay <i data-lucide="arrow-down-right"></i></span
+                ><strong>3</strong>Race conditions fixed
               </button>
               <button data-feature="tiled">
-                <span>rs-tiled <i data-lucide="arrow-down-right"></i></span><strong>21%</strong>Less load time
-                in a Rust benchmark
+                <span
+                  ><img
+                    class="brand-mini"
+                    alt=""
+                    width="26"
+                    height="26"
+                    src={base + 'brands/tiled.webp'}
+                  />rs-tiled <i data-lucide="arrow-down-right"></i></span
+                ><strong>21%</strong>Less load time in a Rust benchmark
               </button>
               <button data-feature="scikit-hep">
-                <span>Scikit-HEP <i data-lucide="arrow-down-right"></i></span><strong>161</strong>Tests passed
-                after the quantile fix
+                <span
+                  ><img
+                    class="brand-mini"
+                    alt=""
+                    width="26"
+                    height="26"
+                    src={base + 'brands/scikit-hep.webp'}
+                  />Scikit-HEP <i data-lucide="arrow-down-right"></i></span
+                ><strong>161</strong>Tests passed after the quantile fix
               </button>
             </div>
             <div class="contribution-studio" id="contribution-list"></div>
@@ -195,8 +214,8 @@
             <div class="opportunity">
               <p>Hiring for backend, platform or AI engineering?</p>
               <a class="button primary" href="mailto:vsrupeshoffl@gmail.com?subject=Engineering%20opportunity"
-                >Contact me <i data-lucide="mail"></i
-              ></a>
+                >Contact me <i data-lucide="mail"></i></a
+              >
             </div>
           </section>
 
@@ -239,14 +258,13 @@
                     class="quiet-link"
                     href="https://github.com/Anonymous-Agent-skills/STAMP"
                     target="_blank"
-                    rel="noopener"
-                    >Research repository</a
+                    rel="noopener">Research repository</a
                   >
                 </article>
                 <article>
                   <p class="micro">Technical skills</p>
                   <h3>Tools I work with</h3>
-                  <div class="skills" id="skill-list"></div>
+                  <div class="skills" id="skill-list">{skills.map((skill) => <span>{skill}</span>)}</div>
                 </article>
                 <article id="competition">
                   <p class="micro">Competitive programming &amp; community</p>
@@ -275,8 +293,13 @@
             <a class="email" href="mailto:vsrupeshoffl@gmail.com">vsrupeshoffl@gmail.com</a>
           </div>
           <div class="footer-links">
-            <span class="github-handle"><i data-lucide="github" aria-hidden="true"></i><span class="sr-only">GitHub </span>victrvondoom</span><a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener">LinkedIn</a
-            ><a href="#top">Back to top</a>
+            <span class="github-handle"
+              ><i data-lucide="github" aria-hidden="true"></i><span class="sr-only"
+                >GitHub
+              </span>victrvondoom</span
+            ><a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener">LinkedIn</a><a
+              href="#top">Back to top</a
+            >
           </div>
         </div>
       </footer>

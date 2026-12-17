@@ -1,0 +1,139 @@
+---
+import { contributions } from '../contributions.js';
+import { orgPlaces } from '../places.js';
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="flight">
+  <section class="hero" aria-labelledby="intro">
+    <div class="landscape" aria-hidden="true">
+      <img src={base + 'summit.webp'} alt="" width="1774" height="887" fetchpriority="high" />
+    </div>
+    <div class="orbital-lines" aria-hidden="true">
+      <svg viewBox="0 0 800 800" fill="none">
+        <g stroke="currentColor">
+          <circle cx="400" cy="400" r="312"></circle>
+          <circle cx="400" cy="400" r="338" stroke-dasharray="1 7"></circle>
+          <path
+            d="M400 40v28m0 664v28M40 400h28m664 0h28M164 164l12 12m448 448 12 12M164 636l12-12m448-448 12-12"
+          ></path>
+        </g>
+        <circle cx="712" cy="400" r="6" fill="#ed3b25"></circle>
+      </svg>
+    </div>
+    <div class="craft" aria-hidden="true">
+      <svg class="trajectory" viewBox="0 0 600 600" fill="none">
+        <g transform="rotate(-23 300 300)">
+          <ellipse
+            cx="300"
+            cy="300"
+            rx="378"
+            ry="108"
+            stroke="#707b89"
+            stroke-opacity=".36"
+            stroke-width="1.3"></ellipse>
+          <circle cx="650" cy="259" r="6.6" fill="#ef3828"></circle>
+          <circle cx="-50" cy="341" r="4.3" fill="#a4afbb"></circle>
+        </g>
+      </svg>
+      <img
+        class="craft-cover"
+        src={base + 'craft.webp'}
+        width="1000"
+        height="1000"
+        alt=""
+        fetchpriority="high"
+      />
+      <img class="craft-assembly" src={base + 'assembly.webp'} width="1000" height="1000" alt="" />
+      <canvas class="spacecraft"></canvas>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="location">
+          <span class="signal"></span>Chennai, India <span class="separator"></span><time id="local-time"
+          ></time>
+        </p>
+        <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
+        <p class="lead">I build AI agents and real-time systems.</p>
+        <p class="intro-detail">India’s sole representative at the BYOS-1 CubeSat program.</p>
+        <div class="hero-actions">
+          <button class="button primary" id="start-reel" aria-haspopup="dialog">
+            <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
+          </button>
+          <a class="resume-link" href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener">
+            <i data-lucide="file-text"></i>Résumé
+          </a>
+        </div>
+      </div>
+      <div class="mission-copy" inert>
+        <p class="micro"><span class="signal"></span>BYOS-1 &nbsp;/&nbsp; Paris, France</p>
+        <h2>Six systems<span>.</span><br />Five days<span>.</span></h2>
+        <p>
+          As India’s only representative, I coordinated six subsystems to help our team build a working
+          CubeSat prototype in five days.
+        </p>
+        <a class="text-button" href="#experience">My role in Paris <i data-lucide="arrow-down-right"></i></a>
+      </div>
+      <div class="hero-footer">
+        <a class="scroll-link" href="#work"
+          ><span aria-hidden="true" class="mouse"></span><span class="scroll-label">Scroll to explore</span
+          ></a
+        >
+        <div class="scene-switch" aria-label="Intro scenes" role="group">
+          {
+            ['Introduction', 'CubeSat', 'Open source'].map((label, i) => (
+              <button type="button" title={label} aria-label={label} data-chapter={i}>
+                <span />
+              </button>
+            ))
+          }
+        </div>
+        <button class="map-open" aria-haspopup="dialog"><i data-lucide="earth"></i>3D globe</button>
+      </div>
+    </div>
+    <div class="logo-flight" inert>
+      <div class="logo-copy">
+        <p class="micro">Open source</p>
+        <h2>29<span>.</span></h2>
+        <p>Merged pull requests<br />across {contributions.length} organizations.</p>
+        <a href="#open-source" class="text-button">Explore the code <i data-lucide="arrow-down-right"></i></a>
+      </div>
+      <div class="contribution-preview" aria-hidden="true">
+        <span class="micro"></span>
+        <strong></strong>
+        <p></p>
+      </div>
+      <div class="logo-path">
+        <div class="orbit-rule" aria-hidden="true"></div>
+        {
+          contributions.map((org) => (
+            <a
+              href={'#oss-' + org.id}
+              aria-label={'Explore ' + org.name}
+              class="medallion"
+              data-name={org.name}
+              data-preview={org.title}
+              data-place={orgPlaces(org.id)
+                .map((place) => place.name)
+                .join(' / ')}
+            >
+              <span class="capsule">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <span class="rim" style={'--slice:' + i} />
+                ))}
+                <span class="enamel">
+                  <img
+                    alt=""
+                    src={base + 'brands/' + org.id + (org.id === 'layer5' ? '.svg' : '.webp')}
+                    width="100"
+                    height="100"
+                  />
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>

@@ -301,43 +301,53 @@ export function paint(canvas, theme, time) {
 
 export function createCovers() {
   const covers = document.querySelectorAll('.project-open canvas');
-  const still = (canvas) => paint(canvas, canvas.dataset.theme, 0.89);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const animations = new WeakMap();
-  function animate(canvas) {
-    if (reduced.matches || animations.has(canvas)) return;
-    const start = performance.now();
-    let last = 0;
-    function tick(now) {
-      const time = clamp((now - start) / 4400);
-      if (now - last >= 1000 / 30 || time === 1) {
-        paint(canvas, canvas.dataset.theme, time);
-        last = now;
-      }
-      if (time < 1) animations.set(canvas, requestAnimationFrame(tick));
-      else animations.delete(canvas);
+  const visible = new Set();
+  const previous = new WeakMap();
+  let frame = 0;
+  // Scrub from first appearance to the center of the viewport. Keep the
+  // result readable as the card continues up the page.
+  function render() {
+    frame = 0;
+    for (const canvas of visible) {
+      const { top, height } = canvas.closest('article').getBoundingClientRect();
+      const progress = clamp((innerHeight - top - height * 0.055) / (innerHeight * 0.34 + height * 0.42));
+      const smooth = progress * progress * (3 - 2 * progress);
+      const time = reduced.matches ? 0.89 : 0.055 + 0.865 * smooth;
+      if (previous.get(canvas) === time) continue;
+      previous.set(canvas, time);
+      const tilt = reduced.matches ? 0 : 1 - smooth;
+      canvas.closest('button').style.transform = tilt
+        ? 'perspective(1200px) translateY(' +
+          22 * tilt +
+          'px) rotateX(' +
+          tilt * 10 +
+          'deg) scale(' +
+          (1 - 0.055 * tilt) +
+          ')'
+        : '';
+      paint(canvas, canvas.dataset.theme, time);
     }
-    animations.set(canvas, requestAnimationFrame(tick));
+  }
+  function schedule() {
+    if (visible.size && !frame) frame = requestAnimationFrame(render);
   }
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const canvas = entry.target;
-        if (entry.intersectionRatio >= 0.25) {
-          animate(canvas);
-        } else if (!entry.isIntersecting) {
-          cancelAnimationFrame(animations.get(canvas));
-          animations.delete(canvas);
-        }
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
       }
+      schedule();
     },
-    { threshold: [0, 0.25] },
+    { rootMargin: '90px 0px' },
   );
-  for (const canvas of covers) {
-    observer.observe(canvas);
-    canvas.closest('button').addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') animate(canvas);
-    });
-  }
-  document.fonts.ready.then(() => covers.forEach(still));
+  for (const canvas of covers) observer.observe(canvas);
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  document.fonts.ready.then(() => {
+    for (const canvas of covers) previous.delete(canvas);
+    schedule();
+  });
 }

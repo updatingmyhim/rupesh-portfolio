@@ -158,7 +158,7 @@ export function setupGlobe(dialog, openContribution, viewProject) {
   dialog.querySelector('.globe-reset').addEventListener('click', () => {
     filter.value = 'all';
     renderGroups();
-    globe.reset();
+    globe?.reset();
   });
 
   async function show(code) {

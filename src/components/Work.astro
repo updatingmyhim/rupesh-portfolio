@@ -1,0 +1,34 @@
+---
+import { projects } from '../content.js';
+---
+
+<div class="projects" id="project-list">
+  {
+    projects.map((project, index) => (
+      <article class="project">
+        <button
+          class="project-open"
+          type="button"
+          data-project={index}
+          aria-haspopup="dialog"
+          aria-label={'Explore ' + project.name}
+        >
+          <div class="project-art" aria-hidden="true">
+            <canvas width="1500" height="960" data-theme={project.theme} />
+          </div>
+          <div class="project-caption">
+            <h3>{project.name}</h3>
+            <p class="project-category">
+              {project.category.split(' · ').map((category) => (
+                <span>{category}</span>
+              ))}
+            </p>
+            <span class="project-icon">
+              <i data-lucide="plus" />
+            </span>
+          </div>
+        </button>
+      </article>
+    ))
+  }
+</div>

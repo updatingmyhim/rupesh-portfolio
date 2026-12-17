@@ -2,7 +2,9 @@
 
 [Live portfolio](https://updatingmyhim.github.io/rupesh-portfolio/)
 
-The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
+The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. The project covers also advance and rewind with the scroll position.
+
+The Three.js CubeSat is an original illustration of a 1U satellite. It shows the integration concept and does not reproduce the team's engineering drawings. The browser draws it only while it is visible and moving. On devices without WebGL 2, two stills rendered from the same model show the assembly stages. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
 
 The [open-source showcase](https://updatingmyhim.github.io/rupesh-portfolio/#open-source) presents the problem, code change and outcome for each organization. Play highlights runs the Juspay, rs-tiled and Scikit-HEP stories in sequence. Select a metric to jump to the result. Share an individual walkthrough using its permalink, for example [Scikit-HEP](https://updatingmyhim.github.io/rupesh-portfolio/#oss-scikit-hep).
 
@@ -14,21 +16,24 @@ The `main` branch holds the source. GitHub Pages serves the compiled contents of
 
 ## Run locally
 
-Use Node.js 20.19+ or 22.12+.
+This static site uses Astro 6.3.8. Use Node.js 22.12+ and npm 9.6.5 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run build` to produce the static site in `dist/`. Run `npm run preview` to check the production build. The relative asset paths support deployment at a domain root or a repository subpath.
+Run `npm run build` to produce the static site in `dist/`. Run `npm run preview` to check the production build. Open the server URL at `/rupesh-portfolio/`. The GitHub Pages site and base path are configured in `astro.config.mjs`.
 
 ## Update content
 
 - `src/content.js` contains project details, experience, and skills.
 - `src/contributions.js` contains the three steps for each contribution. Keep organization IDs stable for shared links.
 - `src/upstream.js` holds selected commit links. The visuals in `src/diagrams.js` illustrate the steps, and `src/walkthrough.js` controls playback.
-- `index.html` contains the introduction, education, research, and contact links.
+- `src/pages/index.astro` contains the main layout, education, research, and contact links.
+- `src/components/Flight.astro` defines the opening scenes. `src/flight.js` maps scroll position to the model and logo transforms. `src/flight.css` styles the scenes and logo surfaces.
+- `src/satellite.js` builds and lights the Three.js model. The fallback files are `public/craft.webp` and `public/assembly.webp`.
+- `src/components/Work.astro` renders the six project cards at build time.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
 - `src/atlas.js` projects the globe, borders and routes from Chennai using Three.js vectors and matrices with a Canvas renderer.

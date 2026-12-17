@@ -170,7 +170,17 @@ export function mountWalkthrough(root) {
       })
       .join('');
     panel.querySelector('.case-permalink').href = '#oss-' + entry.id;
-    panel.querySelector('.walkthrough-logo').src = logoPath(entry.id);
+    const heroLogo = panel.querySelector('.walkthrough-logo');
+    if (heroLogo.getAttribute('src') !== logoPath(entry.id)) {
+      heroLogo.src = logoPath(entry.id);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroLogo.getAnimations().forEach((animation) => animation.cancel());
+        heroLogo.animate(
+          [{ transform: 'perspective(140px) rotateY(65deg) rotateZ(-14deg)', opacity: 0.25 }, {}],
+          { duration: 400, easing: 'ease-out' },
+        );
+      }
+    }
     panel.querySelector('.walkthrough-organization').textContent = entry.name;
     panel.querySelector('.walkthrough-area').textContent = entry.area;
     panel.querySelector('#walkthrough-title').textContent = entry.title;
@@ -244,6 +254,15 @@ export function mountWalkthrough(root) {
     if (!location.hash.startsWith('#oss-')) return;
     jump(contributions.findIndex((entry) => '#oss-' + entry.id === location.hash));
   }
+  // Repeating an existing fragment doesn't dispatch another hashchange.
+  document.querySelectorAll('.medallion').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      openHash();
+    });
+  });
   window.addEventListener('hashchange', openHash);
   if (location.hash.startsWith('#oss-')) requestAnimationFrame(openHash);
 
