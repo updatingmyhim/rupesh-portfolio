@@ -1,5 +1,6 @@
 import './style.css';
-import { projects, experiences, contributions, skills } from './content.js';
+import { projects, experiences, skills } from './content.js';
+import { mountWalkthrough } from './walkthrough.js';
 
 // Content is maintained in content.js and bundled with the site.
 const renderMetrics = (metrics) => metrics.map(([value, label]) =>
@@ -30,16 +31,7 @@ document.querySelector('#experience-list').innerHTML = experiences.map((experien
   <p class="role">${experience.role}</p><p>${experience.text}</p></article>
 `).join('');
 
-const renderContributions = (entries) => entries.map(([organization, count, text]) => `
-  <article><div><h3>${organization}</h3><span class="micro">${count}</span></div><p>${text}</p></article>
-`).join('');
-
-document.querySelector('#contribution-list').innerHTML = `
-  ${renderContributions(contributions.slice(0, 6))}
-  <details class="more-contributions"><summary>See all 15 organizations</summary><div class="contributions">
-    ${renderContributions(contributions.slice(6))}
-  </div></details>
-`;
+mountWalkthrough(document.querySelector('#contribution-list'));
 document.querySelector('#skill-list').innerHTML = skills.map((skill) => `<span>${skill}</span>`).join('');
 
 const dialog = document.querySelector('.case-dialog');

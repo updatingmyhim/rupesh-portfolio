@@ -96,24 +96,6 @@ export const experiences = [
   },
 ];
 
-export const contributions = [
-  ['Juspay', '3 merged', 'Fixed Kolu’s retention race conditions and Olai’s keyboard focus across seven menus.'],
-  ['Kestra', '4 merged', 'Improved Docker mount validation and graph edge keys. Added 46 Vitest tests.'],
-  ['rs-tiled', '4 merged', 'Aligned object bounds and reduced parsing allocations. Median map loads improved by up to 27%.'],
-  ['Stable Channels', '3 merged', 'Fixed UTC date handling across Android and iOS and corrected chart rounding.'],
-  ['Shopstr', '2 merged', 'Preserved native currency when rates were missing and corrected sub-satoshi conversion.'],
-  ['scikit-hep', '2 merged', 'Fixed an exact quantile/CDF inverse and extended support for SI units.'],
-  ['typeshed', '1 merged', 'Corrected xmltodict callback types for force_list and force_cdata.'],
-  ['OpenMetadata', '1 merged', 'Fixed empty Impact Analysis CSV exports for single-column lineage filters.'],
-  ['Kartograf', '1 merged', 'Corrected internet registry parsing for paths containing “arin”.'],
-  ['Layer5 Sistent', '1 merged', 'Added an opt-in tenant-branded widget header with eight new tests.'],
-  ['MostroP2P', '1 merged · 1 reviewed', 'Added an MCP tool for counterparty ratings and reviewed command-line order chat.'],
-  ['JoinMarket Jam', '1 merged', 'Aligned Node and npm minimums with locked dependencies.'],
-  ['Citadel Portal', '1 merged', 'Added a control for clearing suppressed OpenSwap maker records.'],
-  ['Nostream', '1 merged', 'Fixed migration documentation that exposed internal file paths.'],
-  ['Kern (odudex)', 'Co-authored', 'Added offscreen simulator screenshots for every board and published them through CI.'],
-];
-
 export const skills = [
   'Python', 'Java', 'C++', 'SQL', 'FastAPI', 'Node.js', 'React', 'Next.js', 'SolidJS', 'PostgreSQL',
   'MySQL', 'MongoDB', 'AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Git', 'MCP', 'RAG', 'LangChain', 'Smart contracts',

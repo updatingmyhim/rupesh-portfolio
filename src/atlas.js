@@ -30,9 +30,9 @@ function makeTerrain(world) {
   surface.rotateX(-Math.PI / 2);
   const positions = surface.attributes.position;
   const colors = [];
-  const valley = new Color('#446c48');
-  const grass = new Color('#9aa96b');
-  const summit = new Color('#dce0a0');
+  const valley = new Color('#758ab5');
+  const grass = new Color('#c2d1ee');
+  const summit = new Color('#f2f6ff');
   const shade = new Color();
 
   for (let index = 0; index < positions.count; index++) {
@@ -68,12 +68,12 @@ function makeTerrain(world) {
     }
   }
   const lines = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(contours, 3));
-  world.add(new LineSegments(lines, new LineBasicMaterial({ color: '#263e27', transparent: true, opacity: 0.28 })));
+  world.add(new LineSegments(lines, new LineBasicMaterial({ color: '#435e92', transparent: true, opacity: 0.28 })));
 
   const bands = [
-    [0.27, 0.057, '#506d51'], [0.075, -0.115, '#a2a87b'],
-    [0.10, -0.203, '#536745'], [0.10, -0.303, '#3b533b'],
-    [0.17, -0.438, '#263f30'], [0.055, -0.55, '#688061'],
+    [0.27, 0.057, '#9baecd'], [0.075, -0.115, '#ebf1ff'],
+    [0.10, -0.203, '#91a4c8'], [0.10, -0.303, '#738ab6'],
+    [0.17, -0.438, '#5e76a6'], [0.055, -0.55, '#a8bcdf'],
   ];
   for (const [thickness, y, color] of bands) {
     const layer = new Mesh(new BoxGeometry(width, thickness, depth), new MeshStandardMaterial({ color, roughness: 1 }));
@@ -95,7 +95,7 @@ function makeRoutes(world) {
       coordinates.push(new Vector3(a, heightAt(a, b) + 0.04, b));
     }
     const route = new Line(new BufferGeometry().setFromPoints(coordinates),
-      new LineDashedMaterial({ color: '#f3efae', dashSize: 0.095, gapSize: 0.065, transparent: true, opacity: 0.94 }));
+      new LineDashedMaterial({ color: '#2759d1', dashSize: 0.095, gapSize: 0.065, transparent: true, opacity: 0.94 }));
     route.computeLineDistances();
     world.add(route);
   }
@@ -122,9 +122,9 @@ export function createAtlas(stage) {
   scene.add(world);
   makeTerrain(world);
   const points = makeRoutes(world);
-  scene.add(new AmbientLight('#faf7de', 0.27));
-  scene.add(new HemisphereLight('#fff2cc', '#4d6551', 2.0));
-  const sun = new DirectionalLight('#fff8d5', 2.1);
+  scene.add(new AmbientLight('#f7faff', 0.27));
+  scene.add(new HemisphereLight('#f6faff', '#6075ad', 2.0));
+  const sun = new DirectionalLight('#fbfdff', 2.1);
   sun.position.set(-7, 10, -3);
   scene.add(sun);
 
@@ -179,7 +179,7 @@ export function createAtlas(stage) {
     viewHeight = stage.clientHeight;
     if (!viewWidth || !viewHeight) return;
     const ratio = viewWidth / viewHeight;
-    const halfWidth = Math.max(5.8, 3.95 * ratio);
+    const halfWidth = Math.max(6.0, 4.24 * ratio);
     camera.left = -halfWidth;
     camera.right = halfWidth;
     camera.top = halfWidth / ratio;
