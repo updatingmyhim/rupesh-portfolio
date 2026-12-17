@@ -4,7 +4,11 @@
 
 The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The mountain panorama and CubeSat are original generated illustrations.
 
-Each organization has a three-step walkthrough with optional playback and links to upstream projects. The [3D globe](https://updatingmyhim.github.io/rupesh-portfolio/#globe) loads on demand from the home page or Open source section.
+The [open-source showcase](https://updatingmyhim.github.io/rupesh-portfolio/#open-source) presents the problem, code change and outcome for each organization. Play highlights runs the Juspay, rs-tiled and Scikit-HEP stories in sequence. Select a metric to jump to the result. Share an individual walkthrough using its permalink, for example [Scikit-HEP](https://updatingmyhim.github.io/rupesh-portfolio/#oss-scikit-hep).
+
+The showcase links to 26 selected commits in 14 projects. Nostream links to the project because the specific commit could not be identified. The résumé supplies the overall pull request counts, including work on shared changes and reviews. The [rs-tiled benchmark](https://github.com/mapeditor/rs-tiled/commit/6a678764de73a8da6222038e248a8db110d6f926) measures a 21% reduction in loading time for 128 objects with 16 points each.
+
+Use the country filter to narrow the list, or select a flag on a walkthrough to locate the organization. The [3D globe](https://updatingmyhim.github.io/rupesh-portfolio/#globe) loads on demand from the home page or Open source section.
 
 The `main` branch holds the source. GitHub Pages serves the compiled contents of `dist/` from the root of `gh-pages` with a `.nojekyll` file. Rebuild and publish that branch after changing the source.
 
@@ -22,7 +26,8 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 ## Update content
 
 - `src/content.js` contains project details, experience, and skills.
-- `src/contributions.js` contains the résumé-based contribution walkthroughs and upstream links.
+- `src/contributions.js` contains the three steps for each contribution. Keep organization IDs stable for shared links.
+- `src/upstream.js` holds selected commit links. The visuals in `src/diagrams.js` illustrate the steps, and `src/walkthrough.js` controls playback.
 - `index.html` contains the introduction, education, research, and contact links.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
@@ -61,6 +66,8 @@ The other offices filter links to [Juspay](https://juspay.io/about) in Brazil, I
 The geographic data comes from [Natural Earth](https://www.naturalearthdata.com/) at 1:110 million scale, distributed by [world-atlas](https://github.com/topojson/world-atlas). See [third-party notices](public/third-party-notices.txt).
 
 ## Brand asset sources
+
+Country flags come from [flag-icons 7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2) under the [MIT license](public/flags/LICENSE.txt).
 
 Project icons and organization avatars identify the upstream projects. Kartograf uses the avatar shown by its GitHub organization.
 

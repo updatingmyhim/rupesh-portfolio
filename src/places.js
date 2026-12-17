@@ -177,3 +177,25 @@ export const globalGroup = {
     issue('bitcoin', 'Distributed project'),
   ],
 };
+
+// The directory and walkthroughs use the same organization bases.
+// Additional offices and project vendors do not count as contributor locations.
+export function orgPlaces(brand, type = 'merge') {
+  return [...places, globalGroup].filter((p) => p.entries.some((e) => e.brand === brand && e.type === type));
+}
+
+export function locationMark(place) {
+  if (place.code !== 'GL')
+    return `<img class="country-flag" src="${import.meta.env.BASE_URL}flags/${place.code.toLowerCase()}.svg" width="16" height="12" alt="">`;
+  return '<svg class="world-mark" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.4" ry="8"/><path d="M2 10h16"/></svg>';
+}
+
+export function locationText(brand, type = 'merge', compact = false) {
+  const bases = orgPlaces(brand, type);
+  const labels = bases.map((place) => {
+    let name = place.name;
+    if (compact && bases.length > 1) name = { GB: 'UK', US: 'US' }[place.code] || name;
+    return `<span>${locationMark(place)}${name}</span>`;
+  });
+  return labels.join('');
+}

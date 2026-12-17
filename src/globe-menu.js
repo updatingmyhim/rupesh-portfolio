@@ -1,5 +1,5 @@
 import { logoPath } from './walkthrough.js';
-import { places, globalGroup, reports } from './places.js';
+import { places, globalGroup, reports, locationText } from './places.js';
 
 const chevron =
   '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 8 4 4 4-4"/></svg>';
@@ -38,7 +38,7 @@ export function setupGlobe(dialog, openContribution, viewProject) {
     .map(
       ([brand, [name, repo]]) =>
         `<a id="report-${brand}" href="https://github.com/${repo}" target="_blank" rel="noopener" aria-label="${name} on GitHub">
-      ${logo(brand)}<span>${name}</span>${arrow}
+      ${logo(brand)}<span>${name}<span class="base-tags">${locationText(brand, 'issue', true)}</span></span>${arrow}
     </a>`,
     )
     .join('');
@@ -160,11 +160,12 @@ export function setupGlobe(dialog, openContribution, viewProject) {
     globe.reset();
   });
 
-  async function show() {
+  async function show(code) {
     if (dialog.open) return;
     dialog.showModal();
-    filter.value = 'all';
+    filter.value = code ? 'merge' : 'all';
     renderGroups();
+    if (code) select(code);
     if (!globe) {
       status.textContent = 'Loading globe…';
       try {
@@ -184,7 +185,11 @@ export function setupGlobe(dialog, openContribution, viewProject) {
   }
   document
     .querySelectorAll('.map-open,.globe-link')
-    .forEach((button) => button.addEventListener('click', show));
+    .forEach((button) => button.addEventListener('click', () => show()));
+  document.querySelector('.walkthrough-locations').addEventListener('click', (event) => {
+    const base = event.target.closest('[data-base]');
+    if (base) show(base.dataset.base);
+  });
   dialog.addEventListener('close', () => {
     globe?.close();
     if (location.hash === '#globe') history.replaceState(null, '', location.pathname + location.search);

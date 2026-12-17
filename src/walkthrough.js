@@ -1,4 +1,7 @@
 import { contributions } from './contributions.js';
+import { upstream } from './upstream.js';
+import { orgPlaces, locationText, locationMark } from './places.js';
+import { diagram } from './diagrams.js';
 import './walkthrough.css';
 
 const sceneNames = ['Problem', 'What I changed', 'Result'];
@@ -9,25 +12,40 @@ export const logoPath = (id) =>
 export function mountWalkthrough(root) {
   root.innerHTML = `
     <nav class="contribution-picker" aria-label="Open-source organizations">
+      <select class="location-filter" aria-label="Filter organizations by country">
+        <option value="all">All locations (${contributions.length})</option>
+        ${[...new Map(contributions.flatMap((e) => orgPlaces(e.id).map((p) => [p.code, p.name])))]
+          .sort((a, b) => a[1].localeCompare(b[1]))
+          .map(([code, name]) => `<option value="${code}">${name}</option>`)
+          .join('')}
+      </select>
+      <div class="org-list" id="org-list">
       ${contributions
         .map(
           (entry, index) => `
-        <button class="org-option" type="button" data-org="${index}" aria-pressed="false" aria-controls="walkthrough-player">
+        <button class="org-option" type="button" data-org="${index}" aria-label="${entry.name}" aria-describedby="bases-${entry.id}" aria-pressed="false" aria-controls="walkthrough-player">
           <img src="${logoPath(entry.id)}" alt="" width="32" height="32" loading="lazy" decoding="async">
-          <span>${entry.name}</span>
+          <span class="org-label">${entry.name}<span class="base-tags" id="bases-${entry.id}">${locationText(entry.id, 'merge', true)}</span></span>
         </button>
       `,
         )
         .join('')}
+      </div>
+      <button type="button" class="toggle-org-list" aria-expanded="false" aria-controls="org-list"></button>
     </nav>
     <section class="walkthrough-player" id="walkthrough-player" aria-labelledby="walkthrough-title">
+      <div class="highlight-track" hidden>
+        <span aria-live="polite"></span>
+        <button type="button">End highlights</button>
+      </div>
       <header class="walkthrough-header">
         <div>
           <div class="walkthrough-identity">
             <img class="walkthrough-logo" alt="" width="44" height="44">
-            <div><p class="walkthrough-organization"></p><p class="micro walkthrough-area"></p></div>
+            <div><p class="walkthrough-organization"></p><div class="walkthrough-locations"></div></div>
           </div>
           <h3 id="walkthrough-title"></h3>
+          <p class="micro walkthrough-area"></p>
         </div>
         <span class="merge-count"></span>
       </header>
@@ -35,7 +53,7 @@ export function mountWalkthrough(root) {
         <div class="walkthrough-copy" aria-live="polite" aria-atomic="true">
           <p class="micro scene-kicker"></p><h4 class="scene-title"></h4><p class="scene-description"></p>
         </div>
-        <ol class="scene-diagram" aria-hidden="true"></ol>
+        <div class="scene-visual" aria-hidden="true"></div>
       </div>
       <div class="walkthrough-controls">
         <button class="scene-play" type="button"><span class="play-icon" aria-hidden="true"></span><span class="play-label">Play</span></button>
@@ -47,11 +65,18 @@ export function mountWalkthrough(root) {
           <button type="button" class="next-scene" aria-label="Next step">›</button>
         </div>
       </div>
-      <div class="walkthrough-sources"></div>
+      <div class="evidence">
+        <div class="evidence-caption">
+          <span><i data-lucide="github"></i><span class="evidence-label"></span></span>
+          <a class="case-permalink" aria-label="Link to this contribution"><i data-lucide="link"></i> Permalink</a>
+        </div>
+        <div class="walkthrough-sources"></div>
+      </div>
     </section>
   `;
 
   const panel = root.querySelector('.walkthrough-player');
+  const filter = root.querySelector('.location-filter');
   const stage = root.querySelector('.walkthrough-scene');
   const copy = root.querySelector('.walkthrough-copy');
   const options = [...root.querySelectorAll('[data-org]')];
@@ -59,7 +84,13 @@ export function mountWalkthrough(root) {
   const play = root.querySelector('.scene-play');
   const previous = root.querySelector('.previous-scene');
   const next = root.querySelector('.next-scene');
-  let org = 0;
+  const track = panel.querySelector('.highlight-track');
+  const featured = [...document.querySelectorAll('[data-feature]')];
+  const highlights = featured.map((button) =>
+    contributions.findIndex((e) => e.id === button.dataset.feature),
+  );
+  let highlight = -1;
+  let org = -1;
   let scene = 0;
   let timer = null;
   let playing = false;
@@ -78,8 +109,12 @@ export function mountWalkthrough(root) {
       panel.style.setProperty('--elapsed', -elapsed + 'ms');
       started = performance.now();
       timer = setTimeout(() => {
-        if (scene === sceneNames.length - 1) updatePlayback(false);
-        else showScene(scene + 1);
+        if (scene < sceneNames.length - 1) showScene(scene + 1);
+        else if (highlight >= 0 && highlight < highlights.length - 1) startHighlight(highlight + 1);
+        else {
+          updatePlayback(false);
+          elapsed = sceneDuration;
+        }
       }, sceneDuration - elapsed);
     }
   }
@@ -93,18 +128,10 @@ export function mountWalkthrough(root) {
     copy.querySelector('.scene-kicker').textContent = sceneNames[index];
     copy.querySelector('.scene-title').textContent = title;
     copy.querySelector('.scene-description').textContent = description;
-    const diagram = stage.querySelector('.scene-diagram');
-    diagram.innerHTML = entry.steps
-      .map(
-        ([label], step) => `
-      <li class="${step === index ? 'current' : ''}">
-        <span class="diagram-mark"></span><div><span class="micro">${sceneNames[step]}</span><strong>${label}</strong></div>
-      </li>`,
-      )
-      .join('');
+    stage.querySelector('.scene-visual').innerHTML = diagram(entry.id, index);
     stepButtons.forEach((button, step) => button.setAttribute('aria-pressed', String(step === index)));
-    previous.disabled = index === 0;
-    next.disabled = index === sceneNames.length - 1;
+    previous.disabled = index === 0 && highlight <= 0;
+    next.disabled = index === sceneNames.length - 1 && (highlight < 0 || highlight === highlights.length - 1);
     if (typeof copy.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       copy.getAnimations().forEach((animation) => animation.cancel());
       copy.animate(
@@ -118,11 +145,31 @@ export function mountWalkthrough(root) {
     updatePlayback(playing);
   }
 
-  function selectOrg(index) {
+  function selectOrg(index, position = -1, step = 0) {
     updatePlayback(false);
-    org = index;
     const entry = contributions[index];
+    if (org !== -1 && location.hash.startsWith('#oss-') && location.hash !== '#oss-' + entry.id)
+      history.replaceState(null, '', '#oss-' + entry.id);
+    org = index;
+    highlight = position;
+    track.hidden = position < 0;
+    track.querySelector('span').textContent =
+      position < 0 ? '' : 'Highlight ' + (position + 1) + ' of ' + highlights.length;
+    if (options[index].hidden) {
+      filter.value = 'all';
+      options.forEach((button) => (button.hidden = false));
+    }
+    sizeList(false);
     options.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    panel.querySelector('.walkthrough-locations').innerHTML = orgPlaces(entry.id)
+      .map((place) => {
+        const base = place.entries.find((e) => e.id === entry.id);
+        const details =
+          place.code === 'GL' ? 'No confirmed country base' : base.note.split(' · ').slice(0, -1).join(' · ');
+        return `<button data-base="${place.code}" title="${details}" aria-label="Explore ${place.name} on the globe" aria-haspopup="dialog">${locationMark(place)}${place.name}</button>`;
+      })
+      .join('');
+    panel.querySelector('.case-permalink').href = '#oss-' + entry.id;
     panel.querySelector('.walkthrough-logo').src = logoPath(entry.id);
     panel.querySelector('.walkthrough-organization').textContent = entry.name;
     panel.querySelector('.walkthrough-area').textContent = entry.area;
@@ -130,32 +177,120 @@ export function mountWalkthrough(root) {
     panel.querySelector('.merge-count').textContent = entry.kind;
     const sources = panel.querySelector('.walkthrough-sources');
     sources.replaceChildren();
-    for (const [url, label] of [
-      [entry.source, entry.sourceLabel ?? 'Upstream repository'],
-      [entry.extraSource, entry.extraLabel],
-    ]) {
-      if (!url) continue;
+    const changes = upstream[entry.id];
+    panel.querySelector('.evidence-label').textContent = changes
+      ? 'View the code on GitHub'
+      : 'Project on GitHub';
+    const links = changes || [[entry.name + ' repository', entry.source]];
+    for (const [label, url] of links) {
       const link = document.createElement('a');
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = label;
+      const detail = document.createElement('span');
+      detail.textContent = label;
+      link.append(detail);
+      if (changes) {
+        const hash = document.createElement('code');
+        hash.textContent = url.split('/').at(-1).slice(0, 7);
+        link.append(hash);
+      }
       sources.append(link);
     }
-    showScene(0);
+    showScene(step);
   }
 
   function selectScene(index) {
     updatePlayback(false);
-    showScene(index);
+    if (index >= 0 && index < sceneNames.length) showScene(index);
+    else if (highlight >= 0) {
+      const target = highlight + (index < 0 ? -1 : 1);
+      if (highlights[target] === undefined) return;
+      selectOrg(highlights[target], target, index < 0 ? sceneNames.length - 1 : 0);
+      revealOrg(org);
+    }
   }
 
-  options.forEach((button, index) => button.addEventListener('click', () => selectOrg(index)));
+  const orgList = root.querySelector('.org-list');
+  const expand = root.querySelector('.toggle-org-list');
+  function sizeList(expanded) {
+    const count = options.filter((button) => !button.hidden).length;
+    expand.hidden = count <= 6;
+    expand.setAttribute('aria-expanded', String(expanded));
+    expand.textContent = expanded ? 'Show fewer' : 'Show all ' + count + ' organizations';
+    orgList.classList.toggle('expanded', expanded);
+  }
+  expand.addEventListener('click', () => {
+    const expanded = expand.getAttribute('aria-expanded') !== 'true';
+    sizeList(expanded);
+    if (!expanded) {
+      revealOrg(org);
+      filter.scrollIntoView({ block: 'nearest' });
+    }
+  });
+  function revealOrg(index) {
+    const el = options[index];
+    const bottom = el.offsetTop + el.offsetHeight;
+    if (el.offsetTop < orgList.scrollTop || bottom > orgList.scrollTop + orgList.clientHeight)
+      orgList.scrollTop = el.offsetTop - orgList.clientHeight / 2 + el.offsetHeight / 2;
+  }
+  function jump(index, step = 0) {
+    if (index < 0) return;
+    selectOrg(index, -1, step);
+    revealOrg(index);
+    panel.scrollIntoView({ block: panel.offsetHeight > innerHeight ? 'start' : 'center' });
+  }
+  function openHash() {
+    if (!location.hash.startsWith('#oss-')) return;
+    jump(contributions.findIndex((entry) => '#oss-' + entry.id === location.hash));
+  }
+  window.addEventListener('hashchange', openHash);
+  if (location.hash.startsWith('#oss-')) requestAnimationFrame(openHash);
+
+  filter.addEventListener('change', () => {
+    options.forEach((button, i) => {
+      button.hidden =
+        filter.value !== 'all' && !orgPlaces(contributions[i].id).some((p) => p.code === filter.value);
+    });
+    orgList.scrollTop = 0;
+    selectOrg(options.findIndex((button) => !button.hidden));
+  });
+  featured.forEach((button, index) => {
+    button.addEventListener('click', () => jump(highlights[index], 2));
+  });
+  function startHighlight(position) {
+    selectOrg(highlights[position], position);
+    revealOrg(org);
+    updatePlayback(true);
+  }
+  document.getElementById('start-highlights').addEventListener('click', () => {
+    startHighlight(0);
+    play.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: panel.offsetHeight > innerHeight ? 'start' : 'center' });
+  });
+  track.querySelector('button').addEventListener('click', () => {
+    selectOrg(org, -1, scene);
+    play.focus({ preventScroll: true });
+  });
+  document.querySelector('.map-dialog').addEventListener('beforetoggle', (event) => {
+    if (event.newState === 'open' && playing) updatePlayback(false);
+  });
+  options.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      selectOrg(index);
+      revealOrg(index);
+      if (matchMedia('(max-width: 820px)').matches || panel.getBoundingClientRect().top < -100)
+        panel.scrollIntoView({ block: 'start' });
+    }),
+  );
   stepButtons.forEach((button, index) => button.addEventListener('click', () => selectScene(index)));
   previous.addEventListener('click', () => selectScene(scene - 1));
   next.addEventListener('click', () => selectScene(scene + 1));
   play.addEventListener('click', () => {
-    if (!playing && elapsed >= sceneDuration) showScene(0);
+    if (!playing && elapsed >= sceneDuration) {
+      if (highlight >= 0) return startHighlight(0);
+      showScene(0);
+    }
     updatePlayback(!playing);
   });
 
@@ -172,6 +307,7 @@ export function mountWalkthrough(root) {
     const index = contributions.findIndex((entry) => entry.id === id);
     if (index < 0) return;
     selectOrg(index);
+    revealOrg(index);
     return panel;
   };
 }

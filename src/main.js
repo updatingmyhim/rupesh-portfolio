@@ -4,6 +4,7 @@ import {
   createIcons,
   ArrowUp,
   ArrowDownRight,
+  Link,
   CirclePlay,
   FileText,
   Github,
@@ -80,6 +81,7 @@ createIcons({
   icons: {
     ArrowUp,
     ArrowDownRight,
+    Link,
     CirclePlay,
     FileText,
     Github,
