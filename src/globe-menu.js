@@ -127,7 +127,8 @@ export function setupGlobe(dialog, openContribution, viewProject) {
       .join('');
     for (const button of labels.children) {
       const country = groups.find((group) => group.code === button.dataset.country);
-      button.hidden = !country;
+      // Keep pins offscreen until the globe has projected their coordinates.
+      button.hidden = true;
       if (!country) continue;
       const brand = country.entries.find((e) => e.brand)?.brand;
       button.innerHTML = `${brand ? logo(brand) : ''}<span>${country.short || country.name}</span>`;

@@ -330,6 +330,7 @@ export function createGlobe(dialog, countries, select) {
     });
   }
   function resize() {
+    if (!active) return;
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     if (!w || !h) return;
@@ -341,7 +342,10 @@ export function createGlobe(dialog, countries, select) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     for (const item of markers) item.el.hidden = !enabled.has(item.code);
     for (const item of markers) item.width = item.el.offsetWidth;
-    request();
+    // Finish projection in the same paint as measurement. Otherwise markers
+    // on the far hemisphere can flash at (0, 0) until the next frame.
+    cancelAnimationFrame(frame);
+    draw(performance.now());
   }
   function rotate(state) {
     spinning = state;
@@ -424,9 +428,9 @@ export function createGlobe(dialog, countries, select) {
       lat = 27;
       scale = motion.matches ? 1 : 0.84;
       selected = country.code;
-      resize();
       if (country.code === 'IN') moveTo(36, 27);
       else focus(country);
+      resize();
     },
     reset() {
       moveTo(36, 27);
