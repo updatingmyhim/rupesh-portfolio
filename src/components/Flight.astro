@@ -1,4 +1,5 @@
 ---
+import { press } from '../press.js';
 import { contributions } from '../contributions.js';
 import { orgPlaces } from '../places.js';
 import { availability } from '../profile.js';
@@ -72,6 +73,10 @@ const base = import.meta.env.BASE_URL;
             )
           }
         </p>
+        <a class="press-badge" href="#press">
+          <img src={base + 'photos/press-face.webp'} width="160" height="160" alt="" />
+          <span><strong>Featured in {press.paper}</strong>{press.badge}</span>
+        </a>
         <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
         <p class="lead">I build AI agents and real-time systems.</p>
         <p class="intro-detail">India’s sole representative at the BYOS-1 CubeSat program.</p>

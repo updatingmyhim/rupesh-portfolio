@@ -65,6 +65,11 @@ const facts = [
                   <i data-lucide="map-pin" />
                   {item.place}
                 </p>
+                {item.press && (
+                  <button class="quiet-link" type="button" data-view={item.press}>
+                    Featured in The Times of India
+                  </button>
+                )}
               </div>
             </article>
           ))
