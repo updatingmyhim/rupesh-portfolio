@@ -1587,7 +1587,7 @@ button.quiet-link {
 .equation-math .katex-display {
   width: max-content;
   margin: 0;
-  padding-block: 3px;
+  padding: 3px 8px 3px 0;
   text-align: left;
 }
 .equation-text {
