@@ -1757,3 +1757,19 @@ button.quiet-link {
     forced-color-adjust: none;
   }
 }
+
+/* Four featured open-source results */
+.section .impact-picks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1180px) {
+  .section .impact-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section .impact-picks button:nth-child(3) {
+    border-left: 0;
+  }
+  .section .impact-picks button:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

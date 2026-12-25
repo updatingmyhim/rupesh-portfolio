@@ -91,6 +91,7 @@ export const places = [
     name: 'United States',
     point: [-98, 39.1],
     entries: [
+      contribution('redhat', 'Headquarters · Raleigh'),
       contribution('python', 'Python Software Foundation'),
       contribution('openmetadata', 'Organization base'),
       contribution('shopstr', 'Shopstr Markets'),

@@ -1,6 +1,7 @@
 // Small visual explanations. The playback controls advance the same scene
 // that the step buttons select. Numbers come from the documented examples.
 const colors = {
+  redhat: '#c40000',
   juspay: '#165ceb',
   kestra: '#7139ca',
   tiled: '#315bb3',
@@ -41,6 +42,13 @@ const top = (label) => txt(18, 23, label, 11, dim, 500);
 
 function scene(id, s) {
   switch (id) {
+    case 'redhat':
+      return (
+        top('pnpm install  /  Server startup') +
+        pair(65, s ? 'vscode-languageserver' : '…server-protocol', s ? 'Declared' : 'Undeclared', s === 1) +
+        pair(109, s === 2 ? 'Server' : 'Undeclared imports', ['Crash', '9 → 0', 'Starts'][s], s !== 0) +
+        center(151, ['ERR_MODULE_NOT_FOUND', 'One shared copy', '1,455 tests passed'][s], 14, accent)
+      );
     case 'juspay':
       return (
         top('Kolu  /  Finished work') +
