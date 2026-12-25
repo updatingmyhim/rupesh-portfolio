@@ -1,0 +1,40 @@
+---
+// An original block character, drawn in code.
+const { name, shirt, shade, pants, hair, skin = '#f2c79b', glasses = false } = Astro.props;
+---
+
+<button class="block-person" type="button" aria-label={'Make ' + name + ' jump'}>
+  <span class="block-tag">{name}</span>
+  <svg viewBox="0 0 160 220" width="160" height="220" aria-hidden="true">
+    <ellipse class="block-shadow" cx="80" cy="212" rx="50" ry="6" fill="#0003"></ellipse>
+    <g class="block-body">
+      <path d="M48 144h31v66H48zM81 144h31v66H81z" fill={pants}></path>
+      <path d="M48 200h31v10H48zM81 200h31v10H81z" fill="#fff"></path>
+      <g class="block-arm left"
+        ><rect x="17" y="78" width="29" height="66" rx="4" fill={shade}></rect><rect
+          x="17"
+          y="126"
+          width="29"
+          height="18"
+          rx="4"
+          fill={skin}></rect></g
+      >
+      <g class="block-arm right"
+        ><rect x="114" y="78" width="29" height="66" rx="4" fill={shade}></rect><rect
+          x="114"
+          y="126"
+          width="29"
+          height="18"
+          rx="4"
+          fill={skin}></rect></g
+      >
+      <rect x="48" y="78" width="64" height="68" rx="3" fill={shirt}></rect>
+      <path d="M68 78h24l-12 17z" fill="#fff"></path>
+      <rect x="56" y="30" width="48" height="46" rx="11" fill={skin}></rect>
+      <path d="M52 46V34q0-17 17-17h26q13 0 13 13v16l-7-9H80l-7 7-8-7-6 9z" fill={hair}></path>
+      <circle cx="71" cy="54" r="3.4" fill="#17181c"></circle><circle cx="89" cy="54" r="3.4" fill="#17181c"></circle>
+      {glasses && <path d="M63 48h15v12H63zM82 48h15v12H82zM78 53h4" fill="none" stroke="#17181c" stroke-width="2" />}
+      <path d="M71 64q9 8 18 0" fill="none" stroke="#17181c" stroke-width="2.6" stroke-linecap="round"></path>
+    </g>
+  </svg>
+</button>

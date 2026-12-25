@@ -1,6 +1,7 @@
 ---
-import { answers, availability } from '../profile.js';
+import { answers, availability, profile, socials } from '../profile.js';
 import ContactCard from './ContactCard.astro';
+const icons = import.meta.glob('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -22,6 +23,25 @@ const base = import.meta.env.BASE_URL;
   <p class="card-page">
     Meeting in person? <a class="quiet-link" href={base + 'connect/'}>Open the full-screen card</a>
   </p>
+  <div class="socials">
+    <h3>Talk to me on</h3>
+    <ul>
+      {
+        socials.map((s) => (
+          <li>
+            <a
+              href={s.url ?? `mailto:${profile.email}?subject=${encodeURIComponent('Connect on ' + s.name)}`}
+              {...(s.url ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              <Fragment set:html={icons[`../icons/${s.id}.svg`]} />
+              {s.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {socials.some((s) => !s.url) && <p>Pick one to email me, and I’ll send you my handle.</p>}
+  </div>
   <div class="answers">
     <h3>Quick answers</h3>
     <div>
