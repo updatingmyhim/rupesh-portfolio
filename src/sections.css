@@ -1546,7 +1546,7 @@ button.quiet-link {
 .terrain canvas {
   display: block;
   width: 100%;
-  height: calc(clamp(340px, 43vw, 640px) + clamp(90px, 9vw, 150px));
+  height: calc(clamp(340px, 43vw, 640px) + clamp(40px, 5vw, 80px));
 }
 .equation {
   position: absolute;

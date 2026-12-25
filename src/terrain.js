@@ -3,6 +3,7 @@ import { makeStars } from './stars.js';
 import { equations, morse } from './equations.js';
 
 // Each row spells equation names in Morse: 1 is a dot, 2 a dash, 0 a gap.
+// All three are drawn as dots, and a dash is the biggest.
 const signal = equations.map(([, name]) => [...morse(name)].map((c) => (c === '.' ? 1 : c === '-' ? 2 : 0)).concat(0, 0));
 
 // A slope of Morse code where every mark opens an equation, under a
@@ -48,7 +49,7 @@ export function mountTerrain() {
     card.querySelector('.equation-field').textContent = item.field;
     card.querySelector('h3').textContent = item.name;
     card.querySelector('.equation-text').textContent = item.text;
-    card.querySelector('.equation-morse').textContent = item.morse.replaceAll('.', '·').replaceAll('-', '–');
+    card.querySelector('.equation-morse').textContent = item.morse.replaceAll('.', '·').replaceAll('-', '●');
     const math = card.querySelector('.equation-math');
     math.innerHTML = item.html;
     math.style.cssText = '';
@@ -60,7 +61,7 @@ export function mountTerrain() {
     const h = card.offsetHeight;
     const left = Math.max(12, Math.min(width - w - 12, x - w / 2));
     const over = y - h - 24;
-    card.style.transform = `translate(${left}px, ${over > -160 ? over : y + 24}px)`;
+    card.style.transform = `translate(${left}px, ${over > -160 ? over : Math.min(y + 24, height - h - 4)}px)`;
   }
   function hide() {
     box = picked = null;
@@ -106,8 +107,8 @@ export function mountTerrain() {
       }
     ground = height - rows * unit;
     // Room over the peaks for the stars.
-    above = width < 600 ? 90 : Math.min(150, width * 0.09);
-    stars = makeStars(width, above + (ground - above) * 0.6);
+    above = width < 600 ? 40 : Math.min(80, width * 0.05);
+    stars = makeStars(width, above + (ground - above) * 0.17);
   }
   function resize() {
     const box = canvas.getBoundingClientRect();
@@ -173,20 +174,9 @@ export function mountTerrain() {
         if (x < -4 || x > width + 4) continue;
         const kind = code[i % code.length];
         marks.push([x, y, row, i]);
-        const dot = kind ? size : size * 0.55;
+        const dot = size * [0.6, 0.95, 1.5][kind];
         ctx.moveTo(x + dot, y);
         ctx.arc(x, y, dot, 0, 7);
-        if (kind === 2 && i < columns) {
-          // A dash leans along the slope towards the next point.
-          const [nx, ny] = points[i + 1];
-          const w = dot * 0.8;
-          const ex = x + (nx - x) * 0.72;
-          const ey = y + (ny - y) * 0.72;
-          ctx.moveTo(x, y - w);
-          ctx.lineTo(ex, ey - w);
-          ctx.lineTo(ex, ey + w);
-          ctx.lineTo(x, y + w);
-        }
       }
       ctx.fill();
     }
