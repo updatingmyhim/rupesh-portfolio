@@ -36,7 +36,13 @@ body {
   padding-block: 4.5px;
 }
 @media (min-width: 761px) and (max-width: 960px) {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+  }
   .header nav {
+    justify-content: center;
+    gap: clamp(12px, 1.9vw, 18px);
     font-size: 0.86rem;
   }
   .header-contact {
@@ -1658,9 +1664,15 @@ button.quiet-link {
 .streaks {
   margin-top: clamp(36px, 4vw, 60px);
 }
+.streaks h3,
+.socials h3 {
+  font-size: clamp(1.7rem, 2.7vw, 2.7rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
 .streaks h3 {
   margin-bottom: 18px;
-  font-size: clamp(1.5rem, 2vw, 2rem);
 }
 .streaks h3 span {
   color: var(--red);
@@ -1756,9 +1768,6 @@ button.quiet-link {
 }
 .socials {
   margin-top: clamp(40px, 5vw, 72px);
-}
-.socials h3 {
-  font-size: clamp(1.5rem, 2vw, 2rem);
 }
 .socials a {
   transition:

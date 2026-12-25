@@ -77,14 +77,16 @@
   outline-color: #fff;
 }
 .wall h1 {
-  --size: min(14.3vw, 33svh);
+  /* The gap is as wide as the head, which grows with the photo's height. */
+  --gap: 10svh;
+  --size: min(calc((93vw - var(--gap)) / 6.2), 33svh);
   position: absolute;
   top: 36.6%;
   left: 0;
   right: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.23em;
+  gap: var(--gap);
   color: #fff;
   font-size: var(--size);
   font-weight: 600;
@@ -228,8 +230,29 @@
   justify-items: end;
   gap: 16px;
 }
+.intro .location,
+.intro .button {
+  white-space: nowrap;
+}
 .intro .location {
   color: #fff;
+}
+@media (max-width: 384px) {
+  .intro .location :is(.separator, time) {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 820px) {
+  .intro {
+    gap: 16px;
+  }
+  .intro .hero-actions {
+    gap: 14px;
+  }
+  .intro .location {
+    gap: 9px;
+    font-size: 0.72rem;
+  }
 }
 .intro .open-pill {
   background: #fff;
@@ -311,8 +334,8 @@
     height: max(100%, 77vw);
   }
   .wall h1 {
-    --size: min(13.5vw, 15svh);
-    gap: 0.62em;
+    --gap: max(6.2svh, 9vw);
+    --size: min(calc((93vw - var(--gap)) / 6.2), 15svh);
     top: 21.6%;
   }
   .wall::after {

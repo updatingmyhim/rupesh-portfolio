@@ -37,8 +37,8 @@ export function setupGlobe(dialog, openContribution, viewProject) {
   document.querySelector('.report-logos').innerHTML = Object.entries(reports)
     .map(
       ([brand, [name, repo]]) =>
-        `<a id="report-${brand}" href="https://github.com/${repo}" target="_blank" rel="noopener" aria-label="${name} on GitHub">
-      ${logo(brand)}<span>${name}<span class="base-tags">${locationText(brand, 'issue', true)}</span></span>${arrow}
+        `<a id="report-${brand}" href="https://github.com/${repo}" target="_blank" rel="noopener">
+      ${logo(brand)}<span>${name} <span class="base-tags">${locationText(brand, 'issue', true)}</span></span>${arrow}
     </a>`,
     )
     .join('');

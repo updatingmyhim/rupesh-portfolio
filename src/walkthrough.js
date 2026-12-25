@@ -23,9 +23,9 @@ export function mountWalkthrough(root) {
       ${contributions
         .map(
           (entry, index) => `
-        <button class="org-option" type="button" data-org="${index}" aria-label="${entry.name}" aria-describedby="bases-${entry.id}" aria-pressed="false" aria-controls="walkthrough-player">
+        <button class="org-option" type="button" data-org="${index}" aria-pressed="false" aria-controls="walkthrough-player">
           <img src="${logoPath(entry.id)}" alt="" width="32" height="32" loading="lazy" decoding="async">
-          <span class="org-label">${entry.name}<span class="base-tags" id="bases-${entry.id}">${locationText(entry.id, 'merge', true)}</span></span>
+          <span class="org-label">${entry.name} <span class="base-tags" id="bases-${entry.id}">${locationText(entry.id, 'merge', true)}</span></span>
         </button>
       `,
         )
@@ -68,7 +68,7 @@ export function mountWalkthrough(root) {
       <div class="evidence">
         <div class="evidence-caption">
           <span><i data-lucide="github"></i><span class="evidence-label"></span></span>
-          <a class="case-permalink" aria-label="Link to this contribution"><i data-lucide="link"></i> Permalink</a>
+          <a class="case-permalink" aria-label="Permalink to this contribution"><i data-lucide="link"></i> Permalink</a>
         </div>
         <div class="walkthrough-sources"></div>
       </div>

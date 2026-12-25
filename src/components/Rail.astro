@@ -1,6 +1,7 @@
 ---
 import { profile } from '../profile.js';
-const { continued = false } = Astro.props;
+// `part` names the later copies, so each landmark has its own label.
+const { part = '' } = Astro.props;
 const links = [
   ['#work', 'Work'],
   ['#games', 'Games'],
@@ -17,8 +18,8 @@ const links = [
 ];
 ---
 
-<aside class="rail" aria-label={continued ? 'Page links, continued' : 'Page links'}>
-  <nav aria-label={continued ? 'Portfolio sections, continued' : 'Portfolio sections'}>
+<aside class="rail" aria-label={'Page links' + (part && ', ' + part)}>
+  <nav aria-label={'Portfolio sections' + (part && ', ' + part)}>
     {links.map(([href, label]) => <a href={href}>{label}</a>)}
   </nav>
   <div class="rail-links">
