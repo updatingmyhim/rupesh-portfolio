@@ -146,3 +146,9 @@ Conference badge
 
 Redrawn from my own attendee badge. The WeAreDevelopers name and logo belong to WeAreDevelopers.
 Lettering uses outlines of Unbounded, IBM Plex Sans and Arimo (SIL Open Font License 1.1).
+
+
+Company logos
+
+The names and logos of Académie Spatiale d'Île-de-France, Indian Bank and Straive belong to their owners.
+They identify places where I worked or trained.

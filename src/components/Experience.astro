@@ -1,7 +1,6 @@
 ---
 import { experiences } from '../content.js';
 import { placement } from '../photos.js';
-import Iso from './Iso.astro';
 import Shots from './Shots.astro';
 import Photo from './Photo.astro';
 const base = import.meta.env.BASE_URL;
@@ -17,7 +16,7 @@ const facts = [
   <div class="section">
     <div class="section-top">
       <h2>Experience<span>.</span></h2>
-      <p>From a satellite in Paris to banking alerts in Chennai. Tap a drawing to take it apart.</p>
+      <p>From a satellite in Paris to banking alerts in Chennai.</p>
     </div>
     <div class="mission">
       <div class="mission-sky">
@@ -33,52 +32,57 @@ const facts = [
           }
         </dl>
       </div>
-      <figure class="orbit">
-        <img
-          src={base + 'cubesat.webp?v=2'}
-          width="1400"
-          height="1400"
-          loading="lazy"
-          alt="Close-up of the optical head on a silver CubeSat concept model"
-        />
-        <figcaption>CubeSat concept <span>Paris, 2026</span></figcaption>
-      </figure>
+      <div class="mission-crew"><Photo id="team" sizes="(max-width: 760px) 90vw, 32vw" /></div>
     </div>
     <h3 class="shots-title">Five days in Paris</h3>
     <Shots rows={placement.experience} />
-    <div class="road">
-      <svg class="road-line" aria-hidden="true">
-        <path class="road-bed"></path><path class="road-dash"></path><path class="road-done"></path>
-        <g class="road-car"><circle r="15"></circle><circle r="6"></circle></g>
-      </svg>
-      <div class="timeline" id="experience-list">
-        {
-          experiences.map((item) => (
-            <article class="stop">
-              <div class="stop-art">
-                <Iso name={item.art} label={item.artLabel} />
-              </div>
-              <div class="stop-copy">
-                <p class="stop-date">
-                  <span>{item.date.replace(/ \d{4}$/, '')}</span> {item.date.match(/\d{4}$/)[0]}
+    <h3 class="shots-title">Where I’ve worked</h3>
+    <div class="roles" id="experience-list">
+      {
+        experiences.map((item) => (
+          <article class="role">
+            <div class:list={['plate', item.plate && 'plate-' + item.plate]}>
+              {item.photo && <Photo id={item.photo} sizes="(max-width: 900px) 92vw, 40vw" view={false} />}
+              {item.logo ? (
+                <img
+                  class="plate-logo"
+                  src={base + item.logo.src}
+                  width={item.logo.width}
+                  height={item.logo.height}
+                  alt={item.organization + ' logo'}
+                  loading="lazy"
+                />
+              ) : (
+                <p class="plate-name" aria-hidden="true">
+                  BSAP<span>L2M</span>
                 </p>
-                <h3>{item.organization}</h3>
-                <p class="role">{item.role}</p>
-                <p>{item.text}</p>
-                <p class="stop-place">
-                  <i data-lucide="map-pin" />
-                  {item.place}
-                </p>
+              )}
+            </div>
+            <div class="role-copy">
+              <p class="role-date">
+                <strong>{item.date.replace(/ \d{4}$/, '')}</strong> {item.date.match(/\d{4}$/)[0]}
+              </p>
+              <h3>{item.organization}</h3>
+              <p class="role-title">{item.role}</p>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <p class="role-place">
+                <i data-lucide="map-pin" />
+                {item.place}
                 {item.press && (
                   <button class="quiet-link" type="button" data-view={item.press}>
                     Featured in The Times of India
                   </button>
                 )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
+              </p>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

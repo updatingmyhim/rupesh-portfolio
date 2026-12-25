@@ -337,20 +337,14 @@ const river = {
 export const placement = {
   // Experience, under the satellite
   experience: [
-    ['team', 'nacelle'],
     ['systems', 'applause', 'liftoff'],
   ],
   // People, "People I work with"
   work: [['watching', 'balloon']],
   // People, "People I met"
   met: [['fries', 'trio', 'campus']],
-  // Gallery
-  gallery: [
-    ['seine', 'bridge', 'eiffel'],
-    ['republique', 'paris'],
-    ['munich', river, 'window-seat', 'suit'],
-    ['inflight', routeMap],
-  ],
+  // Gallery, left to right along the curved wall
+  gallery: ['eiffel', 'bridge', 'seine', river, 'republique', 'paris', 'munich', 'window-seat', routeMap, 'inflight', 'suit'],
 };
 
 export const photo = (id) => photos.find((item) => item.id === id);

@@ -1,0 +1,35 @@
+---
+// A short silent clip that plays while it is on screen.
+const { shot } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<button class="clip" type="button" aria-label={shot.label + '. Play or pause'}>
+  <video
+    src={base + shot.video}
+    poster={base + shot.poster}
+    width={shot.width}
+    height={shot.height}
+    muted
+    loop
+    playsinline
+    preload="none"></video>
+</button>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const clip of document.querySelectorAll<HTMLButtonElement>('.clip')) {
+    const video = clip.querySelector('video')!;
+    let stopped = still.matches;
+    const play = () => video.play().catch(() => {});
+    clip.addEventListener('click', () => {
+      stopped = !video.paused;
+      if (stopped) video.pause();
+      else play();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!stopped) play();
+    }).observe(clip);
+  }
+</script>

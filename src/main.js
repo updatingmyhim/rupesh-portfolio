@@ -2,6 +2,7 @@ import './style.css';
 import './atlas.css';
 import { mountFlight } from './flight.js';
 import './flight.css';
+import './opening.css';
 import './sections.css';
 import './journey.css';
 import {
@@ -197,7 +198,7 @@ const reveals = new IntersectionObserver(
   },
   { rootMargin: '0px 0px 20px' },
 );
-document.querySelectorAll('.orbit, .timeline article, .bio-grid article, .beyond-grid article').forEach((element) => {
+document.querySelectorAll('.bio-grid article, .beyond-grid article').forEach((element) => {
   element.classList.add('waiting');
   reveals.observe(element);
 });

@@ -26,10 +26,6 @@ body {
 [hidden] {
   display: none !important;
 }
-/* Lets the hero photo keep its original sizing inside <picture>. */
-.landscape picture {
-  display: contents;
-}
 .wordmark {
   white-space: nowrap;
 }
@@ -85,7 +81,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin: 14px 0 16px;
   padding: 6px 20px 6px 6px;
   border-radius: 99px;
   background: #fff;
@@ -154,15 +149,6 @@ button.quiet-link {
   text-align: left;
 }
 @media (max-width: 760px) {
-  .flight .hero .intro {
-    padding-top: max(104px, 13svh);
-  }
-  .press-badge {
-    margin: 12px 0 14px;
-  }
-  .flight .hero.hero {
-    --craft-y: max(62%, 482px);
-  }
   .press {
     grid-template-columns: 1fr;
   }
@@ -559,7 +545,7 @@ button.quiet-link {
   }
 }
 
-/* Experience: the launch, then the road */
+/* Experience: the launch */
 .mission {
   display: grid;
   grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
@@ -605,100 +591,6 @@ button.quiet-link {
 }
 .mission-sky dt {
   font-size: clamp(0.78rem, 0.95vw, 0.94rem);
-}
-.mission .orbit {
-  margin: 0;
-  aspect-ratio: 1;
-  border-radius: var(--round);
-}
-.mission .orbit img {
-  height: 100%;
-  object-fit: cover;
-}
-.road {
-  position: relative;
-  margin-top: clamp(48px, 6vw, 96px);
-}
-.road-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.road-line path {
-  fill: none;
-  stroke-linecap: round;
-}
-.road-bed {
-  stroke: #ededeb;
-  stroke-width: 46;
-}
-.road-dash {
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-dasharray: 14 16;
-}
-.road-done {
-  stroke: var(--red);
-  stroke-width: 3;
-}
-.road-car circle:first-child {
-  fill: #fff;
-  stroke: var(--red);
-  stroke-width: 3;
-}
-.road-car circle:last-child {
-  fill: var(--red);
-}
-.stop {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(30px, 6vw, 96px);
-}
-.timeline .stop + .stop {
-  margin-top: clamp(30px, 4vw, 64px);
-  padding-top: 0;
-  border-top: 0;
-}
-.stop:nth-child(even) .stop-art {
-  order: 2;
-}
-.stop-date {
-  font-size: 0.95rem;
-}
-.timeline p.stop-date {
-  color: var(--ink);
-  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-  letter-spacing: -0.03em;
-}
-.stop-date span {
-  display: block;
-  font-size: clamp(2.6rem, 4.6vw, 4.8rem);
-  font-weight: 540;
-  line-height: 0.98;
-  letter-spacing: -0.07em;
-}
-.stop.is-reached .stop-date span {
-  color: var(--red);
-}
-.stop-date span {
-  transition: color 0.5s;
-}
-.timeline .stop h3 {
-  margin: 16px 0 8px;
-}
-.stop-place {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 14px;
-}
-.stop-place .lucide {
-  color: var(--red);
 }
 
 /* Isometric drawings */
@@ -791,28 +683,8 @@ button.quiet-link {
     min-height: 0;
     aspect-ratio: 1.05;
   }
-  .mission .orbit {
-    aspect-ratio: 1.7;
-  }
-  .mission .orbit img {
-    height: auto;
-  }
-  .road-bed {
-    stroke-width: 30;
-  }
-  .stop {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding-left: 58px;
-  }
-  .stop:nth-child(even) .stop-art {
-    order: 0;
-  }
   .iso svg {
     height: 230px;
-  }
-  .stop .iso svg {
-    height: 260px;
   }
 }
 
@@ -1722,6 +1594,10 @@ button.quiet-link {
 .connect-page h1 {
   margin: 0;
   font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 560;
+  letter-spacing: -0.068em;
+  word-spacing: 0.035em;
+  line-height: 1.04;
 }
 .connect-page main > .quiet-link {
   justify-self: start;
@@ -1849,116 +1725,20 @@ button.quiet-link {
 .games {
   border-top: 1px solid var(--line);
 }
-.made-on {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.made-on svg {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  color: var(--ink);
-}
-.game-list,
-.game-next ul,
 .socials ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.game-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 20px;
-}
-.game {
-  display: block;
-}
-.game img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  transition: transform 0.45s var(--ease);
-}
-.game:hover img {
-  transform: translateY(-5px);
-}
-.game h3 {
-  margin: 18px 0 6px;
-  font-size: clamp(1.25rem, 1.7vw, 1.7rem);
-  line-height: 1.15;
-}
-.game p,
-.game-next p,
 .socials p {
   color: var(--muted);
 }
-.game-studio {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  margin-top: clamp(32px, 4vw, 56px);
-}
-.block-team {
-  display: flex;
-  justify-content: center;
-  gap: clamp(8px, 3vw, 44px);
-  padding: 30px 12px 0;
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 50% 40%, #ffffff70 0 5px, #0002 5px 6.5px, transparent 7px) 50% 100% / 26px 26px
-      repeat-x,
-    linear-gradient(#cfe6fb 0 calc(100% - 26px), #58ad5c 0);
-}
-.block-person {
-  display: grid;
-  justify-items: center;
-}
-.block-person svg {
-  width: clamp(104px, 11vw, 150px);
-  height: auto;
-  overflow: visible;
-  margin-bottom: 9px;
-}
-.block-tag {
-  padding: 4px 13px;
-  border-radius: 99px;
-  background: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-}
-.block-arm {
-  transform-box: fill-box;
-  transform-origin: 50% 8%;
-  transition: transform 0.35s var(--ease);
-}
-.block-person:hover .right {
-  transform: rotate(-150deg);
-}
-.block-person.is-jumping .block-body {
-  animation: block-jump 0.7s var(--ease);
-}
-@keyframes block-jump {
-  40% {
-    transform: translateY(-34px);
-  }
-}
-.game-next h3 {
-  margin-bottom: 10px;
-  font-size: clamp(1.5rem, 2vw, 2rem);
-}
-.game-next ul,
 .socials ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
 }
-.game-next li,
 .socials a {
   display: flex;
   align-items: center;
@@ -1970,7 +1750,6 @@ button.quiet-link {
   font-weight: 550;
   color: var(--ink);
 }
-.game-next svg,
 .socials svg {
   width: 20px;
   height: 20px;
@@ -1992,17 +1771,6 @@ button.quiet-link {
 }
 .socials p {
   margin-top: 14px;
-}
-@media (max-width: 760px) {
-  .game-list,
-  .game-studio {
-    grid-template-columns: 1fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .block-person.is-jumping .block-body {
-    animation: none;
-  }
 }
 
 /* Photo rows: every row shares one height, so no photo is cropped */
@@ -2081,24 +1849,6 @@ button.quiet-link {
 .people-group p {
   margin-top: 16px;
   line-height: 1.5;
-}
-.people-work {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  gap: clamp(20px, 2.6vw, 40px);
-}
-.people-games {
-  display: flex;
-  flex-direction: column;
-}
-.people-games .block-team {
-  flex: 1;
-  align-items: end;
-}
-@media (max-width: 1000px) {
-  .people-work {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Conference badge */
@@ -2187,4 +1937,501 @@ button.quiet-link {
 }
 .bio-grid .quiet-link + p {
   margin-top: 22px;
+}
+
+.mission-crew {
+  border-radius: var(--round);
+  overflow: hidden;
+}
+.mission-crew .photo {
+  height: 100%;
+  min-height: 340px;
+}
+.mission-crew .photo img {
+  object-position: 38% 50%;
+}
+
+/* Experience: each role is a card that slides over the one before it */
+.roles {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 22px;
+}
+.role {
+  position: sticky;
+  top: max(24px, calc(50svh - 300px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid #d5d5d1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 -18px 40px -30px #0006;
+}
+.plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  overflow: hidden;
+}
+.plate .photo {
+  position: absolute;
+  inset: 0;
+}
+.plate .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.plate-logo {
+  position: relative;
+  width: min(78%, 420px);
+  height: auto;
+}
+.photo + .plate-logo {
+  place-self: end start;
+  width: min(74%, 310px);
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff;
+}
+/* Indian Bank's own sign: blue over a yellow band */
+.plate-bank {
+  background: linear-gradient(#034e9f 72%, #faeb1e 0);
+}
+.plate-bank .plate-logo {
+  width: 88%;
+  max-width: 500px;
+  translate: 0 -38%;
+}
+.plate-bsap {
+  background: #17191d;
+  color: #fff;
+}
+.plate-name {
+  display: grid;
+  gap: 10px;
+  font-size: clamp(4rem, 8.4vw, 8.6rem);
+  font-weight: 620;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+.plate-name span {
+  font-size: 0.24em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffffb3;
+}
+.plate-straive {
+  background: #ffe9dc;
+}
+.role-copy {
+  align-self: center;
+  padding: clamp(26px, 3.2vw, 54px);
+  color: var(--muted);
+  line-height: 1.55;
+}
+.role-date {
+  color: var(--ink);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.role-date strong {
+  font-weight: 600;
+}
+.role h3 {
+  margin: 10px 0 6px;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.7vw, 2.9rem);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.role-title {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-weight: 560;
+}
+.role ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+.role li + li {
+  margin-top: 6px;
+}
+.role li::marker {
+  color: var(--red);
+}
+.role-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 20px;
+}
+.role-place .lucide {
+  color: var(--red);
+}
+.role-place .quiet-link {
+  margin: 0 0 0 12px;
+}
+@media (max-width: 900px) {
+  .role {
+    position: static;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .roles {
+    grid-auto-rows: auto;
+  }
+  .plate {
+    aspect-ratio: 1.75;
+    padding: 20px;
+  }
+  .role-place .quiet-link {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .mission-crew .photo {
+    min-height: 0;
+    aspect-ratio: 1.5;
+  }
+}
+@media (max-height: 640px) {
+  .role {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* Games: two titles */
+.game-titles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.game-titles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 10px clamp(20px, 4vw, 64px);
+  padding-block: clamp(20px, 2.4vw, 34px);
+  border-top: 1px solid var(--ink);
+}
+.game-titles h3 {
+  font-size: clamp(2rem, 4.6vw, 5rem);
+  font-weight: 560;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.game-titles p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .game-titles li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Gallery: a curved wall you can drag */
+.gallery {
+  container-type: inline-size;
+  padding-block: clamp(64px, 8vw, 128px) clamp(40px, 5vw, 72px);
+  overflow: hidden;
+  background: #0c0f15;
+  color: #fff;
+}
+.gallery .section-top {
+  margin-bottom: 0;
+}
+.gallery .section-top p,
+.curve figcaption {
+  color: #ffffffbf;
+}
+.curve {
+  --tall: clamp(260px, 50svh, 480px);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  height: calc(var(--tall) * 1.62);
+  padding-inline: 36%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  perspective: max(900px, 95cqw);
+  cursor: grab;
+}
+.curve::-webkit-scrollbar {
+  display: none;
+}
+.curve.is-held {
+  cursor: grabbing;
+  user-select: none;
+}
+.curve figure {
+  flex: none;
+  width: calc(var(--tall) * var(--ratio));
+  max-width: 78cqw;
+}
+.curve :is(.photo, .clip) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 6px;
+}
+.curve .photo {
+  cursor: pointer;
+}
+.curve.is-held .photo {
+  cursor: grabbing;
+}
+.curve figcaption {
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+.curve-controls .icon-round {
+  color: #fff;
+  background: none;
+  border-color: #ffffff80;
+}
+.curve-controls .icon-round:hover {
+  color: var(--ink);
+  background: #fff;
+}
+.curve-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Off the clock: tabs that open small text files */
+.me {
+  border-top: 1px solid var(--line);
+}
+.me-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 24px clamp(24px, 5vw, 80px);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.me-intro p {
+  max-width: 60ch;
+  font-size: clamp(1.08rem, 1.3vw, 1.28rem);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+.me-intro p + p {
+  margin-top: 14px;
+}
+.me-intro a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.me-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.me-tabs button {
+  padding: 13px 18px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 5px 5px 0 #13131266;
+  font-weight: 620;
+  text-align: left;
+  transition:
+    translate 0.16s,
+    box-shadow 0.16s,
+    background 0.16s;
+}
+.me-tabs button:hover {
+  translate: 2px 2px;
+  box-shadow: 3px 3px 0 #13131266;
+}
+.me-tabs button[aria-selected='true'] {
+  translate: 5px 5px;
+  box-shadow: 0 0 0 #13131266;
+  background: var(--ink);
+  color: #fff;
+}
+.me-file {
+  position: relative;
+  min-height: 430px;
+  margin-top: 46px;
+  padding: clamp(30px, 3.4vw, 52px) clamp(18px, 3vw, 46px);
+  border: 1.5px solid var(--ink);
+}
+.me-path {
+  position: absolute;
+  top: -0.8em;
+  left: 14px;
+  padding-inline: 8px;
+  background: #fff;
+  font: 400 1.05rem/1.5 var(--mono);
+}
+.me-travel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px clamp(24px, 3.6vw, 56px);
+}
+.me-travel,
+.me-wins,
+.me-lore {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.me-travel li {
+  display: flex;
+  gap: 18px;
+}
+.me-travel .photo {
+  flex: 0 0 116px;
+  aspect-ratio: 0.8;
+}
+.me-travel h3 {
+  font-size: 1.5rem;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+}
+.me-travel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.me-travel .me-when {
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.song {
+  display: grid;
+  gap: 4px;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+}
+.song strong {
+  font-size: clamp(3rem, 8vw, 7.4rem);
+  font-weight: 580;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+.song:hover strong {
+  color: #c32d1e;
+}
+.song small {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  height: 96px;
+  margin-bottom: 18px;
+}
+.bars i {
+  flex: 1;
+  height: var(--h);
+  background: var(--ink);
+  transform-origin: bottom;
+  animation: bars 0.9s ease-in-out calc(var(--d) * -1) infinite alternate;
+}
+@keyframes bars {
+  to {
+    transform: scaleY(0.24);
+  }
+}
+.me-wins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 30px;
+}
+.me-wins a {
+  display: block;
+}
+.me-wins strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+  font-weight: 560;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+.me-wins a:hover strong {
+  color: #c32d1e;
+}
+.me-wins span {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.me-lore li {
+  padding-block: 13px;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.me-lore li + li {
+  border-top: 1px solid var(--line);
+}
+.me-tools {
+  margin: 0;
+}
+.me-tools div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+}
+.me-tools div + div {
+  border-top: 1px solid var(--line);
+}
+.me-tools dt {
+  color: var(--muted);
+}
+.me-tools dd {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .me-intro,
+  .me-travel {
+    grid-template-columns: 1fr;
+  }
+  .me-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .me-tabs button {
+    grid-column: span 2;
+    padding: 11px 12px;
+    font-size: 0.94rem;
+  }
+  .me-tabs button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .me-wins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+  .me-travel .photo {
+    flex-basis: 92px;
+  }
+  .me-tools div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .curve {
+    --tall: clamp(240px, 46svh, 400px);
+    padding-inline: 14%;
+  }
 }

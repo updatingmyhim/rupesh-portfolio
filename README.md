@@ -4,7 +4,7 @@
 
 The portfolio presents six software projects, four roles, contributions to 16 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. Each project sits in a folder with screenshots, a magnifier and the animated scene from the showreel.
 
-The Three.js CubeSat is a concept model illustrating integration of a 1U satellite. Its optics, solar cells and electronics are illustrative. The brushed metal enclosure and convex glass reflect a virtual lighting studio as the lens turns toward the viewer. The optical head lifts off its mount as the chassis opens. The browser updates the model only while visible. On devices without WebGL 2, three stills rendered from the same model show the assembled satellite, the lens and the separated parts. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
+The opening uses three of my own photos from Paris side by side. The name passes behind me because the middle photo is drawn twice, the second time as a cut-out above the name. Scrolling parts the photos to show the BYOS-1 crew, then the open-source logos. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
 
 The [open-source showcase](https://updatingmyhim.github.io/rupesh-portfolio/#open-source) presents the problem, code change and outcome for each organization. Play highlights runs the Juspay, rs-tiled and Scikit-HEP stories in sequence. Select a metric to jump to the result. Share an individual walkthrough using its permalink, for example [Scikit-HEP](https://updatingmyhim.github.io/rupesh-portfolio/#oss-scikit-hep).
 
@@ -66,11 +66,10 @@ The LinkedIn QR code is generated from the `linkedin` address in `src/profile.js
 - `src/contributions.js` contains the three steps for each contribution. Keep organization IDs stable for shared links.
 - `src/upstream.js` holds selected commit links. The visuals in `src/diagrams.js` illustrate the steps, and `src/walkthrough.js` controls playback.
 - `src/pages/index.astro` contains the main layout, education, research, and contact links.
-- `src/components/Flight.astro` defines the opening scenes. `src/flight.js` maps scroll position to the model and logo transforms. `src/flight.css` styles the scenes and logo surfaces.
-- `src/satellite.js` builds the Three.js geometry and controls the assembly. `src/optics.js` creates the studio lighting, lens, metal and circuit finishes.
-- `public/craft.webp`, `public/cubesat.webp` and `public/assembly.webp` use poses `(0, 0)`, `(0.29, 0)` and `(1, 1)` for rotation progress and panel separation. The Experience image is a close crop of the lens pose.
+- `src/components/Flight.astro` defines the opening scenes. `src/flight.js` maps scroll position to the photo and logo transforms. `src/opening.css` styles the photos and `src/flight.css` the logo surfaces. The files are in `public/hero/`; `bridge-front` is the cut-out and must keep its position over `bridge`.
 - `src/components/Work.astro` renders the six project folders and `src/folders.js` runs the screenshots, magnifier and tabs.
-- `src/components/Experience.astro` lays out the road and `src/experience.js` draws it to fit. `src/iso.js` holds the isometric drawings.
+- `src/components/Experience.astro` stacks one card per role. Logos are in `public/companies/`, and `plate` in `src/content.js` picks the colours. `src/iso.js` holds the isometric drawings.
+- `src/components/Me.astro` renders the Travel, Music, Wins, Lore and Toolbox tabs. Edit their text, or add a song, in `src/me.js`.
 - `src/components/Journey.astro`, `src/journey-view.js` and `src/earth.js` make the globe and calendar.
 - `src/components/Album.astro`, `Ratings.astro`, `Events.astro`, `ContactCard.astro` and `Viewer.astro` render the album, ratings, conference passes, LinkedIn card and full-size image viewer.
 - `src/halftone.js` prints the dot reveal over photos and screenshots. `src/terrain.js` draws the footer.

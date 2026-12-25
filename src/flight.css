@@ -17,24 +17,6 @@
 }
 .flight .hero {
   background: #fff;
-  --craft-x: 72%;
-  --craft-y: 27%;
-}
-.flight .landscape {
-  height: clamp(48%, 33vw, 53%);
-  transform-origin: 65% 100%;
-}
-.flight .landscape img {
-  object-position: 50% 37%;
-  mask-image: linear-gradient(transparent, #000 14%);
-}
-.flight .landscape:after {
-  background:
-    linear-gradient(0deg, #020204d1, #02020470 15%, transparent 33%),
-    radial-gradient(ellipse 51% 36% at 19% 16%, #fff 9%, #fffc 50%, transparent);
-}
-.flight .intro {
-  padding-top: clamp(112px, 21svh, 280px);
 }
 .flight .hero-inner {
   pointer-events: none;
@@ -46,87 +28,6 @@
 .hero-inner [inert] :is(a, button) {
   pointer-events: none;
 }
-.craft,
-.orbital-lines {
-  position: absolute;
-  pointer-events: none;
-  aspect-ratio: 1;
-  width: min(40vw, 69svh, 680px);
-  top: var(--craft-y);
-  left: var(--craft-x);
-  transform: translate(-50%, -50%);
-}
-.craft {
-  --rise: 0;
-  --converge: 0;
-  --assembly: 0;
-  --detail: 0;
-  --optic: 0;
-  top: calc(var(--craft-y) + (50% - var(--craft-y)) * var(--rise));
-  left: calc(var(--craft-x) + (72% - var(--craft-x)) * var(--rise) - 22% * var(--converge));
-  transform: translate(-50%, -50%)
-    scale(calc(0.61 + 0.66 * var(--rise) + 0.25 * var(--detail) - 1.15 * var(--converge)));
-}
-.craft :is(img, canvas) {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.trajectory {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  opacity: var(--arc, 1);
-  transform: rotate(calc(38deg * var(--rise)));
-}
-.craft-cover {
-  opacity: calc(1 - var(--optic));
-}
-.craft-optic {
-  opacity: calc(var(--optic) * (1 - var(--assembly)));
-}
-.craft-assembly {
-  opacity: var(--assembly);
-}
-.craft.ready img {
-  visibility: hidden;
-}
-.craft:not(.ready) canvas {
-  opacity: 0;
-}
-.orbital-lines {
-  width: min(55vw, 91svh, 960px);
-  top: 50%;
-  left: 72%;
-  color: #22252b33;
-  opacity: 0;
-}
-.orbital-lines svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.mission-copy {
-  width: 50%;
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  opacity: 0;
-}
-.mission-copy h2 {
-  font-size: clamp(3.5rem, min(7.3vw, 13svh), 9rem);
-  line-height: 0.96;
-  margin: 26px 0;
-}
-.mission-copy .micro {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.mission-copy p:not(.micro),
 .logo-copy p:not(.micro) {
   color: #515151;
   font-size: clamp(1rem, 1.35vw, 1.38rem);
@@ -135,7 +36,6 @@
   max-width: min(38ch, 88%);
   text-wrap: pretty;
 }
-.mission-copy a,
 .logo-copy a {
   margin-top: 20px;
 }
@@ -144,9 +44,6 @@
 }
 .hero.in-orbit .hero-footer {
   color: var(--ink);
-}
-.hero:not(.in-orbit) .scroll-link {
-  text-shadow: 0 1px 5px #0009;
 }
 .hero.in-orbit .mouse {
   border-color: var(--ink);
@@ -415,70 +312,8 @@
   margin-left: auto;
 }
 @media (max-width: 1000px) {
-  .flight .hero {
-    --craft-x: 75%;
-    --craft-y: 30%;
-  }
-  .mission-copy h2 {
-    font-size: 6.9vw;
-  }
-  .flight .intro {
-    padding-top: clamp(104px, 18svh, 180px);
-  }
-  .flight .intro-detail {
-    max-width: 55vw;
-  }
 }
 @media (max-width: 760px) {
-  .flight .hero {
-    --craft-x: 61%;
-    --craft-y: 54%;
-  }
-  .flight .intro {
-    padding-top: clamp(94px, 13.3svh, 133px);
-  }
-  .flight .intro-detail {
-    max-width: 24em;
-  }
-  .flight .landscape {
-    height: 40%;
-  }
-  .flight .landscape img {
-    object-position: 65% center;
-    mask-image: linear-gradient(transparent, black 25%);
-  }
-  .flight .landscape:after {
-    background: linear-gradient(0deg, #030409c9, #03040970 27%, transparent 50%);
-  }
-  .craft {
-    width: min(86vw, 43svh);
-    left: calc(var(--craft-x) + (50% - var(--craft-x)) * var(--rise));
-    top: calc(var(--craft-y) + (63% - var(--craft-y)) * var(--rise));
-    transform: translate(-50%, -50%)
-      scale(calc(0.6 + 0.78 * var(--rise) + 0.28 * var(--detail) - 1.35 * var(--converge)));
-  }
-  .orbital-lines {
-    top: 63%;
-    left: 50%;
-    width: min(100vw, 58svh);
-  }
-  .mission-copy {
-    top: 7%;
-    width: 100%;
-    translate: none;
-  }
-  .mission-copy h2 {
-    margin: 14px 0;
-    font-size: clamp(2.75rem, min(11.5vw, 7svh), 4.4rem);
-  }
-  .mission-copy p:not(.micro) {
-    font-size: clamp(0.91rem, 2svh, 1.05rem);
-    max-width: 40ch;
-  }
-  .mission-copy a {
-    margin-top: 6px;
-    font-size: 0.84rem;
-  }
   .scene-switch button {
     width: 28px;
     padding-inline: 3px;
@@ -502,9 +337,6 @@
   }
   .contribution-preview p {
     font-size: clamp(0.87rem, 3.7vw, 1.15rem);
-  }
-  .trajectory {
-    transform: scale(0.87) rotate(calc(36deg * var(--rise)));
   }
   .logo-copy .micro {
     font-size: 0.7rem;
@@ -546,64 +378,13 @@
   }
 }
 @media (max-width: 760px) and (max-height: 735px) {
-  .flight .hero {
-    --craft-y: 59%;
-    --craft-x: 55%;
-  }
-  .flight .intro {
-    padding-top: 86px;
-  }
-  .flight .intro h1 {
-    font-size: min(11.8vw, 7.9svh);
-    margin-block: 9px 12px;
-  }
-  .flight .intro :is(.lead, .intro-detail) {
-    font-size: 0.94rem;
-  }
-  .flight .intro .hero-actions {
-    margin-top: 16px;
-  }
-  .mission-copy {
-    top: 4%;
-  }
-  .mission-copy h2 {
-    font-size: min(10vw, 6svh);
-    margin: 8px 0;
-  }
-  .mission-copy a {
-    margin: 1px 0;
-  }
-  .flight .landscape {
-    height: 34%;
-  }
 }
 @media (max-width: 760px) and (min-height: 736px) and (max-height: 810px) {
-  .flight .hero {
-    --craft-y: 56%;
-  }
-  .flight .intro {
-    padding-top: 91px;
-  }
-  .flight .landscape {
-    height: 37%;
-  }
 }
 @media (max-width: 760px) and (max-height: 615px) {
-  .flight .hero {
-    --craft-y: 61%;
-  }
-  .craft {
-    transform: translate(-50%, -50%)
-      scale(calc(0.47 + 0.91 * var(--rise) + 0.25 * var(--detail) - 1.35 * var(--converge)));
-  }
-  .flight .landscape {
-    height: 32%;
-  }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 535px) {
-  .mission-copy,
-  .logo-flight,
-  .orbital-lines {
+  .logo-flight {
     display: none;
   }
 }

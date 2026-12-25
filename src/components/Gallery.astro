@@ -1,12 +1,123 @@
 ---
-import { placement } from '../photos.js';
-import Shots from './Shots.astro';
+import { photo, placement } from '../photos.js';
+import Photo from './Photo.astro';
+import Clip from './Clip.astro';
+const shots = placement.gallery.map((shot) => (typeof shot === 'string' ? photo(shot) : shot));
 ---
 
-<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
-  <div class="section-top">
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap section-top">
     <h2 id="gallery-title">Gallery<span>.</span></h2>
-    <p>Paris, Munich and the flights in between. Open any photo to see it full size.</p>
+    <p>Paris, Munich and the flights in between. Drag the wall sideways, and open any photo to see it full size.</p>
   </div>
-  <Shots rows={placement.gallery} />
+  <div class="curve" tabindex="0" role="group" aria-label="Photo wall. Scroll sideways to see more.">
+    {
+      shots.map((shot) => (
+        <figure style={`--ratio:${shot.width / shot.height}`}>
+          {shot.video ? <Clip shot={shot} /> : <Photo id={shot.id} sizes="(max-width: 760px) 90vw, 60vw" />}
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="curve-controls">
+    <button class="icon-round" type="button" data-move="-1" aria-label="Earlier photos"><i data-lucide="arrow-left"></i></button>
+    <button class="icon-round" type="button" data-move="1" aria-label="More photos"><i data-lucide="arrow-right"></i></button>
+  </div>
 </section>
+
+<script>
+  // The wall is an ordinary sideways scroller, so touch, trackpads and the
+  // keyboard all work. This bends it onto the inside of a cylinder.
+  const wall = document.querySelector<HTMLElement>('.curve')!;
+  const shots = [...wall.querySelectorAll<HTMLElement>('figure')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let spots: number[] = [];
+  let queued = 0;
+  let started = false;
+  function measure() {
+    spots = shots.map((shot) => shot.offsetLeft + shot.offsetWidth / 2);
+    if (!started) wall.scrollLeft = spots[1] - wall.clientWidth / 2;
+    started = true;
+    bend();
+  }
+  function bend() {
+    queued = 0;
+    const middle = wall.scrollLeft + wall.clientWidth / 2;
+    const radius = Math.max(620, wall.clientWidth * 0.72);
+    shots.forEach((shot, i) => {
+      const x = spots[i] - middle;
+      const turn = Math.max(-1.25, Math.min(1.25, x / radius));
+      shot.style.transform = still.matches
+        ? ''
+        : `translate3d(${(radius * Math.sin(turn) - x).toFixed(1)}px,0,${(radius * (1 - Math.cos(turn))).toFixed(1)}px) rotateY(${(-turn).toFixed(4)}rad)`;
+      shot.style.visibility = !still.matches && Math.abs(x / radius) > 1.25 ? 'hidden' : '';
+    });
+  }
+  const wake = () => (queued ||= requestAnimationFrame(bend));
+  wall.addEventListener('scroll', wake, { passive: true });
+  still.addEventListener('change', wake);
+  new ResizeObserver(measure).observe(wall);
+
+  // A mouse can grab the wall and throw it.
+  let from = 0;
+  let start = 0;
+  let speed = 0;
+  let last = 0;
+  let held = false;
+  let moved = false;
+  function glide() {
+    if (held || Math.abs(speed) < 0.4) return;
+    wall.scrollLeft -= speed;
+    speed *= 0.95;
+    requestAnimationFrame(glide);
+  }
+  wall.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button) return;
+    held = true;
+    moved = false;
+    speed = 0;
+    from = last = event.clientX;
+    start = wall.scrollLeft;
+  });
+  addEventListener('pointermove', (event) => {
+    if (!held) return;
+    if (!moved && Math.abs(event.clientX - from) < 6) return;
+    moved = true;
+    wall.classList.add('is-held');
+    speed = event.clientX - last;
+    last = event.clientX;
+    wall.scrollLeft = start - (event.clientX - from);
+  });
+  function release() {
+    if (!held) return;
+    held = false;
+    wall.classList.remove('is-held');
+    if (!still.matches) glide();
+  }
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  wall.addEventListener('dragstart', (event) => event.preventDefault());
+  // Letting go after a drag must not open the photo underneath.
+  wall.addEventListener(
+    'click',
+    (event) => {
+      if (!moved) return;
+      moved = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
+  // The whole photo opens it, not only the corner button.
+  wall.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (!target.closest('button')) target.closest('.photo')?.querySelector<HTMLElement>('[data-view]')?.click();
+  });
+  document.querySelector('.curve-controls')!.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-move]');
+    if (!button) return;
+    speed = 0;
+    wall.scrollBy({ left: Number(button.dataset.move) * wall.clientWidth * 0.6, behavior: still.matches ? 'auto' : 'smooth' });
+  });
+</script>
