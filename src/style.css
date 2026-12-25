@@ -961,3 +961,20 @@ body:has(dialog[open]) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.period {
+  margin-left: 0.01em;
+  color: var(--red);
+}
+/* Short laptop screens: keep the two lists in the side menu apart. */
+@media (max-height: 760px) {
+  .rail {
+    padding-block: 64px 5vh;
+  }
+  .rail nav a {
+    padding-block: 2px;
+  }
+  .rail-links a,
+  .rail-links .github-handle {
+    padding-block: 3px;
+  }
+}
