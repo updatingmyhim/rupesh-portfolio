@@ -21,6 +21,16 @@ export const availability = {
   short: 'Open to quant and software roles',
 };
 
+// Other places to connect. Without a `url`, the button opens an email asking
+// for the handle. Add `url` and it goes straight to the profile.
+export const socials = [
+  { id: 'slack', name: 'Slack' },
+  { id: 'discord', name: 'Discord' },
+  { id: 'x', name: 'Twitter' },
+  { id: 'facebook', name: 'Facebook' },
+  { id: 'roblox', name: 'Roblox' },
+];
+
 // Topic tags in the contact area. Each opens an email with this subject.
 export const topics = [
   { label: 'Quant roles', subject: 'Quant role' },
