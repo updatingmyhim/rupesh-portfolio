@@ -2,6 +2,13 @@
 // To refresh, copy the numbers from each profile and update `checked`.
 export const checked = 'December 2026';
 
+// Daily practice. Add `days: 120` to an entry to show its streak length.
+export const streaks = [
+  { name: 'Jane Street', logo: 'janestreet.webp', what: 'Puzzles', url: 'https://www.janestreet.com/puzzles/' },
+  { name: 'LeetCode', logo: 'leetcode.svg', what: 'Problems', url: 'https://leetcode.com/problemset/' },
+  { name: 'Codeforces', logo: 'codeforces.svg', what: 'Problems', url: 'https://codeforces.com/problemset' },
+];
+
 export const ratings = [
   {
     id: 'leetcode',
