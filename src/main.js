@@ -42,6 +42,7 @@ import { mountJourney } from './journey-view.js';
 import { mountRatings } from './ratings-view.js';
 import { mountAlbum } from './album.js';
 import { mountCards } from './card.js';
+import { mountBadges } from './badge.js';
 import { mountTerrain } from './terrain.js';
 import { mountViewer } from './viewer.js';
 
@@ -98,6 +99,7 @@ mountJourney();
 mountRatings();
 mountAlbum(openViewer);
 mountCards();
+mountBadges();
 mountTerrain();
 
 const projectDialog = document.querySelector('.case-dialog');

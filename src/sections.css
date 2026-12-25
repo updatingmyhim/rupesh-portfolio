@@ -1131,9 +1131,12 @@ button.quiet-link {
   color: #dbe5ef;
 }
 .pass-card .photo {
-  height: 170px;
+  aspect-ratio: 1;
   margin-bottom: 20px;
   border-radius: 10px;
+}
+.pass-card .photo-open {
+  inset: auto auto 11.5% 10px;
 }
 .pass-foot {
   display: flex;
@@ -1999,4 +2002,188 @@ button.quiet-link {
   .block-person.is-jumping .block-body {
     animation: none;
   }
+}
+
+/* Photo rows: every row shares one height, so no photo is cropped */
+.shots {
+  display: grid;
+  gap: clamp(20px, 2.2vw, 32px);
+}
+.people-group > h3,
+.shots-title {
+  margin: clamp(48px, 6vw, 88px) 0 clamp(18px, 2vw, 28px);
+  font-size: clamp(1.7rem, 2.7vw, 2.7rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.shot-row {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.shot-row figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.shot-row .photo,
+.clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 14px;
+}
+.clip {
+  padding: 0;
+  border: 0;
+  background: #ececea;
+  cursor: pointer;
+}
+.clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shot-row figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .shot-row {
+    flex-wrap: wrap;
+    row-gap: 18px;
+  }
+  .shot-row figure {
+    flex-basis: calc(50% - 10px);
+  }
+  .shot-row figure:first-child:nth-last-child(n + 2) {
+    flex-basis: 100%;
+  }
+  .shot-row figure:last-child:nth-child(even) {
+    flex-basis: 100%;
+  }
+  .shot-row figure:nth-last-child(4):first-child,
+  .shot-row figure:nth-last-child(4):first-child ~ figure:last-child {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+/* People */
+.people-group:first-of-type > h3 {
+  margin-top: 0;
+}
+.people-group p {
+  margin-top: 16px;
+  line-height: 1.5;
+}
+.people-work {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 40px);
+}
+.people-games {
+  display: flex;
+  flex-direction: column;
+}
+.people-games .block-team {
+  flex: 1;
+  align-items: end;
+}
+@media (max-width: 1000px) {
+  .people-work {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Conference badge */
+.badge {
+  position: relative;
+  padding-top: 82.4%;
+}
+.badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.badge .badge-strap {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.badge-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  perspective: 1300px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.badge-card:active {
+  cursor: grabbing;
+}
+.badge-card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 6px;
+}
+.badge-spin {
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.badge-spin img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: drop-shadow(0 22px 22px #17304c40);
+}
+.badge-spin .badge-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+.badge-note {
+  width: min(100%, 330px);
+  margin-top: 34px;
+}
+.badge-note h3 {
+  font-size: 1.35rem;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.badge-note p {
+  margin-top: 8px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.badge-note div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 12px;
+}
+.badge-note .quiet-link {
+  margin: 0;
+}
+
+/* Reading polish */
+.pass-when,
+.section-top > p {
+  text-wrap: balance;
+}
+.photo {
+  background: var(--preview, none) var(--focus, 50% 50%) / cover;
+}
+.bio-grid .quiet-link + p {
+  margin-top: 22px;
 }

@@ -1,0 +1,15 @@
+---
+// A conference badge that turns over. `badge` is the file prefix in public/events.
+const { badge, front, back } = Astro.props;
+const src = import.meta.env.BASE_URL + 'events/' + badge;
+---
+
+<div class="badge" data-badge>
+  <button class="badge-card" type="button" aria-label={front + ' Turn it over.'} data-front={front} data-back={back}>
+    <span class="badge-spin">
+      <img src={src + '-front.svg'} width="740" height="1000" loading="lazy" alt="" draggable="false" />
+      <img class="badge-back" src={src + '-back.svg'} width="740" height="1000" loading="lazy" alt="" draggable="false" />
+    </span>
+  </button>
+  <img class="badge-strap" src={src + '-strap.svg'} width="740" height="700" loading="lazy" alt="" draggable="false" />
+</div>

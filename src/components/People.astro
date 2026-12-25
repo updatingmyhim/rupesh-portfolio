@@ -1,0 +1,32 @@
+---
+import { team } from '../games.js';
+import { placement } from '../photos.js';
+import BlockPerson from './BlockPerson.astro';
+import Shots from './Shots.astro';
+---
+
+<section class="section people" id="people" aria-labelledby="people-title">
+  <div class="section-top">
+    <h2 id="people-title">People<span>.</span></h2>
+    <p>The good part of building things is who you build them with.</p>
+  </div>
+  <div class="people-group">
+    <h3>People I work with</h3>
+    <div class="people-work">
+      <div>
+        <Shots rows={placement.work} />
+        <p>The BYOS-1 crew: 42 engineers from 12 countries, and one satellite between us.</p>
+      </div>
+      <div class="people-games">
+        <div class="block-team">
+          <BlockPerson name={team[0]} shirt="#e5432d" shade="#c23420" pants="#26314a" hair="#2a1a14" />
+        </div>
+        <p>{team[0]} and I make up a <a href="#games">game studio of two</a>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="people-group">
+    <h3>People I met</h3>
+    <Shots rows={placement.met} />
+  </div>
+</section>
