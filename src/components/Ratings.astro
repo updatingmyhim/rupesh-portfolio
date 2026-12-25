@@ -1,6 +1,7 @@
 ---
-import { checked, ratings } from '../ratings.js';
+import { checked, ratings, streaks } from '../ratings.js';
 const number = (value) => value.toLocaleString('en-US');
+const base = import.meta.env.BASE_URL;
 const W = 640,
   H = 210;
 const chart = (curve) => {
@@ -131,5 +132,28 @@ const place = (scale, value) => ((value - scale.min) / (scale.max - scale.min)) 
       }
       <p class="rating-checked">Checked {checked}.</p>
     </div>
+  </div>
+  <div class="streaks">
+    <h3>Daily streak<span>.</span></h3>
+    <ul>
+      {
+        streaks.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener">
+              <img src={base + 'brands/' + s.logo} width="44" height="44" alt="" loading="lazy" />
+              <span>
+                <strong>{s.name}</strong>
+                {s.days ? `${s.what}, ${s.days} days in a row` : `${s.what}, every day`}
+              </span>
+              <span class="streak-week" aria-hidden="true">
+                {[...'MTWTFSS'].map((day) => (
+                  <i>{day}</i>
+                ))}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
