@@ -1,1 +1,0 @@
-import{m as o,Q as a,L as r,C as s}from"./card.Be788LuV.js";import{c as e,D as t}from"./lucide.DhcR1dIl.js";e({icons:{Copy:s,Download:t,Linkedin:r,QrCode:a},attrs:{"aria-hidden":"true"}});o({showCode:!0});

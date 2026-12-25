@@ -140,3 +140,9 @@ SOFTWARE.
 Earth imagery
 
 NASA Blue Marble: Next Generation and Black Marble, NASA Earth Observatory.
+
+
+Conference badge
+
+Redrawn from my own attendee badge. The WeAreDevelopers name and logo belong to WeAreDevelopers.
+Lettering uses outlines of Unbounded, IBM Plex Sans and Arimo (SIL Open Font License 1.1).
