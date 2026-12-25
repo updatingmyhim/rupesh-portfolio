@@ -1,0 +1,57 @@
+---
+import { events } from '../events.js';
+import { profile } from '../profile.js';
+import Photo from './Photo.astro';
+---
+
+{
+  events.length > 0 && (
+    <section class="section events" id="events" aria-labelledby="events-title">
+      <div class="section-top">
+        <h2 id="events-title">
+          Conferences<span>.</span>
+        </h2>
+        <p>Developer events I’ve attended, and a way to find me afterwards.</p>
+      </div>
+      <div class="passes" data-count={events.length}>
+        {events.map((event) => (
+          <article class="pass-slot">
+            <div class="pass">
+              <span class="lanyard" aria-hidden="true" />
+              <div class="pass-card">
+                <span class="pass-hole" aria-hidden="true" />
+                {event.photo && <Photo id={event.photo} sizes="340px" />}
+                <p class="pass-kind">{event.kind}</p>
+                <h3>{event.name}</h3>
+                {(event.city || event.date) && <p class="pass-when">{[event.city, event.date].filter(Boolean).join(', ')}</p>}
+                {event.note && <p class="pass-note">{event.note}</p>}
+                <div class="pass-foot">
+                  <span>{profile.shortName}</span>
+                  {event.role && <span>{event.role}</span>}
+                </div>
+                {event.url && (
+                  <a class="quiet-link" href={event.url} target="_blank" rel="noopener">
+                    Event page
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+        <div class="met">
+          <h3>Did we meet at a conference?</h3>
+          <p>Scan my card or send a note. Tell me what we talked about and I’ll pick it up from there.</p>
+          <div class="met-actions">
+            <a class="button primary" href="#connect">
+              Open my card
+            </a>
+            <a class="text-button" href={`mailto:${profile.email}?subject=${encodeURIComponent('We met at a conference')}`}>
+              <i data-lucide="mail" />
+              Send a note
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

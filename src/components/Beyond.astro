@@ -1,0 +1,26 @@
+---
+import Iso from './Iso.astro';
+const tiles = [
+  { art: 'archery', label: 'archery target', title: 'Archery', text: 'I’m an archer. Aim, hold steady, release.' },
+  { art: 'lectern', label: 'lectern', title: 'Public speaking', text: 'Charter member of a Toastmasters club and Youth Talk 2025 Chennai semifinalist.' },
+  { art: 'laptop', label: 'laptop', title: 'Hackathons', text: 'More than 25 finals, from embedded control loops to voice agents.' },
+  { art: 'certificate', label: 'certificate', title: 'Certifications', text: 'Cisco CCNA, AWS Cloud Practitioner Essentials, ServiceNow and Claude Code 101.' },
+];
+---
+
+<div class="beyond">
+  <h3 class="beyond-title">Beyond the code</h3>
+  <div class="beyond-grid">
+    {
+      tiles.map((tile) => (
+        <article>
+          <Iso name={tile.art} label={tile.label} />
+          <div>
+            <h4>{tile.title}</h4>
+            <p>{tile.text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>

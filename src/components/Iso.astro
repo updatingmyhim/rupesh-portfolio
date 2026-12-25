@@ -1,0 +1,9 @@
+---
+import { draw } from '../iso.js';
+const { name, label } = Astro.props;
+const { viewBox, markup } = draw(name);
+---
+
+<button class="iso" type="button" aria-pressed="false" aria-label={'Take apart the ' + label}>
+  <svg viewBox={viewBox} aria-hidden="true" set:html={markup} />
+</button>

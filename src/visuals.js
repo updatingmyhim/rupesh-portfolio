@@ -299,55 +299,18 @@ export function paint(canvas, theme, time) {
   ctx.restore();
 }
 
-export function createCovers() {
-  const covers = document.querySelectorAll('.project-open canvas');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  const previous = new WeakMap();
+// Plays a project scene once from the start. Returns a function that stops it.
+export function playScene(canvas) {
   let frame = 0;
-  // Scrub from first appearance to the center of the viewport. Keep the
-  // result readable as the card continues up the page.
-  function render() {
-    frame = 0;
-    for (const canvas of visible) {
-      const { top, height } = canvas.closest('article').getBoundingClientRect();
-      const progress = clamp((innerHeight - top - height * 0.055) / (innerHeight * 0.34 + height * 0.42));
-      const smooth = progress * progress * (3 - 2 * progress);
-      const time = reduced.matches ? 0.89 : 0.055 + 0.865 * smooth;
-      if (previous.get(canvas) === time) continue;
-      previous.set(canvas, time);
-      const tilt = reduced.matches ? 0 : 1 - smooth;
-      canvas.closest('button').style.transform = tilt
-        ? 'perspective(1200px) translateY(' +
-          22 * tilt +
-          'px) rotateX(' +
-          tilt * 10 +
-          'deg) scale(' +
-          (1 - 0.055 * tilt) +
-          ')'
-        : '';
-      paint(canvas, canvas.dataset.theme, time);
-    }
+  let start = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(now) {
+    start ||= now;
+    const progress = still ? 1 : clamp((now - start) / 2600);
+    const smooth = progress * progress * (3 - 2 * progress);
+    paint(canvas, canvas.dataset.theme, still ? 0.89 : 0.055 + 0.865 * smooth);
+    frame = progress < 1 ? requestAnimationFrame(tick) : 0;
   }
-  function schedule() {
-    if (visible.size && !frame) frame = requestAnimationFrame(render);
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      schedule();
-    },
-    { rootMargin: '90px 0px' },
-  );
-  for (const canvas of covers) observer.observe(canvas);
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  reduced.addEventListener('change', schedule);
-  document.fonts.ready.then(() => {
-    for (const canvas of covers) previous.delete(canvas);
-    schedule();
-  });
+  document.fonts.ready.then(() => (frame = requestAnimationFrame(tick)));
+  return () => cancelAnimationFrame(frame);
 }

@@ -1,0 +1,75 @@
+---
+import { experiences } from '../content.js';
+import Iso from './Iso.astro';
+import Photo from './Photo.astro';
+const base = import.meta.env.BASE_URL;
+const facts = [
+  ['42', 'engineers'],
+  ['12', 'countries'],
+  ['6', 'subsystems'],
+  ['5', 'days'],
+];
+---
+
+<section class="experience-section" id="experience">
+  <div class="section">
+    <div class="section-top">
+      <h2>Experience<span>.</span></h2>
+      <p>From a satellite in Paris to banking alerts in Chennai. Tap a drawing to take it apart.</p>
+    </div>
+    <div class="mission">
+      <div class="mission-sky">
+        <Photo id="cubesat" sizes="(max-width: 1150px) 90vw, 50vw" reveal />
+        <dl aria-label="BYOS-1 in numbers">
+          {
+            facts.map(([value, label]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <figure class="orbit">
+        <img
+          src={base + 'cubesat.webp?v=2'}
+          width="1400"
+          height="1400"
+          loading="lazy"
+          alt="Close-up of the optical head on a silver CubeSat concept model"
+        />
+        <figcaption>CubeSat concept <span>Paris, 2026</span></figcaption>
+      </figure>
+    </div>
+    <div class="road">
+      <svg class="road-line" aria-hidden="true">
+        <path class="road-bed"></path><path class="road-dash"></path><path class="road-done"></path>
+        <g class="road-car"><circle r="15"></circle><circle r="6"></circle></g>
+      </svg>
+      <div class="timeline" id="experience-list">
+        {
+          experiences.map((item) => (
+            <article class="stop">
+              <div class="stop-art">
+                <Iso name={item.art} label={item.artLabel} />
+              </div>
+              <div class="stop-copy">
+                <p class="stop-date">
+                  <span>{item.date.replace(/ \d{4}$/, '')}</span> {item.date.match(/\d{4}$/)[0]}
+                </p>
+                <h3>{item.organization}</h3>
+                <p class="role">{item.role}</p>
+                <p>{item.text}</p>
+                <p class="stop-place">
+                  <i data-lucide="map-pin" />
+                  {item.place}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

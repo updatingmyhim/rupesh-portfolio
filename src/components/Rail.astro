@@ -1,0 +1,29 @@
+---
+import { profile } from '../profile.js';
+const { continued = false } = Astro.props;
+const links = [
+  ['#work', 'Work'],
+  ['#experience', 'Experience'],
+  ['#journey', 'Journey'],
+  ['#open-source', 'Open source'],
+  ['#ratings', 'Ratings'],
+  ['#events', 'Conferences'],
+  ['#about', 'About'],
+  ['#connect', 'Connect'],
+];
+---
+
+<aside class="rail" aria-label={continued ? 'Page links, continued' : 'Page links'}>
+  <nav aria-label={continued ? 'Portfolio sections, continued' : 'Portfolio sections'}>
+    {links.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+  <div class="rail-links">
+    <a href="#top"><i data-lucide="arrow-up"></i>Back to top</a>
+    <a href={'mailto:' + profile.email}><i data-lucide="mail"></i>Email</a>
+    <a href={'./' + profile.resume} target="_blank" rel="noopener"><i data-lucide="file-text"></i>Résumé</a>
+    <span class="github-handle"
+      ><i data-lucide="github" aria-hidden="true"></i><span class="sr-only">GitHub </span>{profile.github}</span
+    >
+    <a href={profile.linkedin} target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LinkedIn</a>
+  </div>
+</aside>

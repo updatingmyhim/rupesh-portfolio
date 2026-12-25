@@ -2,7 +2,7 @@
 
 [Live portfolio](https://updatingmyhim.github.io/rupesh-portfolio/)
 
-The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. The project covers also advance and rewind with the scroll position.
+The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. Each project sits in a folder with screenshots, a magnifier and the animated scene from the showreel.
 
 The Three.js CubeSat is a concept model illustrating integration of a 1U satellite. Its optics, solar cells and electronics are illustrative. The brushed metal enclosure and convex glass reflect a virtual lighting studio as the lens turns toward the viewer. The optical head lifts off its mount as the chassis opens. The browser updates the model only while visible. On devices without WebGL 2, three stills rendered from the same model show the assembled satellite, the lens and the separated parts. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
 
@@ -13,6 +13,8 @@ The showcase links to 26 selected commits in 14 projects. Nostream links to the 
 Use the country filter to narrow the list, or select a flag on a walkthrough to locate the organization. The [3D globe](https://updatingmyhim.github.io/rupesh-portfolio/#globe) loads on demand from the home page or Open source section.
 
 The `main` branch holds the source. GitHub Pages serves the compiled contents of `dist/` from the root of `gh-pages` with a `.nojekyll` file. Rebuild and publish that branch after changing the source.
+
+The [Journey](https://updatingmyhim.github.io/rupesh-portfolio/#journey) globe draws routes from Chennai to each stop, with a calendar below it. Three.js and the textures load when the section is close. Without WebGL 2, a still image of the same globe is shown. The [connect page](https://updatingmyhim.github.io/rupesh-portfolio/connect/) shows a QR code for LinkedIn, ready to scan from a phone.
 
 ## Prepare photos for review
 
@@ -33,6 +35,28 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 
 ## Update content
 
+Most changes need one file. A field marked optional can be left out and nothing empty appears.
+
+| To change | Edit |
+| --- | --- |
+| Open to work, email, LinkedIn, headline, quick answers | `src/profile.js`. Set `open: false` to remove every availability label. |
+| A trip, the globe, the quote or the calendar | `src/journey.js`. Add a stop with its month and `[latitude, longitude]`. For a new country, add a flag to `public/flags/`. |
+| A conference | `src/events.js`. Only `name` and `kind` are required. City, date, note, photo and link are optional. |
+| LeetCode, Codeforces and CodeChef ratings | `src/ratings.js`. Update `checked` too. The LeetCode line is traced from a screenshot of the contest graph, not exported data. |
+| Photos in the album, journey and conferences | `src/photos.js`, after running the command below. |
+| Project folders, screenshots and experience | `src/content.js` |
+
+```sh
+npm run add-photo -- path/to/taipei.jpg taipei
+npm run add-screenshot -- path/to/dashboard.png payee-dashboard
+```
+
+Both commands create the sizes the site needs, remove location and camera metadata, and print the entry to paste. Use original files from the phone or camera, not screenshots of them. Crop out badge barcodes and ticket numbers first.
+
+The LinkedIn QR code is generated from the `linkedin` address in `src/profile.js` during the build.
+
+### Files
+
 - `src/content.js` contains project details, experience, and skills.
 - `src/contributions.js` contains the three steps for each contribution. Keep organization IDs stable for shared links.
 - `src/upstream.js` holds selected commit links. The visuals in `src/diagrams.js` illustrate the steps, and `src/walkthrough.js` controls playback.
@@ -40,7 +64,12 @@ Run `npm run build` to produce the static site in `dist/`. Run `npm run preview`
 - `src/components/Flight.astro` defines the opening scenes. `src/flight.js` maps scroll position to the model and logo transforms. `src/flight.css` styles the scenes and logo surfaces.
 - `src/satellite.js` builds the Three.js geometry and controls the assembly. `src/optics.js` creates the studio lighting, lens, metal and circuit finishes.
 - `public/craft.webp`, `public/cubesat.webp` and `public/assembly.webp` use poses `(0, 0)`, `(0.29, 0)` and `(1, 1)` for rotation progress and panel separation. The Experience image is a close crop of the lens pose.
-- `src/components/Work.astro` renders the six project cards at build time.
+- `src/components/Work.astro` renders the six project folders and `src/folders.js` runs the screenshots, magnifier and tabs.
+- `src/components/Experience.astro` lays out the road and `src/experience.js` draws it to fit. `src/iso.js` holds the isometric drawings.
+- `src/components/Journey.astro`, `src/journey-view.js` and `src/earth.js` make the globe and calendar.
+- `src/components/Album.astro`, `Ratings.astro`, `Events.astro`, `ContactCard.astro` and `Viewer.astro` render the album, ratings, conference passes, LinkedIn card and full-size image viewer.
+- `src/halftone.js` prints the dot reveal over photos and screenshots. `src/terrain.js` draws the footer.
+- `src/sections.css` and `src/journey.css` style the sections above. Shared colors and type stay in `src/style.css`.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
 - `src/atlas.js` projects the globe, borders and routes from Chennai using Three.js vectors and matrices with a Canvas renderer.
@@ -77,9 +106,11 @@ The other offices filter links to [Juspay](https://juspay.io/about) in Brazil, I
 
 The geographic data comes from [Natural Earth](https://www.naturalearthdata.com/) at 1:110 million scale, distributed by [world-atlas](https://github.com/topojson/world-atlas). See [third-party notices](public/third-party-notices.txt).
 
+The Journey globe uses NASA Blue Marble and Black Marble imagery, with the topography, water and cloud maps bundled with [three-globe](https://github.com/vasturiano/three-globe).
+
 ## Brand asset sources
 
-Country flags come from [flag-icons 7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2) under the [MIT license](public/flags/LICENSE.txt).
+Country flags come from [flag-icons 7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2) under the [MIT license](public/flags/LICENSE.txt). The Germany and Taiwan flags are from version 7.10.0.
 
 Project icons and organization avatars identify the upstream projects. Kartograf uses the avatar shown by its GitHub organization.
 

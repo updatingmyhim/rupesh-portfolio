@@ -1,0 +1,49 @@
+---
+import QRCode from 'qrcode';
+import { availability, profile } from '../profile.js';
+const base = import.meta.env.BASE_URL;
+const code = QRCode.create(profile.linkedin, { errorCorrectionLevel: 'M' });
+const size = code.modules.size;
+let d = '';
+for (let y = 0; y < size; y++)
+  for (let x = 0; x < size; x++) if (code.modules.get(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
+const box = size + 8;
+---
+
+<div class="contact-card" data-url={profile.linkedin}>
+  <div class="card-scene">
+    <div class="card-turn">
+      <div class="card-face card-front">
+        <img src={base + profile.portrait} width="560" height="560" loading="lazy" alt={'Portrait of ' + profile.name} />
+        <div class="card-text">
+          <p class="card-name">{profile.name}</p>
+          <p class="card-line">{profile.headline}</p>
+          {
+            availability.open && (
+              <p class="card-open">
+                <span class="signal" />
+                {availability.short}
+              </p>
+            )
+          }
+          <p class="card-handle"><i data-lucide="linkedin"></i>{profile.linkedinHandle}</p>
+        </div>
+      </div>
+      <div class="card-face card-back" aria-hidden="true">
+        <svg class="qr" viewBox={`0 0 ${box} ${box}`} role="img" aria-label="QR code for my LinkedIn profile" shape-rendering="crispEdges">
+          <path fill="#fff" d={`M0 0h${box}v${box}H0z`}></path><path fill="#131312" d={d}></path>
+        </svg>
+        <div class="card-scan">
+          <p>Scan to connect</p>
+          <p class="card-handle"><i data-lucide="linkedin"></i>{profile.linkedinHandle}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-actions">
+    <a class="button primary" href={profile.linkedin} target="_blank" rel="noopener"><i data-lucide="linkedin"></i>Connect on LinkedIn</a>
+    <button class="card-button" type="button" data-card="flip" aria-pressed="false"><i data-lucide="qr-code"></i><span>Show QR code</span></button>
+    <button class="card-button" type="button" data-card="copy"><i data-lucide="copy"></i><span aria-live="polite">Copy link</span></button>
+    <button class="card-button" type="button" data-card="save"><i data-lucide="download"></i><span>Save QR code</span></button>
+  </div>
+</div>
