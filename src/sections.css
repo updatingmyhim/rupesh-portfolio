@@ -1528,10 +1528,79 @@ button.quiet-link {
 .footer .footer-inner {
   padding-bottom: 20px;
 }
+.terrain-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+.terrain-note p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+.terrain {
+  position: relative;
+  cursor: crosshair;
+}
 .terrain canvas {
   display: block;
   width: 100%;
-  height: clamp(300px, 43vw, 640px);
+  height: clamp(340px, 43vw, 640px);
+}
+.equation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: max-content;
+  min-width: min(300px, calc(100% - 24px));
+  max-width: min(620px, calc(100% - 24px));
+  padding: 18px 22px 16px;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  background: linear-gradient(#fffffff2, #f3f3f1f2);
+  box-shadow:
+    0 0 0 1px #1313121f,
+    0 24px 50px -18px #13131266;
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+.equation[hidden] {
+  display: none;
+}
+.equation-field {
+  color: #c32d1e;
+  font-size: 0.86rem;
+}
+.equation h3 {
+  margin-top: 2px;
+  font-size: 1.35rem;
+  font-weight: 580;
+  letter-spacing: -0.045em;
+}
+.equation-math {
+  margin-block: 14px;
+  overflow: hidden;
+  transform-origin: left;
+}
+.equation-math .katex-display {
+  width: max-content;
+  margin: 0;
+  padding: 3px 8px 3px 0;
+  text-align: left;
+}
+.equation-text {
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.equation-morse {
+  max-width: 46ch;
+  margin-top: 10px;
+  font: 400 0.8rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
 }
 
 /* Full-size images */
