@@ -1,16 +1,17 @@
 import { calm } from './halftone.js';
+import { paintSky } from './sky.js';
 import { equations, morse } from './equations.js';
 
 // Each row spells equation names in Morse: 1 is a dot, 2 a dash, 0 a gap.
 const signal = equations.map(([, name]) => [...morse(name)].map((c) => (c === '.' ? 1 : c === '-' ? 2 : 0)).concat(0, 0));
 
-// A slope of Morse code where every mark opens an equation, with the name
-// set in square pixels below.
+// A slope of Morse code where every mark opens an equation, under a
+// night sky, with the name set in square pixels below.
 export function mountTerrain() {
   const host = document.querySelector('.terrain');
   const canvas = host.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  let width, height, cells, unit, ground;
+  let width, height, cells, unit, ground, above, sky;
   let frame = 0;
   let visible = false;
   let pointer = null;
@@ -58,8 +59,8 @@ export function mountTerrain() {
     const w = card.offsetWidth;
     const h = card.offsetHeight;
     const left = Math.max(12, Math.min(width - w - 12, x - w / 2));
-    const above = y - h - 24;
-    card.style.transform = `translate(${left}px, ${above > -160 ? above : y + 24}px)`;
+    const over = y - h - 24;
+    card.style.transform = `translate(${left}px, ${over > -160 ? over : y + 24}px)`;
   }
   function hide() {
     box = picked = null;
@@ -104,6 +105,9 @@ export function mountTerrain() {
         cells.push([at % columns, y]);
       }
     ground = height - rows * unit;
+    // Room over the peaks for the night sky.
+    above = width < 600 ? 110 : Math.min(230, width * 0.13);
+    sky = paintSky(width, above + (ground - above) * 0.66, Math.min(devicePixelRatio, 2));
   }
   function resize() {
     const box = canvas.getBoundingClientRect();
@@ -125,8 +129,23 @@ export function mountTerrain() {
   function paint(now) {
     const t = now / 1000;
     ctx.clearRect(0, 0, width, height);
-    const top = ground * 0.94;
+    const top = (ground - above) * 0.94;
+    ctx.drawImage(sky.canvas, 0, 0, width, above + (ground - above) * 0.66);
+    for (const [x, y, size, phase] of sky.bright) {
+      const shine = 0.5 + 0.5 * Math.sin(t * 1.3 + phase);
+      ctx.fillStyle = `rgba(255,255,255,${0.06 + shine * 0.5})`;
+      ctx.beginPath();
+      ctx.arc(x, y, size * (0.9 + shine * 0.45), 0, 7);
+      ctx.fill();
+    }
     marks = [];
+
+    // Mist, so the sky melts into the ridges.
+    const mist = ctx.createLinearGradient(0, above + top * 0.3, 0, above + top * 0.66);
+    mist.addColorStop(0, '#fff0');
+    mist.addColorStop(1, '#fff');
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, above + top * 0.3, width, top * 0.7);
 
     lift += ((pointer ? 1 : 0) - lift) * 0.08;
     const rows = ROWS;
@@ -135,7 +154,7 @@ export function mountTerrain() {
     // cover far ones.
     for (let row = 0; row < rows; row++) {
       const depth = row / (rows - 1);
-      const base = top * (0.62 + 0.35 * depth ** 1.45);
+      const base = above + top * (0.62 + 0.35 * depth ** 1.45);
       const spread = 1 + depth * 0.5;
       const points = [];
       for (let i = 0; i <= columns; i++) {
