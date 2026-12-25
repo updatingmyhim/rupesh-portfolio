@@ -163,7 +163,7 @@ export async function createEarth(canvas, labels, { onGrab }) {
     label.textContent = place.home ? 'Chennai' : place.country;
     label.className = place.home ? 'is-home' : '';
     labels.append(label);
-    return { point, ring, label };
+    return { point, ring, label, wide: 0, shown: null };
   });
 
   const facing = (index) => {
@@ -189,14 +189,34 @@ export async function createEarth(canvas, labels, { onGrab }) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    [wide, tall] = [width, height];
+    for (const place of places) place.wide = place.label.offsetWidth;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     edge = document.documentElement.clientWidth - labels.getBoundingClientRect().left;
     draw(performance.now());
   }
+  // On a machine that cannot keep up, draw fewer pixels until it can.
+  let ratio = Math.min(devicePixelRatio, 2);
+  let slow = 0;
+  let last = 0;
+  function pace(now) {
+    const gap = now - last;
+    last = now;
+    if (gap > 400) return;
+    // 30 frames a second can be a battery saver, so only slower counts.
+    slow = Math.max(0, slow + (gap > 38 ? Math.min(4, gap / 38) : -1));
+    if (slow < 12 || ratio <= 0.5) return;
+    slow = 0;
+    ratio = Math.max(0.5, ratio * Math.min(0.8, Math.max(0.5, Math.sqrt(24 / gap))));
+    renderer.setPixelRatio(ratio);
+  }
   let edge = Infinity;
+  let wide = 0;
+  let tall = 0;
+  const eye = new THREE.Vector3();
   const spot = new THREE.Vector3();
   function draw(now) {
     const step = Math.min(50, now - clock) / 1000;
@@ -221,25 +241,25 @@ export async function createEarth(canvas, labels, { onGrab }) {
       uniforms.head.value = i === active ? 1 - (1 - head) ** 3 : 1;
       uniforms.time.value = calm.matches ? 0.5 : (now / 2600) % 1;
     });
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    places.forEach(({ point, ring, label }, i) => {
+    places.forEach((place, i) => {
+      const { point, ring, label } = place;
       const on = i === 0 || i - 1 === active;
       const beat = calm.matches ? 0.6 : ((now / 1900 + i * 0.3) % 1);
       ring.scale.setScalar(on ? 0.014 + beat * 0.05 : 0.02);
       ring.material.opacity = on ? 1 - beat : 0.55;
       spot.copy(point).applyMatrix4(globe.matrixWorld);
-      const front = spot.dot(camera.position.clone().sub(spot).normalize()) > 0.12;
+      const front = spot.dot(eye.copy(camera.position).sub(spot).normalize()) > 0.12;
       spot.project(camera);
-      const x = ((spot.x + 1) / 2) * width;
+      const x = ((spot.x + 1) / 2) * wide;
       // A label that would leave the screen sits left of its pin.
-      const left = x + label.offsetWidth + 20 > edge ? x - label.offsetWidth - 28 : x;
-      label.style.transform = `translate(${left}px, ${((1 - spot.y) / 2) * height}px)`;
-      label.classList.toggle('is-shown', front && on);
+      const left = x + place.wide + 20 > edge ? x - place.wide - 28 : x;
+      label.style.transform = `translate(${left}px, ${((1 - spot.y) / 2) * tall}px)`;
+      if (place.shown !== (front && on)) label.classList.toggle('is-shown', (place.shown = front && on));
     });
     renderer.render(scene, camera);
   }
   function tick(now) {
+    pace(now);
     draw(now);
     frame = running ? requestAnimationFrame(tick) : 0;
   }

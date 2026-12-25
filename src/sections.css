@@ -1559,12 +1559,13 @@ button.quiet-link {
   padding: 18px 22px 16px;
   border: 1px solid #fff;
   border-radius: 14px;
-  background: linear-gradient(#fffffff2, #f3f3f1f2);
+  background: linear-gradient(#fff, #f4f4f2);
   box-shadow:
     0 0 0 1px #1313121f,
     0 24px 50px -18px #13131266;
-  backdrop-filter: blur(14px);
   pointer-events: none;
+  contain: layout style;
+  will-change: transform;
 }
 .equation[hidden] {
   display: none;

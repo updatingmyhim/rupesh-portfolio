@@ -72,7 +72,7 @@ The LinkedIn QR code is generated from the `linkedin` address in `src/profile.js
 - `src/components/Me.astro` renders the Travel, Music, Wins, Lore and Toolbox tabs. Edit their text, or add a song, in `src/me.js`.
 - `src/components/Journey.astro`, `src/journey-view.js` and `src/earth.js` make the globe and calendar.
 - `src/components/Album.astro`, `Ratings.astro`, `Events.astro`, `ContactCard.astro` and `Viewer.astro` render the album, ratings, conference passes, LinkedIn card and full-size image viewer.
-- `src/halftone.js` prints the dot reveal over photos and screenshots. `src/terrain.js` draws the footer slope and `src/stars.js` the stars over it. Its equations are in `src/equations.js`, easiest first; KaTeX renders them during the build.
+- `src/halftone.js` prints the dot reveal over photos and screenshots. `src/terrain.js` draws the footer slope (`src/dots.js` paints its dots straight into pixels) and `src/stars.js` the stars over it. Its equations are in `src/equations.js`, easiest first; KaTeX renders them during the build.
 - `src/sections.css` and `src/journey.css` style the sections above. Shared colors and type stay in `src/style.css`.
 - `src/visuals.js` draws the project scenes and `src/reel.js` controls playback.
 - `src/places.js` lists countries and organization connections. `src/globe-menu.js` handles filtering and navigation.
