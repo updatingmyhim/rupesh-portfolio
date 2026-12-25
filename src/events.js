@@ -10,6 +10,14 @@
 // Crop badge photos before publishing: no barcodes, QR codes or ticket numbers.
 export const events = [
   {
+    name: 'Symphony by Bolna',
+    kind: 'Voice AI summit',
+    role: 'Attendee',
+    city: 'The Lalit Ashok, Bengaluru',
+    date: '20 Nov 2026',
+    photo: 'symphony',
+  },
+  {
     name: 'WeAreDevelopers',
     kind: 'Developer conference',
     role: 'Attendee',

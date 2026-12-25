@@ -1,6 +1,7 @@
 ---
 import { experiences } from '../content.js';
 import Iso from './Iso.astro';
+import Shots from './Shots.astro';
 import Photo from './Photo.astro';
 const base = import.meta.env.BASE_URL;
 const facts = [
@@ -42,6 +43,7 @@ const facts = [
         <figcaption>CubeSat concept <span>Paris, 2026</span></figcaption>
       </figure>
     </div>
+    <Shots />
     <div class="road">
       <svg class="road-line" aria-hidden="true">
         <path class="road-bed"></path><path class="road-dash"></path><path class="road-done"></path>
