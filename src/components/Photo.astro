@@ -1,0 +1,27 @@
+---
+import { photo, srcset } from '../photos.js';
+const { id, sizes = '100vw', class: name = '', reveal = false, view = true } = Astro.props;
+const item = photo(id);
+const base = import.meta.env.BASE_URL;
+if (!item) throw new Error('No photo with id "' + id + '" in src/photos.js');
+---
+
+<div class:list={['photo', name]} style={`--focus:${item.focus || '50% 50%'}`} data-halftone={reveal ? '' : undefined}>
+  <img
+    src={base + item.src}
+    srcset={srcset(item, base)}
+    sizes={sizes}
+    width={item.width}
+    height={item.height}
+    loading="lazy"
+    decoding="async"
+    alt={item.alt}
+  />
+  {
+    view && (
+      <button class="photo-open" type="button" data-view={item.id} aria-label={'Open photo: ' + item.title}>
+        <i data-lucide="maximize-2" />
+      </button>
+    )
+  }
+</div>

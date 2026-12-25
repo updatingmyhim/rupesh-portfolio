@@ -1,0 +1,48 @@
+---
+import { answers, availability } from '../profile.js';
+import ContactCard from './ContactCard.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="section connect" id="connect" aria-labelledby="connect-title">
+  <div class="section-top">
+    <h2 id="connect-title">Connect<span>.</span></h2>
+    {
+      availability.open && (
+        <p class="open-note">
+          <span class="signal" />
+          <span>
+            <strong>{availability.label}.</strong> {availability.roles}.
+          </span>
+        </p>
+      )
+    }
+  </div>
+  <ContactCard />
+  <p class="card-page">
+    Meeting in person? <a class="quiet-link" href={base + 'connect/'}>Open the full-screen card</a>
+  </p>
+  <div class="answers">
+    <h3>Quick answers</h3>
+    <div>
+      {
+        answers.map((item, i) => (
+          <details name="answers" open={!i}>
+            <summary>
+              {item.q}
+              <i data-lucide="plus" />
+            </summary>
+            <div>
+              <p>{item.a}</p>
+              {item.link && (
+                <a class="quiet-link" href={item.link[1]}>
+                  {item.link[0]}
+                </a>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

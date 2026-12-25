@@ -1,0 +1,74 @@
+---
+import { photos, srcset } from '../photos.js';
+import { profile } from '../profile.js';
+const base = import.meta.env.BASE_URL;
+// Every photo gets two facing pages: a spread, or the picture and its caption.
+const pages = [
+  { type: 'cover' },
+  ...photos.flatMap((photo) =>
+    photo.wide
+      ? [
+          { type: 'half', side: 'left', photo },
+          { type: 'half', side: 'right', photo },
+        ]
+      : [
+          { type: 'full', photo },
+          { type: 'note', photo },
+        ],
+  ),
+  { type: 'end' },
+];
+const leaves = Array.from({ length: pages.length / 2 }, (_, i) => [pages[i * 2], pages[i * 2 + 1]]);
+---
+
+{
+  photos.length > 0 && (
+    <div class="album" data-leaves={leaves.length} role="group" aria-label="Photo album" tabindex="0">
+      <div class="album-book">
+        {leaves.map((sides, i) => (
+          <div class="leaf" style={`--n:${i}`}>
+            {sides.map((page, side) => (
+              <div class:list={['page', side ? 'page-back' : 'page-front', 'page-' + page.type, page.side]}>
+                {page.type === 'cover' && (
+                  <p>
+                    Album
+                    <small>{profile.shortName}</small>
+                  </p>
+                )}
+                {(page.type === 'full' || page.type === 'half') && (
+                  <img
+                    src={base + page.photo.src}
+                    srcset={srcset(page.photo, base)}
+                    sizes={page.type === 'half' ? '(max-width: 760px) 120vw, 900px' : '(max-width: 760px) 45vw, 420px'}
+                    width={page.photo.width}
+                    height={page.photo.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={page.type === 'full' ? `object-position:${page.photo.focus}` : ''}
+                    alt={page.side === 'right' ? '' : page.photo.alt}
+                  />
+                )}
+                {page.type === 'half' && page.side === 'right' && <p class="page-caption">{page.photo.caption}</p>}
+                {page.type === 'note' && (
+                  <p>
+                    {page.photo.title}
+                    <small>{page.photo.caption}</small>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="album-controls">
+        <button class="icon-round" type="button" data-turn="-1" aria-label="Previous page" disabled>
+          <i data-lucide="arrow-left" />
+        </button>
+        <p aria-live="polite" />
+        <button class="icon-round" type="button" data-turn="1" aria-label="Next page">
+          <i data-lucide="arrow-right" />
+        </button>
+      </div>
+    </div>
+  )
+}

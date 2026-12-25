@@ -1,0 +1,135 @@
+---
+import { checked, ratings } from '../ratings.js';
+const number = (value) => value.toLocaleString('en-US');
+const W = 640,
+  H = 210;
+const chart = (curve) => {
+  const x = (i) => 6 + (i / (curve.points.length - 1)) * (W - 70);
+  const y = (v) => 24 + (1 - v) * (H - 44);
+  const line = curve.points.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  const last = curve.points.length - 1;
+  return {
+    line,
+    area: line + `L${x(last).toFixed(1)} ${H}L6 ${H}Z`,
+    peak: [x(curve.peakAt), y(curve.points[curve.peakAt])],
+    now: [x(last), y(curve.points[last])],
+    levels: curve.levels.map(([name, v]) => [name, y(v)]),
+  };
+};
+const place = (scale, value) => ((value - scale.min) / (scale.max - scale.min)) * 100;
+---
+
+<section class="section ratings" id="ratings" aria-labelledby="ratings-title">
+  <div class="section-top">
+    <h2 id="ratings-title">Ratings<span>.</span></h2>
+    <p>Contest ratings on the platforms I compete on. Peak first, then where I am now.</p>
+  </div>
+  <div class="ratings-grid">
+    <div class="dots">
+      <canvas aria-hidden="true" data-shapes={JSON.stringify(['knight', ...ratings.map((r) => number(r.peak))])}></canvas>
+    </div>
+    <div class="ratings-panel">
+      <div class="ratings-tabs" role="tablist" aria-label="Platform">
+        {
+          ratings.map((r, i) => (
+            <button
+              role="tab"
+              type="button"
+              id={'tab-' + r.id}
+              aria-controls={'rating-' + r.id}
+              aria-selected={String(!i)}
+              tabindex={i ? -1 : 0}
+            >
+              {r.name}
+            </button>
+          ))
+        }
+      </div>
+      {
+        ratings.map((r, i) => {
+          const c = r.curve && chart(r.curve);
+          return (
+            <div role="tabpanel" id={'rating-' + r.id} aria-labelledby={'tab-' + r.id} hidden={i > 0}>
+              <div class="rating-values">
+                <p>
+                  <strong>{number(r.peak)}</strong>
+                  <span>Peak, {r.peakTitle}</span>
+                </p>
+                {r.current && (
+                  <p class="rating-now">
+                    <strong>{number(r.current)}</strong>
+                    <span>Now, {r.currentTitle}</span>
+                  </p>
+                )}
+              </div>
+              {c && (
+                <figure class="rating-chart">
+                  <svg
+                    viewBox={`0 0 ${W} ${H}`}
+                    role="img"
+                    aria-label={`${r.name} rating line. It climbs to a peak of ${number(r.peak)}, dips, then settles at ${number(r.current)}.`}
+                  >
+                    {c.levels.map(([name, y]) => (
+                      <g class="level">
+                        <line x1="6" x2={W - 64} y1={y} y2={y} />
+                        <text x="6" y={y - 8}>
+                          {name}
+                        </text>
+                      </g>
+                    ))}
+                    <path class="area" d={c.area} />
+                    <path class="line" d={c.line} pathLength="1" />
+                    <circle cx={c.peak[0]} cy={c.peak[1]} r="5" class="peak" />
+                    <text x={c.peak[0]} y={c.peak[1] + 30} text-anchor="middle" class="value">
+                      {number(r.peak)}
+                    </text>
+                    <circle cx={c.now[0]} cy={c.now[1]} r="5" class="now" />
+                    <text x={c.now[0] + 12} y={c.now[1] + 5} class="value">
+                      {number(r.current)}
+                    </text>
+                  </svg>
+                  <figcaption>Line shape traced from the contest graph on LeetCode.</figcaption>
+                </figure>
+              )}
+              {r.scale && (
+                <div class="rating-scale" role="img" aria-label={`Now ${number(r.current)}, ${r.currentTitle}. Peak ${number(r.peak)}, ${r.peakTitle}.`}>
+                  <div class="rating-marks">
+                    <span class="now" style={`left:${place(r.scale, r.current)}%`}>
+                      {number(r.current)}
+                    </span>
+                    <span class="peak" style={`left:${place(r.scale, r.peak)}%`}>
+                      {number(r.peak)}
+                    </span>
+                  </div>
+                  <div class="rating-track">
+                    <i style={`left:${place(r.scale, r.current)}%;width:${place(r.scale, r.peak) - place(r.scale, r.current)}%`} />
+                    {r.scale.bands.slice(1).map(([, from]) => (
+                      <b style={`left:${place(r.scale, from)}%`} />
+                    ))}
+                  </div>
+                  <div class="rating-bands">
+                    {r.scale.bands.map(([name, from], k) => {
+                      const to = r.scale.bands[k + 1]?.[1] || r.scale.max;
+                      return <span style={`width:${place(r.scale, to) - place(r.scale, from)}%`}>{name}</span>;
+                    })}
+                  </div>
+                </div>
+              )}
+              {r.facts.length > 0 && (
+                <dl class="rating-facts">
+                  {r.facts.map(([value, label]) => (
+                    <div>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          );
+        })
+      }
+      <p class="rating-checked">Checked {checked}.</p>
+    </div>
+  </div>
+</section>

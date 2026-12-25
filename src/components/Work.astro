@@ -1,33 +1,93 @@
 ---
 import { projects } from '../content.js';
+const base = import.meta.env.BASE_URL;
 ---
 
-<div class="projects" id="project-list">
+<div class="projects folders" id="project-list" style={'--count:' + projects.length}>
   {
     projects.map((project, index) => (
-      <article class="project">
-        <button
-          class="project-open"
-          type="button"
-          data-project={index}
-          aria-haspopup="dialog"
-          aria-label={'Explore ' + project.name}
-        >
-          <div class="project-art" aria-hidden="true">
-            <canvas width="1500" height="960" data-theme={project.theme} />
-          </div>
-          <div class="project-caption">
-            <h3>{project.name}</h3>
-            <p class="project-category">
-              {project.category.split(' · ').map((category) => (
-                <span>{category}</span>
+      <article
+        class="project folder"
+        id={'project-' + project.theme}
+        aria-labelledby={'project-title-' + project.theme}
+        style={`--i:${index};--folder:${project.folder.color};--on:${project.folder.text};--accent:${project.folder.accent}`}
+      >
+        <a class="folder-tab" href={'#project-' + project.theme} data-folder={index}>
+          {project.name}
+        </a>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <p class="folder-kind">{project.category.replace(' · ', ', ')}</p>
+            <h3 id={'project-title-' + project.theme}>{project.name}</h3>
+            <p class="folder-summary">{project.summary}</p>
+            <dl>
+              {project.metrics.map(([value, label]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
               ))}
-            </p>
-            <span class="project-icon">
-              <i data-lucide="plus" />
-            </span>
+            </dl>
+            <div class="folder-actions">
+              <button
+                class="button folder-button"
+                type="button"
+                data-project={index}
+                aria-haspopup="dialog"
+                aria-label={'How ' + project.name + ' works'}
+              >
+                How it works
+              </button>
+              <a class="folder-source" href={project.url} target="_blank" rel="noopener">
+                <i data-lucide="github" />
+                Source code
+              </a>
+            </div>
           </div>
-        </button>
+          <div class="folder-view" data-shots={index}>
+            <div class="shot">
+              <img
+                class="shot-image"
+                src={base + 'work/' + project.shots[0].file + '-800.webp'}
+                srcset={`${base}work/${project.shots[0].file}-800.webp 800w, ${base}work/${project.shots[0].file}.webp 1600w`}
+                sizes="(max-width: 760px) 92vw, 50vw"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                fetchpriority="low"
+                decoding="async"
+                alt={project.name + ': ' + project.shots[0].caption}
+              />
+              <div class="project-art" hidden>
+                <canvas
+                  width="1500"
+                  height="960"
+                  data-theme={project.theme}
+                  role="img"
+                  aria-label={'Animated diagram: ' + project.diagram.join(', then ')}
+                />
+              </div>
+              <canvas class="halftone" aria-hidden="true" />
+              <button class="shot-open" type="button" aria-label={'Enlarge ' + project.name + ' screenshot'} />
+              <span class="lens" aria-hidden="true" />
+            </div>
+            <p class="shot-caption" aria-live="polite">{project.shots[0].caption}</p>
+            <div class="shot-thumbs" role="group" aria-label={project.name + ' views'}>
+              {project.shots.map((shot, i) => (
+                <button type="button" aria-pressed={String(!i)} data-shot={i}>
+                  <img src={base + 'work/' + shot.file + '-320.webp'} width="320" height="200" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+                  <span>{shot.label}</span>
+                </button>
+              ))}
+              <button type="button" aria-pressed="false" data-shot="scene">
+                <span class="thumb-scene" aria-hidden="true">
+                  <i data-lucide="play" />
+                </span>
+                <span>Animation</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </article>
     ))
   }

@@ -1,8 +1,33 @@
 ---
 import Flight from '../components/Flight.astro';
 import Work from '../components/Work.astro';
-import { experiences, skills } from '../content.js';
+import Album from '../components/Album.astro';
+import Beyond from '../components/Beyond.astro';
+import Connect from '../components/Connect.astro';
+import Events from '../components/Events.astro';
+import Experience from '../components/Experience.astro';
+import Journey from '../components/Journey.astro';
+import Rail from '../components/Rail.astro';
+import Ratings from '../components/Ratings.astro';
+import Viewer from '../components/Viewer.astro';
+import { skills } from '../content.js';
+import { profile, topics } from '../profile.js';
 const base = import.meta.env.BASE_URL;
+const site = new URL(base, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: site,
+  image: site + profile.portrait,
+  jobTitle: 'Software Engineer',
+  description: profile.headline,
+  email: 'mailto:' + profile.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Chennai Institute of Technology' },
+  sameAs: [profile.linkedin, 'https://github.com/' + profile.github],
+  knowsAbout: skills,
+};
 ---
 
 <!doctype html>
@@ -21,7 +46,11 @@ const base = import.meta.env.BASE_URL;
       content="Projects, open source, and experience across full-stack engineering, AI and Web3."
     />
     <meta property="og:type" content="website" />
-    <link rel="preload" as="image" href={base + 'summit.webp'} fetchpriority="high" />
+    <meta property="og:url" content={site} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={site} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <link rel="preload" as="image" type="image/avif" href={base + 'summit.avif'} fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href={base + 'fonts/dm-sans.woff2'} crossorigin />
     <meta property="og:image" content="https://updatingmyhim.github.io/rupesh-portfolio/summit.webp" />
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
@@ -37,7 +66,9 @@ const base = import.meta.env.BASE_URL;
       <nav aria-label="Primary" id="primary">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#journey">Journey</a>
         <a href="#open-source">Open source</a>
+        <a href="#events">Conferences</a>
         <a href="#about">About</a>
       </nav>
       <a class="header-contact" href="#contact"><i data-lucide="mail"></i>Get in touch</a>
@@ -78,29 +109,7 @@ const base = import.meta.env.BASE_URL;
         >
       </section>
       <div class="wrap portfolio">
-        <aside class="rail">
-          <nav aria-label="Portfolio sections">
-            <a href="#work" aria-current="location">Work</a>
-            <a href="#experience">Experience</a>
-            <a href="#open-source">Open source</a>
-            <a href="#about">About</a>
-          </nav>
-          <div class="rail-links">
-            <a href="#top"><i data-lucide="arrow-up"></i>Back to top</a>
-            <a href="mailto:vsrupeshoffl@gmail.com"><i data-lucide="mail"></i>Email</a>
-            <a href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener"
-              ><i data-lucide="file-text"></i>Résumé</a
-            >
-            <span class="github-handle"
-              ><i data-lucide="github" aria-hidden="true"></i><span class="sr-only"
-                >GitHub
-              </span>victrvondoom</span
-            >
-            <a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener"
-              ><i data-lucide="linkedin"></i>LinkedIn</a
-            >
-          </div>
-        </aside>
+        <Rail />
         <div class="portfolio-content">
           <section class="section" id="work">
             <div class="section-top">
@@ -112,38 +121,13 @@ const base = import.meta.env.BASE_URL;
             <Work />
           </section>
 
-          <section class="experience-section" id="experience">
-            <div class="section experience-grid">
-              <div class="experience-intro">
-                <h2>Experience<span>.</span></h2>
-                <figure class="orbit">
-                  <img
-                    src={base + 'cubesat.webp?v=2'}
-                    width="1400"
-                    height="1400"
-                    loading="lazy"
-                    alt="Close-up of the optical head on a silver CubeSat concept model"
-                  />
-                  <figcaption>CubeSat concept <span>Paris, 2026</span></figcaption>
-                </figure>
-              </div>
-              <div class="timeline" id="experience-list">
-                {
-                  experiences.map((item) => (
-                    <article>
-                      <p class="micro">
-                        {item.date} · {item.place}
-                      </p>
-                      <h3>{item.organization}</h3>
-                      <p class="role">{item.role}</p>
-                      <p>{item.text}</p>
-                    </article>
-                  ))
-                }
-              </div>
-            </div>
-          </section>
-
+          <Experience />
+        </div>
+      </div>
+      <Journey />
+      <div class="wrap portfolio">
+        <Rail continued />
+        <div class="portfolio-content">
           <section class="section" id="open-source">
             <div class="section-top">
               <div>
@@ -219,6 +203,9 @@ const base = import.meta.env.BASE_URL;
             </div>
           </section>
 
+          <Ratings />
+          <Events />
+
           <section class="about-section" id="about">
             <div class="section">
               <div class="section-top">
@@ -231,6 +218,7 @@ const base = import.meta.env.BASE_URL;
                   control loop.
                 </p>
               </div>
+              <Album />
               <div class="bio-grid">
                 <article>
                   <p class="micro">2024–2028 · Chennai, India</p>
@@ -280,8 +268,11 @@ const base = import.meta.env.BASE_URL;
                   </ul>
                 </article>
               </div>
+              <Beyond />
             </div>
           </section>
+
+          <Connect />
         </div>
       </div>
 
@@ -291,6 +282,15 @@ const base = import.meta.env.BASE_URL;
             <p class="micro">Rupesh Kumar V S · Chennai, India</p>
             <h2>Let’s talk<span>.</span></h2>
             <a class="email" href="mailto:vsrupeshoffl@gmail.com">vsrupeshoffl@gmail.com</a>
+            <ul class="topics" aria-label="Email me about">
+              {
+                topics.map((topic) => (
+                  <li>
+                    <a href={`mailto:${profile.email}?subject=${encodeURIComponent(topic.subject)}`}>{topic.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
           <div class="footer-links">
             <span class="github-handle"
@@ -299,11 +299,14 @@ const base = import.meta.env.BASE_URL;
               </span>victrvondoom</span
             ><a href="https://linkedin.com/in/rupeshkumarvs" target="_blank" rel="noopener">LinkedIn</a><a
               href="#top">Back to top</a
-            >
+            ><a href={'./' + profile.resume} target="_blank" rel="noopener">Résumé</a>
           </div>
         </div>
+        <div class="terrain" aria-hidden="true" data-word="RUPESH KUMAR"><canvas></canvas></div>
       </footer>
     </main>
+    <a class="to-top" href="#top" aria-label="Back to top"><i data-lucide="arrow-up"></i></a>
+    <Viewer />
 
     <dialog class="map-dialog" aria-labelledby="map-title">
       <div class="world">

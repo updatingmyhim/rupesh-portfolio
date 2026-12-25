@@ -1,0 +1,42 @@
+// The photo library. The album, the journey, the event passes and the viewer
+// all use these entries. Put files in `public/photos/`.
+//
+// src      largest file, without a leading slash
+// sizes    [[file, width], …] smaller copies the browser can choose from
+// focus    CSS object-position, so faces stay in frame when a layout crops
+// wide     true gives the photo a full spread in the album
+export const photos = [
+  {
+    id: 'paris',
+    src: 'photos/paris-portrait.webp',
+    width: 1080,
+    height: 1440,
+    sizes: [
+      ['photos/paris-portrait-540.webp', 540],
+      ['photos/paris-portrait.webp', 1080],
+    ],
+    alt: 'Rupesh in a light blue shirt and glasses in front of the domed Institut de France in Paris',
+    title: 'Paris',
+    caption: 'Outside the Institut de France, on the Left Bank of the Seine.',
+    focus: '56% 78%',
+  },
+  {
+    id: 'cubesat',
+    src: 'photos/cubesat-sky.webp',
+    width: 2880,
+    height: 1044,
+    sizes: [
+      ['photos/cubesat-sky-720.webp', 720],
+      ['photos/cubesat-sky-1440.webp', 1440],
+      ['photos/cubesat-sky.webp', 2880],
+    ],
+    alt: 'Silhouette of a small satellite with two solar panels on a tether, against a blue sky with sunlit cloud',
+    title: 'CubeSat',
+    caption: 'A CubeSat on its tether, seen from the ground.',
+    focus: '50% 50%',
+    wide: true,
+  },
+];
+
+export const photo = (id) => photos.find((item) => item.id === id);
+export const srcset = (item, base) => item.sizes.map(([file, width]) => `${base}${file} ${width}w`).join(', ');

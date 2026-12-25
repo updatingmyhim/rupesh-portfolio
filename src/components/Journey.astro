@@ -1,0 +1,111 @@
+---
+import { calendar, home, label, months, quote, stops } from '../journey.js';
+import Dissolve from './Dissolve.astro';
+import Photo from './Photo.astro';
+const base = import.meta.env.BASE_URL;
+const flag = (code) => base + 'flags/' + code.toLowerCase() + '.svg';
+---
+
+<section class="journey" id="journey" aria-labelledby="journey-title">
+  <Dissolve seed={11} />
+  <div class="journey-dark">
+    <div class="wrap journey-grid">
+      <div class="journey-copy">
+        <h2 id="journey-title">Journey<span>.</span></h2>
+        <blockquote>
+          <p>“{quote.text}”</p>
+          <footer>{quote.note}</footer>
+        </blockquote>
+        <div class="stops" role="group" aria-label="Stops on the globe">
+          {
+            stops.map((stop, i) => (
+              <button type="button" data-stop={stop.id} aria-pressed={String(i === 2)}>
+                <img src={flag(stop.code)} width="28" height="21" alt="" />
+                <span>
+                  <strong>{stop.country}</strong>
+                  <time datetime={stop.month}>{label(stop.month)}</time>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="earth">
+        <div class="earth-stage">
+          <img class="earth-still" src={base + 'earth/still.webp'} width="1400" height="1400" loading="lazy" alt="" />
+          <canvas
+            tabindex="0"
+            aria-label={`Globe with routes from ${home.name} to Germany, France and Taiwan. Drag or use the arrow keys to turn it.`}
+          ></canvas>
+          <div class="earth-labels" aria-hidden="true"></div>
+        </div>
+        <button class="earth-play" type="button" aria-label="Pause the tour">
+          <i data-lucide="pause"></i><i data-lucide="play"></i>
+        </button>
+      </div>
+      <div class="stop-details" aria-live="polite">
+        {
+          stops.map((stop, i) => (
+            <article data-detail={stop.id} hidden={i !== 2}>
+              {stop.photo && <Photo id={stop.photo} sizes="180px" />}
+              <div>
+                <h3>{stop.title}</h3>
+                <p>{stop.text}</p>
+                {stop.link && (
+                  <a class="quiet-link" href={stop.link[1]}>
+                    {stop.link[0]}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="calendar-title">What happened when</h3>
+      <div class="calendar" style={'--months:' + months.length} role="region" aria-label="Calendar" tabindex="0">
+        <div class="calendar-months" aria-hidden="true">
+          {
+            months.map((month, i) => (
+              <span class:list={[{ year: month.first }]} style={'grid-column:' + (i + 1)}>
+                {month.first && <b>{month.year}</b>}
+                {month.name.slice(0, 3)}
+              </span>
+            ))
+          }
+        </div>
+        {
+          calendar.map((lane) => (
+            <div class={'lane lane-' + lane.id}>
+              <h4>{lane.name}</h4>
+              <ul style={'--tracks:' + lane.tracks}>
+                {lane.items.map((item) => (
+                  <li style={`grid-column:${item.start + 1}/${item.end + 2};grid-row:${item.track + 1}`}>
+                    {item.stop ? (
+                      <button type="button" data-stop={item.stop} title={item.detail + ', ' + item.when}>
+                        <img src={flag(item.code)} width="20" height="15" alt="" />
+                        <span>{item.name}</span>
+                        <small>
+                          {item.detail}, {item.when}
+                        </small>
+                      </button>
+                    ) : (
+                      <div title={item.detail + ', ' + item.when}>
+                        <span>{item.name}</span>
+                        <small>
+                          {item.detail}, {item.when}
+                        </small>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <Dissolve flip seed={23} />
+</section>

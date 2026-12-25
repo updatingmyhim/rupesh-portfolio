@@ -2,11 +2,20 @@ import './style.css';
 import './atlas.css';
 import { mountFlight } from './flight.js';
 import './flight.css';
+import './sections.css';
+import './journey.css';
 import {
   createIcons,
   ArrowUp,
   ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
+  Copy,
+  Download,
   Link,
+  MapPin,
+  Maximize2,
+  QrCode,
   CirclePlay,
   FileText,
   Github,
@@ -25,9 +34,16 @@ import {
 } from 'lucide';
 import { projects } from './content.js';
 import { mountWalkthrough } from './walkthrough.js';
-import { createCovers } from './visuals.js';
 import { setupGlobe } from './globe-menu.js';
 import { setupReel } from './reel.js';
+import { mountFolders } from './folders.js';
+import { mountExperience } from './experience.js';
+import { mountJourney } from './journey-view.js';
+import { mountRatings } from './ratings-view.js';
+import { mountAlbum } from './album.js';
+import { mountCards } from './card.js';
+import { mountTerrain } from './terrain.js';
+import { mountViewer } from './viewer.js';
 
 const timeInChennai = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Kolkata',
@@ -48,7 +64,14 @@ createIcons({
   icons: {
     ArrowUp,
     ArrowDownRight,
+    ArrowLeft,
+    ArrowRight,
+    Copy,
+    Download,
     Link,
+    MapPin,
+    Maximize2,
+    QrCode,
     CirclePlay,
     FileText,
     Github,
@@ -67,8 +90,15 @@ createIcons({
   },
   attrs: { 'aria-hidden': 'true' },
 });
-createCovers();
 mountFlight();
+const openViewer = mountViewer();
+mountFolders(openViewer);
+mountExperience();
+mountJourney();
+mountRatings();
+mountAlbum(openViewer);
+mountCards();
+mountTerrain();
 
 const projectDialog = document.querySelector('.case-dialog');
 function viewProject(index) {
@@ -120,24 +150,40 @@ header.addEventListener('focusout', (event) => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) menu(false);
 });
 
+// The rail appears twice, before and after the full-width Journey section.
 const railLinks = [...document.querySelectorAll('.rail nav a')];
-const sections = railLinks.map((link) => document.querySelector(link.hash));
-let currentSection = 0;
+const sections = [...new Set(railLinks.map((link) => link.hash))]
+  .map((hash) => document.querySelector(hash))
+  .filter(Boolean);
+let currentSection;
 
 function highlightSection() {
-  const index = Math.max(
-    0,
-    sections.findLastIndex((section) => section.getBoundingClientRect().top <= innerHeight * 0.4),
-  );
-  if (currentSection !== index) {
-    railLinks[currentSection].removeAttribute('aria-current');
-    railLinks[index].setAttribute('aria-current', 'location');
-    currentSection = index;
+  const section =
+    sections.findLast((section) => section.getBoundingClientRect().top <= innerHeight * 0.4) || sections[0];
+  if (currentSection === section) return;
+  currentSection = section;
+  for (const link of railLinks) {
+    if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
 }
 window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);
 highlightSection();
+
+const toTop = document.querySelector('.to-top');
+let lastY = scrollY;
+// Shows on the way up, so it never covers text while someone reads down.
+addEventListener(
+  'scroll',
+  () => {
+    if (Math.abs(scrollY - lastY) < 6) return;
+    const footer = document.querySelector('.footer').getBoundingClientRect().top;
+    toTop.classList.toggle('is-visible', scrollY < lastY && scrollY > innerHeight * 1.5 && footer > innerHeight);
+    lastY = scrollY;
+  },
+  { passive: true },
+);
 
 const reveals = new IntersectionObserver(
   (entries) => {
@@ -149,7 +195,7 @@ const reveals = new IntersectionObserver(
   },
   { rootMargin: '0px 0px 20px' },
 );
-document.querySelectorAll('.orbit, .timeline article, .bio-grid article').forEach((element) => {
+document.querySelectorAll('.orbit, .timeline article, .bio-grid article, .beyond-grid article').forEach((element) => {
   element.classList.add('waiting');
   reveals.observe(element);
 });
