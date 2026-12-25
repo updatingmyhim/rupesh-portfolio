@@ -2,7 +2,7 @@
 
 [Live portfolio](https://updatingmyhim.github.io/rupesh-portfolio/)
 
-The portfolio presents six software projects, four roles, contributions to 15 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. Each project sits in a folder with screenshots, a magnifier and the animated scene from the showreel.
+The portfolio presents six software projects, four roles, contributions to 16 open-source organizations and nine examples of projects where Rupesh opened issues. A 36-second interactive showreel draws each project scene on a canvas. Visitors can pause, scrub, skip projects or open the details behind the current scene. The animations illustrate workflows from the résumé. The opening scene moves from a mountain panorama to an exploded CubeSat, then to a ring of 15 organization logos. Scroll either way or use the three scene controls. Hover or focus a logo to see a contribution and its location. Select it to open the corresponding walkthrough. Each project sits in a folder with screenshots, a magnifier and the animated scene from the showreel.
 
 The Three.js CubeSat is a concept model illustrating integration of a 1U satellite. Its optics, solar cells and electronics are illustrative. The brushed metal enclosure and convex glass reflect a virtual lighting studio as the lens turns toward the viewer. The optical head lifts off its mount as the chassis opens. The browser updates the model only while visible. On devices without WebGL 2, three stills rendered from the same model show the assembled satellite, the lens and the separated parts. Reduced motion and short viewports skip the pinned introduction. All the work stays accessible from the main navigation.
 
@@ -125,6 +125,7 @@ Project icons and organization avatars identify the upstream projects. Kartograf
 - [mostro](https://raw.githubusercontent.com/MostroP2P/mostro/main/static/logo.png)
 - [nostream](https://raw.githubusercontent.com/cameri/nostream/main/.github/assets/logo.png)
 - [openmetadata](https://avatars.githubusercontent.com/u/86132257?v=4&s=160)
+- [redhat](https://github.com/simple-icons/simple-icons/blob/develop/icons/redhat.svg), from Simple Icons, in Red Hat red
 - [python](https://avatars.githubusercontent.com/u/1525981?v=4&s=160)
 - [scikit-hep](https://avatars.githubusercontent.com/u/23454624?v=4&s=160)
 - [shopstr](https://avatars.githubusercontent.com/u/143222659?v=4&s=160)

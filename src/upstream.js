@@ -1,5 +1,8 @@
-// Selected upstream changes. Each link points to a specific commit.
+// Selected upstream changes. Each link points to a specific commit or pull request.
 export const upstream = {
+  redhat: [
+    ['Startup crash fix', 'https://github.com/redhat-developer/yaml-language-server/pull/1422'],
+  ],
   juspay: [
     ['Kolu retention cap', 'https://github.com/juspay/kolu/commit/025d36af8ea1eefcf5079f251cee8b4101954f85'],
     ['Menu focus', 'https://github.com/juspay/olai/commit/b9ae65c32f20caea6575217716f38f233d3afa85'],

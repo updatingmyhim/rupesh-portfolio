@@ -37,7 +37,7 @@ export const answers = [
   },
   {
     q: 'What have you shipped?',
-    a: 'Six projects with public code, 29 merged pull requests across 15 organizations, and work at BSAP, Indian Bank and Straive.',
+    a: 'Six projects with public code, 31 merged pull requests across 16 organizations, and work at BSAP, Indian Bank and Straive.',
     link: ['See the work', '#work'],
   },
   {

@@ -1,6 +1,28 @@
 // Contribution summaries and walkthroughs. Commit links live in upstream.js.
 export const contributions = [
   {
+    id: 'redhat',
+    name: 'Red Hat Developer',
+    kind: '1 merged',
+    area: 'TypeScript · Node.js · ESLint',
+    title: 'I fixed a startup crash in Red Hat’s YAML language server.',
+    source: 'https://github.com/redhat-developer/yaml-language-server',
+    steps: [
+      [
+        'Strict installs crashed on startup',
+        'Version 2 used a package it never listed as a dependency. npm hid the mistake, but installs from pnpm stopped with a module-not-found error.',
+      ],
+      [
+        'Import from the declared package',
+        'I moved nine files to vscode-languageserver, which already exports the same symbols. That avoids a second copy that could break error checks.',
+      ],
+      [
+        'It starts, and stays fixed',
+        'The same pnpm install now starts and responds. I also turned on a lint rule that flags undeclared imports. All 1,455 tests that ran passed.',
+      ],
+    ],
+  },
+  {
     id: 'juspay',
     name: 'Juspay',
     kind: '3 merged',
