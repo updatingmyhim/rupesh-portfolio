@@ -10,7 +10,7 @@ export const profile = {
   linkedinHandle: 'in/rupeshkumarvs',
   github: 'victrvondoom',
   resume: 'rupesh-kumar-resume.pdf?v=2',
-  portrait: 'photos/rupesh.webp',
+  portrait: 'photos/press-portrait.webp',
 };
 
 // Set `open` to false to remove every "open to work" label.

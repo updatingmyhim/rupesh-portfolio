@@ -43,6 +43,7 @@ Most changes need one file. A field marked optional can be left out and nothing 
 | A trip, the globe, the quote or the calendar | `src/journey.js`. Add a stop with its month and `[latitude, longitude]`. For a new country, add a flag to `public/flags/`. |
 | A conference | `src/events.js`. Only `name` and `kind` are required. City, date, note, photo and link are optional. |
 | LeetCode, Codeforces and CodeChef ratings | `src/ratings.js`. Update `checked` too. The LeetCode line is traced from a screenshot of the contest graph, not exported data. |
+| The newspaper feature | `src/press.js` |
 | Photos in the album, journey and conferences | `src/photos.js`, after running the command below. |
 | Project folders, screenshots and experience | `src/content.js` |
 

@@ -44,7 +44,7 @@ const leaves = Array.from({ length: pages.length / 2 }, (_, i) => [pages[i * 2],
                     height={page.photo.height}
                     loading="lazy"
                     decoding="async"
-                    style={page.type === 'full' ? `object-position:${page.photo.focus}` : ''}
+                    style={page.type === 'full' ? `object-position:${page.photo.focus}${page.photo.contain ? ';object-fit:contain' : ''}` : ''}
                     alt={page.side === 'right' ? '' : page.photo.alt}
                   />
                 )}

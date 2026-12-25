@@ -4,8 +4,21 @@
 // src      largest file, without a leading slash
 // sizes    [[file, width], …] smaller copies the browser can choose from
 // focus    CSS object-position, so faces stay in frame when a layout crops
+// contain  true shows the whole picture on its album page, uncropped
 // wide     true gives the photo a full spread in the album
 export const photos = [
+  {
+    id: 'press',
+    src: 'photos/press.webp',
+    width: 724,
+    height: 766,
+    sizes: [['photos/press.webp', 724]],
+    alt: 'Poster titled From CIT Chennai to Paris, with Rupesh in a navy suit beside a Times of India article headlined City teen part of SAT programme at Paris university',
+    title: 'In the paper',
+    caption: 'Featured in The Times of India for the satellite program in Paris.',
+    focus: '50% 50%',
+    contain: true,
+  },
   {
     id: 'paris',
     src: 'photos/paris-portrait.webp',

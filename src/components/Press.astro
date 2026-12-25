@@ -1,0 +1,19 @@
+---
+import { press } from '../press.js';
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="wrap press" id="press" aria-labelledby="press-title">
+  <div class="press-portrait photo" data-halftone>
+    <img src={base + 'photos/press-portrait.webp'} width="401" height="580" alt="Rupesh in a navy suit, white shirt and glasses" />
+  </div>
+  <div class="press-copy">
+    <p class="press-paper">{press.paper}</p>
+    <h2 id="press-title">{press.headline}</h2>
+    <p class="press-text">{press.text}</p>
+    <div class="press-actions">
+      <button class="button primary" type="button" data-view={press.photo}>See the feature</button>
+      <a class="quiet-link" href="#journey">Follow the trip</a>
+    </div>
+  </div>
+</section>

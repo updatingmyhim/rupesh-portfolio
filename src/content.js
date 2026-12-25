@@ -117,7 +117,7 @@ export const experiences = [
   {
     organization: 'Académie Spatiale d’Île-de-France', role: 'Systems Engineer · CubeSat Integration',
     date: 'Jun 2026', place: 'Paris, France',
-    art: 'cubesat', artLabel: 'CubeSat',
+    press: 'press', art: 'cubesat', artLabel: 'CubeSat',
     text: 'I was the only Indian selected for BYOS-1, a team of 42 engineers from 12 countries. I coordinated integration across six satellite subsystems under ONERA, CNES and Airbus. In five days, we built a working CubeSat prototype.',
   },
   {
