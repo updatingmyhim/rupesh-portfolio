@@ -1,6 +1,7 @@
 ---
 import { events } from '../events.js';
 import { profile } from '../profile.js';
+import Badge from './Badge.astro';
 import Photo from './Photo.astro';
 ---
 
@@ -14,7 +15,23 @@ import Photo from './Photo.astro';
         <p>Developer events I’ve attended, and a way to find me afterwards.</p>
       </div>
       <div class="passes" data-count={events.length}>
-        {events.map((event) => (
+        {events.map((event) => event.badge ? (
+          <article class="pass-slot">
+            <div class="pass">
+              <Badge {...event.badge} />
+            </div>
+            <div class="badge-note">
+              <h3>{event.name}</h3>
+              <p>{[event.city, event.date].filter(Boolean).join(', ')}</p>
+              <div>
+                <button class="quiet-link" type="button" data-turn-badge>Turn the badge over</button>
+                {event.url && (
+                  <a class="quiet-link" href={event.url} target="_blank" rel="noopener">Event page</a>
+                )}
+              </div>
+            </div>
+          </article>
+        ) : (
           <article class="pass-slot">
             <div class="pass">
               <span class="lanyard" aria-hidden="true" />

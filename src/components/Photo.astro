@@ -1,12 +1,16 @@
 ---
+import sharp from 'sharp';
 import { photo, srcset } from '../photos.js';
 const { id, sizes = '100vw', class: name = '', reveal = false, view = true } = Astro.props;
 const item = photo(id);
 const base = import.meta.env.BASE_URL;
 if (!item) throw new Error('No photo with id "' + id + '" in src/photos.js');
+// A tiny blurred copy sits behind the photo until the real one has loaded.
+const tiny = await sharp('public/' + item.src).resize(14).webp({ quality: 40 }).toBuffer();
+const preview = 'url(data:image/webp;base64,' + tiny.toString('base64') + ')';
 ---
 
-<div class:list={['photo', name]} style={`--focus:${item.focus || '50% 50%'}`} data-halftone={reveal ? '' : undefined}>
+<div class:list={['photo', name]} style={`--focus:${item.focus || '50% 50%'};--preview:${preview}`} data-halftone={reveal ? '' : undefined}>
   <img
     src={base + item.src}
     srcset={srcset(item, base)}

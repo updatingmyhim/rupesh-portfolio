@@ -41,7 +41,7 @@ Most changes need one file. A field marked optional can be left out and nothing 
 | --- | --- |
 | Open to work, email, LinkedIn, headline, quick answers | `src/profile.js`. Set `open: false` to remove every availability label. |
 | A trip, the globe, the quote or the calendar | `src/journey.js`. Add a stop with its month and `[latitude, longitude]`. For a new country, add a flag to `public/flags/`. |
-| A conference | `src/events.js`. Only `name` and `kind` are required. City, date, note, photo and link are optional. |
+| A conference | `src/events.js`. Only `name` and `kind` are required. City, date, note, photo and link are optional. A `badge` shows a real badge that turns over, drawn from three files in `public/events`. |
 | LeetCode, Codeforces and CodeChef ratings | `src/ratings.js`. Update `checked` too. The LeetCode line is traced from a screenshot of the contest graph, not exported data. |
 | Games | `src/games.js` |
 | Slack, Discord, Twitter, Facebook and Roblox links | `socials` in `src/profile.js` |
