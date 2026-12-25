@@ -1054,7 +1054,8 @@ button.quiet-link {
   justify-items: center;
 }
 .pass {
-  width: min(100%, 330px);
+  /* leaves room for the sway on narrow phones */
+  width: min(100% - 20px, 330px);
   transform-origin: 50% 0;
   animation: sway 6.5s ease-in-out infinite alternate;
 }
