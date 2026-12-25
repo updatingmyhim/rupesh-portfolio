@@ -4,97 +4,88 @@ import { contributions } from '../contributions.js';
 import { orgPlaces } from '../places.js';
 import { availability } from '../profile.js';
 const base = import.meta.env.BASE_URL;
+const set = (name, widths) => widths.map((width) => `${base}hero/${name}-${width}.avif ${width}w`).join(', ');
 ---
 
 <div class="flight">
   <section class="hero" aria-labelledby="intro">
-    <div class="landscape" aria-hidden="true">
+    <div class="wall">
+      <button class="pane pane-dusk" type="button" data-view="seine" aria-label="Open photo: the Seine at sunset">
+        <picture>
+          <source type="image/avif" srcset={set('sunset', [640, 1280])} sizes="(max-width: 760px) 60vw, 40vw" />
+          <img src={base + 'hero/sunset-640.webp'} width="640" height="853" alt="" />
+        </picture>
+      </button>
+      <button class="pane pane-night" type="button" data-view="eiffel" aria-label="Open photo: the Eiffel Tower at night">
+        <picture>
+          <source type="image/avif" srcset={set('eiffel', [640, 1280])} sizes="(max-width: 760px) 60vw, 40vw" />
+          <img src={base + 'hero/eiffel-640.webp'} width="640" height="853" alt="" />
+        </picture>
+      </button>
+      <button class="pane pane-day" type="button" data-view="bridge" aria-label="Open photo: Rupesh on a bridge over the Seine">
+        <picture class="frame">
+          <source type="image/avif" srcset={set('bridge', [1100, 2016])} sizes="134svh" />
+          <img src={base + 'hero/bridge-1100.webp'} width="1100" height="825" alt="" fetchpriority="high" />
+        </picture>
+      </button>
+      <h1 id="intro" aria-label="Rupesh Kumar V S">
+        <span class="name-left"><span>Rupesh</span></span><span class="name-right"><span>Kumar</span></span>
+      </h1>
+      <div class="pane pane-day pane-front" aria-hidden="true">
+        <div class="frame">
+          <img
+            src={base + 'hero/bridge-front-680.webp'}
+            srcset={`${base}hero/bridge-front-370.webp 370w, ${base}hero/bridge-front-680.webp 680w`}
+            sizes="45svh"
+            width="680"
+            height="700"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
+    <div class="crew" aria-hidden="true">
       <picture>
-        <source srcset={base + 'summit.avif'} type="image/avif" />
-        <img src={base + 'summit.webp'} alt="" width="1774" height="887" fetchpriority="high" />
+        <source type="image/avif" srcset={set('team', [1200, 2400])} sizes="(max-aspect-ratio: 3/2) 150svh, 100vw" />
+        <img src={base + 'hero/team-1200.webp'} width="1200" height="800" alt="" fetchpriority="low" />
       </picture>
-    </div>
-    <div class="orbital-lines" aria-hidden="true">
-      <svg viewBox="0 0 800 800" fill="none">
-        <g stroke="currentColor">
-          <circle cx="400" cy="400" r="312"></circle>
-          <circle cx="400" cy="400" r="338" stroke-dasharray="1 7"></circle>
-          <path
-            d="M400 40v28m0 664v28M40 400h28m664 0h28M164 164l12 12m448 448 12 12M164 636l12-12m448-448 12-12"
-          ></path>
-        </g>
-        <circle cx="712" cy="400" r="6" fill="#ed3b25"></circle>
-      </svg>
-    </div>
-    <div class="craft" aria-hidden="true">
-      <svg class="trajectory" viewBox="0 0 600 600" fill="none">
-        <g transform="rotate(-23 300 300)">
-          <ellipse
-            cx="300"
-            cy="300"
-            rx="378"
-            ry="108"
-            stroke="#707b89"
-            stroke-opacity=".36"
-            stroke-width="1.3"></ellipse>
-          <circle cx="650" cy="259" r="6.6" fill="#ef3828"></circle>
-          <circle cx="-50" cy="341" r="4.3" fill="#a4afbb"></circle>
-        </g>
-      </svg>
-      <img
-        class="craft-cover"
-        src={base + 'craft.webp?v=2'}
-        width="1000"
-        height="1000"
-        alt=""
-        fetchpriority="high"
-      />
-      <img
-        class="craft-optic"
-        src={base + 'cubesat.webp?v=2'}
-        width="1400"
-        height="1400"
-        alt=""
-        fetchpriority="low"
-      />
-      <img class="craft-assembly" src={base + 'assembly.webp?v=2'} width="1000" height="1000" alt="" />
-      <canvas class="spacecraft"></canvas>
     </div>
     <div class="wrap hero-inner">
       <div class="intro">
-        <p class="location">
-          <span class="signal"></span>Chennai, India <span class="separator"></span><time id="local-time"
-          ></time>
-          {
-            availability.open && (
-              <a class="open-pill" href="#connect">
-                {availability.label}
-              </a>
-            )
-          }
-        </p>
-        <a class="press-badge" href="#press">
-          <img src={base + 'photos/press-face.webp'} width="160" height="160" alt="" />
-          <span><strong>Featured in {press.paper}</strong>{press.badge}</span>
-        </a>
-        <h1 id="intro" aria-label="Rupesh Kumar V S">Rupesh Kumar<span class="period">.</span></h1>
-        <p class="lead">I build AI agents and real-time systems.</p>
-        <p class="intro-detail">India’s sole representative at the BYOS-1 CubeSat program.</p>
-        <div class="hero-actions">
-          <button class="button primary" id="start-reel" aria-haspopup="dialog">
-            <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
-          </button>
-          <a class="resume-link" href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener">
-            <i data-lucide="file-text"></i>Résumé
+        <div>
+          <p class="lead">I flew to Paris alone to help build a satellite.</p>
+          <p class="intro-detail">Now I build AI agents and real-time systems.</p>
+          <div class="hero-actions">
+            <button class="button primary" id="start-reel" aria-haspopup="dialog">
+              <i data-lucide="play"></i>Play showreel <span class="duration">0:36</span>
+            </button>
+            <a class="resume-link" href="./rupesh-kumar-resume.pdf?v=2" target="_blank" rel="noopener">
+              <i data-lucide="file-text"></i>Résumé
+            </a>
+          </div>
+        </div>
+        <div class="intro-side">
+          <p class="location">
+            <span class="signal"></span>Chennai, India <span class="separator"></span><time id="local-time"></time>
+            {
+              availability.open && (
+                <a class="open-pill" href="#connect">
+                  {availability.label}
+                </a>
+              )
+            }
+          </p>
+          <a class="press-badge" href="#press">
+            <img src={base + 'photos/press-face.webp'} width="160" height="160" alt="" />
+            <span><strong>Featured in {press.paper}</strong>{press.badge}</span>
           </a>
         </div>
       </div>
       <div class="mission-copy" inert>
-        <p class="micro"><span class="signal"></span>BYOS-1 &nbsp;/&nbsp; Paris, France</p>
-        <h2>Six systems<span>.</span><br />Five days<span>.</span></h2>
+        <h2>Six systems.<br />Five days.</h2>
         <p>
-          As India’s only representative, I coordinated six subsystems to help our team build a working
-          CubeSat prototype in five days.
+          42 engineers from 12 countries met in Paris. I was the only one from India. We left with a working
+          CubeSat prototype.
         </p>
         <a class="text-button" href="#experience">My role in Paris <i data-lucide="arrow-down-right"></i></a>
       </div>
@@ -105,7 +96,7 @@ const base = import.meta.env.BASE_URL;
         >
         <div class="scene-switch" aria-label="Intro scenes" role="group">
           {
-            ['Introduction', 'CubeSat', 'Open source'].map((label, i) => (
+            ['Introduction', 'Paris', 'Open source'].map((label, i) => (
               <button type="button" title={label} aria-label={label} data-chapter={i}>
                 <span />
               </button>

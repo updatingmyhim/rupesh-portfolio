@@ -11,10 +11,8 @@ export function mountFlight() {
   const section = document.querySelector('.flight');
   const hero = section.querySelector('.hero');
   const intro = hero.querySelector('.intro');
-  const mountains = hero.querySelector('.landscape');
-  const craft = hero.querySelector('.craft');
-  const rings = hero.querySelector('.orbital-lines');
-  const canvas = craft.querySelector('canvas');
+  const wall = hero.querySelector('.wall');
+  const crew = hero.querySelector('.crew');
   const mission = hero.querySelector('.mission-copy');
   const gallery = hero.querySelector('.logo-flight');
   const message = gallery.querySelector('.logo-copy');
@@ -33,53 +31,7 @@ export function mountFlight() {
     visible = true,
     currentChapter,
     workLink;
-  let offset, distance, width, height, mobile, pixels;
-  let model,
-    loading = false,
-    covered = false;
-  // Let fragment navigation reach its destination before allocating WebGL.
-  let navigating = location.hash && !['#top', '#intro', '#globe'].includes(location.hash);
-  let x = 0,
-    y = 0,
-    toX = 0,
-    toY = 0;
-  let rotation = 0,
-    spread = 0;
-
-  // The cover and the fallback assembly are rendered from the same geometry.
-  // Keep them visible until WebGL has actually painted its first frame.
-  function requestModel() {
-    if (
-      loading ||
-      !active ||
-      !visible ||
-      covered ||
-      navigating ||
-      !window.WebGL2RenderingContext ||
-      navigator.connection?.saveData ||
-      (navigator.deviceMemory && navigator.deviceMemory < 3)
-    )
-      return;
-    loading = true;
-    if (!canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })) return;
-    import('./satellite.js')
-      .then(({ createSatellite }) => {
-        if (!visible || covered || !active || last >= 0.69) {
-          loading = false;
-          return;
-        }
-        model = createSatellite(canvas);
-        canvas.addEventListener('webglcontextlost', () => {
-          craft.classList.remove('ready');
-          model = null;
-        });
-        last = -1;
-        wake();
-      })
-      .catch(() => {
-        model = null;
-      });
-  }
+  let offset, distance, width, height, mobile;
 
   // Show the work behind a mark without moving the logo or the link target.
   let featured = null;
@@ -151,45 +103,33 @@ export function mountFlight() {
   }
 
   function paint(p) {
-    const gone = ease(0.029, 0.158, p);
-    const arrive = ease(0.158, 0.275, p);
-    const leave = ease(0.495, 0.62, p);
-    const ascent = ease(0, 0.39, p);
-    const dissolve = ease(0.536, 0.684, p);
+    const gone = ease(0.015, 0.11, p);
+    const part = ease(0.02, 0.25, p);
+    const arrive = ease(0.17, 0.28, p);
+    const leave = ease(0.47, 0.57, p);
+    const close = ease(0.5, 0.67, p);
     const chapter = p < 0.158 ? 0 : p < 0.615 ? 1 : 2;
     if (chapter !== currentChapter) {
       currentChapter = chapter;
-      intro.inert = chapter !== 0;
+      intro.inert = wall.inert = chapter !== 0;
       mission.inert = chapter !== 1;
       gallery.inert = chapter !== 2;
       progress.forEach((button, i) => button.setAttribute('aria-pressed', String(chapter === i)));
     }
-    hero.classList.toggle('in-orbit', p > 0.085);
+    // `in-orbit` marks the white scene, where the controls need dark ink.
+    hero.classList.toggle('in-orbit', p > 0.56);
     progress.forEach((button, i) => {
       button.style.setProperty('--fill', clamp((p - [0, 0.158, 0.615][i]) / [0.158, 0.457, 0.385][i]));
     });
     intro.style.opacity = 1 - gone;
-    intro.style.transform = 'translate3d(0,' + -76 * gone + 'px,0)';
+    // The three photos part like curtains and leave the crew behind them.
+    wall.style.setProperty('--part', part);
+    wall.style.visibility = part === 1 ? 'hidden' : '';
+    crew.style.setProperty('--near', 1 - ease(0.02, 0.5, p));
+    crew.style.setProperty('--close', close);
+    crew.style.visibility = p < 0.02 || close === 1 ? 'hidden' : '';
     mission.style.opacity = arrive * (1 - leave);
-    mission.style.transform = 'translate3d(0,' + ((1 - arrive) * (mobile ? 12 : 42) - leave * 45) + 'px,0)';
-    mountains.style.transform =
-      'translate3d(0,' + ease(0, 0.29, p) * 45 + '%,0) scale(' + (1 + ascent * 0.09) + ')';
-    mountains.style.opacity = 1 - ease(0.013, 0.239, p);
-    craft.style.setProperty('--rise', ascent);
-    craft.style.setProperty('--arc', 1 - ease(0.04, 0.195, p));
-    craft.style.setProperty('--converge', dissolve);
-    craft.style.opacity = 1 - dissolve;
-    rotation = ease(0.015, 0.483, p) + dissolve * 0.58;
-    const unfold = ease(0.207, 0.435, p);
-    spread = unfold * (1 - dissolve);
-    // Hold the chassis together for the close view of the lens.
-    const detail = ease(0.082, 0.205, p) * (1 - ease(0.212, 0.315, p));
-    craft.style.setProperty('--detail', detail);
-    craft.style.setProperty('--optic', ease(0.142, 0.169, p));
-    craft.style.setProperty('--assembly', ease(0.225, 0.425, unfold));
-    rings.style.opacity = ease(0.12, 0.35, p) * (1 - dissolve);
-    rings.style.transform =
-      'translate(-50%,-50%) rotate(' + (p * 153 - 108) + 'deg) scale(' + (1 - 0.5 * dissolve) + ')';
+    mission.style.transform = 'translate3d(0,' + ((1 - arrive) * 36 - leave * 36) + 'px,0)';
     if (p >= 0.535 || last >= 0.535 || last < 0) flyLogos(p);
     if (workLink !== (p > 0.82 || !active)) {
       workLink = p > 0.82 || !active;
@@ -202,19 +142,8 @@ export function mountFlight() {
     frame = 0;
     if (!visible) return;
     const p = active ? clamp((scrollY - offset) / distance) : 0;
-    const moving = Math.abs(x - toX) + Math.abs(y - toY) > 0.005;
-    if (moving) {
-      x = mix(x, toX, 0.155);
-      y = mix(y, toY, 0.155);
-    }
     if (last !== p) paint(p);
-    if (active && !covered && p < 0.69 && !loading) requestModel();
-    if (active && !covered && model && p < 0.69 && (p !== last || moving)) {
-      model(rotation, spread, x, y, pixels);
-      craft.classList.add('ready');
-    }
     last = p;
-    if (moving && active && p < 0.69) wake();
   }
   function wake() {
     if (!frame && visible) frame = requestAnimationFrame(tick);
@@ -222,16 +151,11 @@ export function mountFlight() {
   function resize() {
     active = !reduce.matches && !small.matches;
     section.classList.toggle('has-flight', active);
-    if (!active) craft.classList.remove('ready');
     mobile = innerWidth <= 760;
     offset = section.getBoundingClientRect().top + scrollY;
     distance = Math.max(1, section.offsetHeight - hero.offsetHeight);
     width = path.clientWidth;
     height = path.clientHeight;
-    pixels = Math.min(
-      mobile ? 740 : 1080,
-      Math.round(craft.offsetWidth * Math.min(2, devicePixelRatio) * 1.35),
-    );
     last = -1;
     wake();
   }
@@ -244,16 +168,6 @@ export function mountFlight() {
     e.preventDefault();
     go(last < 0.23 ? 1 : 2);
   });
-  addEventListener(
-    'pointermove',
-    (e) => {
-      if (!active || !visible || covered || !model || e.pointerType !== 'mouse' || last > 0.62) return;
-      toX = (e.clientX / innerWidth) * 2 - 1;
-      toY = (e.clientY / innerHeight) * 2 - 1;
-      wake();
-    },
-    { passive: true },
-  );
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', resize);
   reduce.addEventListener('change', resize);
@@ -262,23 +176,6 @@ export function mountFlight() {
     visible = entry.isIntersecting;
     if (visible) wake();
   }).observe(section);
-  function dialogChanged() {
-    covered = Boolean(document.querySelector('dialog[open]'));
-    if (!covered) {
-      last = -1;
-      wake();
-    }
-  }
-  const dialogs = new MutationObserver(dialogChanged);
-  document
-    .querySelectorAll('dialog')
-    .forEach((dialog) => dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
-  if (navigating) {
-    setTimeout(() => {
-      navigating = false;
-      wake();
-    }, 1600);
-  }
   visible = section.getBoundingClientRect().bottom > 0;
   resize();
   if (!visible) {

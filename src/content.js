@@ -117,26 +117,40 @@ export const experiences = [
   {
     organization: 'Académie Spatiale d’Île-de-France', role: 'Systems Engineer · CubeSat Integration',
     date: 'Jun 2026', place: 'Paris, France',
-    press: 'press', art: 'cubesat', artLabel: 'CubeSat',
-    text: 'I was the only Indian selected for BYOS-1, a team of 42 engineers from 12 countries. I coordinated integration across six satellite subsystems under ONERA, CNES and Airbus. In five days, we built a working CubeSat prototype.',
+    press: 'press', photo: 'nacelle',
+    logo: { src: 'companies/academie-spatiale.webp', width: 800, height: 303 },
+    text: 'I was the only Indian selected for BYOS-1, a team of 42 engineers from 12 countries. In five days, we built a working CubeSat prototype.',
+    points: [
+      'Coordinated the integration of six subsystems under ONERA, CNES and Airbus: payload, power, computing, telecom, attitude control and mechanical.',
+      'Kept interfaces and dependencies in step across the system, from architecture decisions to final verification.',
+    ],
   },
   {
     organization: 'Indian Bank', role: 'IT Systems Intern · Banking Systems & Automation',
     date: 'May 2026', place: 'Chennai, India',
-    art: 'bank', artLabel: 'bank',
-    text: 'Worked on the Banking Alert System and traced how transaction events trigger customer and staff notifications across delivery channels.',
+    plate: 'bank', logo: { src: 'companies/indian-bank.webp', width: 474, height: 90 },
+    text: 'Worked on the Banking Alert System, which tells customers and staff about account and transaction events.',
+    points: [
+      'Traced how alerts are triggered from transaction data and delivered across channels.',
+      'Learned how banking operations and transactions flow end to end, and how IT supports branches and digital services.',
+    ],
   },
   {
     organization: 'BSAP, Inc. (L2M)', role: 'Associate Software Engineer Trainee',
     date: 'Jan–Mar 2026', place: 'Chennai, India',
-    art: 'database', artLabel: 'database',
-    text: 'Shipped authentication flows, database schemas, and query optimizations for government and enterprise applications using PostgreSQL and MySQL.',
+    plate: 'bsap',
+    text: 'Shipped backend features for government and enterprise applications on PostgreSQL and MySQL.',
+    points: [
+      'Built authentication flows, designed schemas and optimized queries.',
+      'Refactored backend logic for faster, more maintainable APIs, with a code review on every change.',
+    ],
   },
   {
     organization: 'Straive', role: 'Data Management Intern · Human Resources',
     date: 'Nov 2025', place: 'Chennai, India',
-    art: 'sheets', artLabel: 'stack of records',
-    text: 'Validated HR datasets and corrected inconsistent and duplicate records before reporting.',
+    plate: 'straive', logo: { src: 'companies/straive.webp', width: 750, height: 209 },
+    text: 'Collected, validated and organized HR datasets.',
+    points: ['Fixed inconsistent and duplicate records before they reached reporting.'],
   },
 ];
 

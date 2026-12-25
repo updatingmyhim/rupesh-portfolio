@@ -1,67 +1,28 @@
 ---
-import { games, team } from '../games.js';
-import BlockPerson from './BlockPerson.astro';
-import roblox from '../icons/roblox.svg?raw';
-import steam from '../icons/steam.svg?raw';
-import epic from '../icons/epicgames.svg?raw';
-import unreal from '../icons/unrealengine.svg?raw';
-const base = import.meta.env.BASE_URL;
-const next = [
-  ['Unreal Engine', unreal],
-  ['Steam', steam],
-  ['Epic Games', epic],
-];
+import { games } from '../games.js';
 ---
 
 <section class="section games" id="games" aria-labelledby="games-title">
   <div class="section-top">
     <h2 id="games-title">Games<span>.</span></h2>
-    <p class="made-on"><Fragment set:html={roblox} />Built and published on Roblox by a team of two.</p>
+    <p>We built and deployed these games on Roblox, as a team of two. Next up: Unreal Engine.</p>
   </div>
-  <ul class="game-list">
+  <ol class="game-titles">
     {
-      games.map((game) => {
-        const Tag = game.url ? 'a' : 'div';
-        return (
-          <li>
-            <Tag class="game" {...(game.url ? { href: game.url, target: '_blank', rel: 'noopener' } : {})}>
-              <img src={`${base}games/${game.image}.webp`} width="641" height="356" alt={game.alt} loading="lazy" />
-              <h3>{game.name}</h3>
-              <p>{game.text}</p>
-            </Tag>
-          </li>
-        );
-      })
+      games.map((game) => (
+        <li>
+          <h3>
+            {game.url ? (
+              <a href={game.url} target="_blank" rel="noopener">
+                {game.name}
+              </a>
+            ) : (
+              game.name
+            )}
+          </h3>
+          <p>{game.text}</p>
+        </li>
+      ))
     }
-  </ul>
-  <div class="game-studio">
-    <div class="block-team">
-      <BlockPerson name={team[0]} shirt="#e5432d" shade="#c23420" pants="#26314a" hair="#2a1a14" />
-      <BlockPerson name={team[1]} shirt="#1f6fe0" shade="#1758b6" pants="#1b1c20" hair="#141414" glasses />
-    </div>
-    <div class="game-next">
-      <h3>Next, bigger worlds</h3>
-      <p>We’re building with Unreal Engine now, with Steam and the Epic Games Store as the goal.</p>
-      <ul>
-        {
-          next.map(([name, icon]) => (
-            <li>
-              <Fragment set:html={icon} />
-              {name}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
+  </ol>
 </section>
-<script>
-  document.querySelectorAll('.block-person').forEach((person) => {
-    person.addEventListener('click', () => {
-      person.classList.remove('is-jumping');
-      person.getBoundingClientRect();
-      person.classList.add('is-jumping');
-    });
-    person.addEventListener('animationend', () => person.classList.remove('is-jumping'));
-  });
-</script>

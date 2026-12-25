@@ -1,9 +1,9 @@
 ---
 import { photo } from '../photos.js';
+import Clip from './Clip.astro';
 import Photo from './Photo.astro';
 // rows: lists of photo ids or clips { video, poster, width, height, label, caption }
 const { rows } = Astro.props;
-const base = import.meta.env.BASE_URL;
 const list = rows.map((row) => row.map((shot) => (typeof shot === 'string' ? photo(shot) : shot)));
 ---
 
@@ -16,18 +16,7 @@ const list = rows.map((row) => row.map((shot) => (typeof shot === 'string' ? pho
           {shots.map((shot) => (
             <figure style={`--ratio:${shot.width / shot.height}`}>
               {shot.video ? (
-                <button class="clip" type="button" aria-label={shot.label + '. Play or pause'}>
-                  <video
-                    src={base + shot.video}
-                    poster={base + shot.poster}
-                    width={shot.width}
-                    height={shot.height}
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  />
-                </button>
+                <Clip shot={shot} />
               ) : (
                 <Photo
                   id={shot.id}
@@ -42,21 +31,3 @@ const list = rows.map((row) => row.map((shot) => (typeof shot === 'string' ? pho
     })
   }
 </div>
-
-<script>
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const clip of document.querySelectorAll<HTMLButtonElement>('.clip')) {
-    const video = clip.querySelector('video')!;
-    let stopped = still.matches;
-    const play = () => video.play().catch(() => {});
-    clip.addEventListener('click', () => {
-      stopped = !video.paused;
-      if (stopped) video.pause();
-      else play();
-    });
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) video.pause();
-      else if (!stopped) play();
-    }).observe(clip);
-  }
-</script>

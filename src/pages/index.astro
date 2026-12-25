@@ -1,4 +1,5 @@
 ---
+import Me from '../components/Me.astro';
 import Gallery from '../components/Gallery.astro';
 import People from '../components/People.astro';
 import Games from '../components/Games.astro';
@@ -54,9 +55,9 @@ const person = {
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={site} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
-    <link rel="preload" as="image" type="image/avif" href={base + 'summit.avif'} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={`${base}hero/bridge-1100.avif 1100w, ${base}hero/bridge-2016.avif 2016w`} imagesizes="134svh" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href={base + 'fonts/dm-sans.woff2'} crossorigin />
-    <meta property="og:image" content="https://updatingmyhim.github.io/rupesh-portfolio/summit.webp" />
+    <meta property="og:image" content="https://updatingmyhim.github.io/rupesh-portfolio/hero/share.jpg" />
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
     <title>Rupesh Kumar V S — Software Engineer</title>
     <script>
@@ -65,7 +66,7 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to selected work</a>
-    <header class="header wrap" id="top">
+    <header class="header wrap on-photo" id="top">
       <a class="wordmark" href="#top" aria-label="Rupesh Kumar V S, home">RK<span>.</span></a>
       <nav aria-label="Primary" id="primary">
         <a href="#work">Work</a>
@@ -225,7 +226,13 @@ const person = {
           <Ratings />
           <Events />
           <People />
-          <Gallery />
+        </div>
+      </div>
+      <Gallery />
+      <div class="wrap portfolio">
+        <Rail continued />
+        <div class="portfolio-content">
+          <Me />
 
           <section class="about-section" id="about">
             <div class="section">
