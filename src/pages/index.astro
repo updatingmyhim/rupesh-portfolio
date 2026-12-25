@@ -331,7 +331,20 @@ const person = {
             ><a href={'./' + profile.resume} target="_blank" rel="noopener">Résumé</a>
           </div>
         </div>
-        <div class="terrain" aria-hidden="true" data-word="RUPESH KUMAR"><canvas></canvas></div>
+        <div class="terrain-note wrap">
+          <p>Touch any dot to open an equation. They get harder as you climb, and the rows spell their names in Morse code.</p>
+          <button class="text-button" type="button" id="next-equation">Next equation</button>
+        </div>
+        <div class="terrain" data-word="RUPESH KUMAR" data-equations={import.meta.env.BASE_URL + 'equations.json'}>
+          <canvas aria-hidden="true"></canvas>
+          <div class="equation" role="status" hidden>
+            <p class="equation-field"></p>
+            <h3></h3>
+            <div class="equation-math"></div>
+            <p class="equation-text"></p>
+            <p class="equation-morse" aria-hidden="true"></p>
+          </div>
+        </div>
       </footer>
     </main>
     <a class="to-top" href="#top" aria-label="Back to top"><i data-lucide="arrow-up"></i></a>

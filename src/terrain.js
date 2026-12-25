@@ -1,6 +1,11 @@
 import { calm } from './halftone.js';
+import { equations, morse } from './equations.js';
 
-// A ridge of dots under a red sun, with the name set in square pixels below.
+// Each row spells equation names in Morse: 1 is a dot, 2 a dash, 0 a gap.
+const signal = equations.map(([, name]) => [...morse(name)].map((c) => (c === '.' ? 1 : c === '-' ? 2 : 0)).concat(0, 0));
+
+// A slope of Morse code where every mark opens an equation, with the name
+// set in square pixels below.
 export function mountTerrain() {
   const host = document.querySelector('.terrain');
   const canvas = host.querySelector('canvas');
@@ -10,6 +15,70 @@ export function mountTerrain() {
   let visible = false;
   let pointer = null;
   let lift = 0;
+  const ROWS = 46;
+  const lines = Array.from({ length: ROWS }, (_, row) => {
+    const line = [];
+    for (let i = row * 5; line.length < 240; i++) line.push(...signal[i % signal.length]);
+    return line;
+  });
+  let marks = [];
+  let picked = null;
+  let box = null;
+  let loading;
+  const card = host.querySelector('.equation');
+  const load = () =>
+    (loading ??= Promise.all([
+      fetch(host.dataset.equations).then((response) => response.json()),
+      import('katex/dist/katex.min.css'),
+    ]).then(([list]) => list));
+
+  // The front rows draw on the first equations and the far rows on the last.
+  // Neighbouring dots always land on different ones.
+  function equationAt(row, i) {
+    const span = 18;
+    const first = Math.round((1 - row / (ROWS - 1)) * (equations.length - span));
+    return first + ((i * 7 + row * 5) % span);
+  }
+  async function show(index, x, y) {
+    box = index;
+    const list = await load().catch(() => (loading = null));
+    if (!list || box !== index) return;
+    const item = list[index];
+    card.querySelector('.equation-field').textContent = item.field;
+    card.querySelector('h3').textContent = item.name;
+    card.querySelector('.equation-text').textContent = item.text;
+    card.querySelector('.equation-morse').textContent = item.morse.replaceAll('.', '·').replaceAll('-', '–');
+    const math = card.querySelector('.equation-math');
+    math.innerHTML = item.html;
+    math.style.cssText = '';
+    card.hidden = false;
+    // Long equations shrink to fit.
+    const wide = math.scrollWidth;
+    if (wide > math.clientWidth) math.style.fontSize = Math.floor((math.clientWidth / wide) * 96) + '%';
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    const left = Math.max(12, Math.min(width - w - 12, x - w / 2));
+    const above = y - h - 24;
+    card.style.transform = `translate(${left}px, ${above > -160 ? above : y + 24}px)`;
+  }
+  function hide() {
+    box = picked = null;
+    card.hidden = true;
+    if (calm.matches && cells) paint(performance.now());
+  }
+  function pick(x, y, reach) {
+    let best = null;
+    let near = reach;
+    for (const mark of marks) {
+      const far = Math.hypot(mark[0] - x, mark[1] - y);
+      if (far < near) [near, best] = [far, mark];
+    }
+    if (!best) return hide();
+    if (picked && picked[0] === best[2] && picked[1] === best[3]) return;
+    picked = [best[2], best[3]];
+    show(equationAt(best[2], best[3]), best[0], best[1]);
+    if (calm.matches) paint(performance.now());
+  }
 
   function letters() {
     const columns = width < 600 ? 96 : 150;
@@ -57,19 +126,13 @@ export function mountTerrain() {
     const t = now / 1000;
     ctx.clearRect(0, 0, width, height);
     const top = ground * 0.94;
-    const r = Math.min(74, width * 0.075);
-    const sx = width * 0.7;
-    const sy = top * 0.3;
-    ctx.fillStyle = '#ef3828';
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, 7);
-    ctx.fill();
+    marks = [];
 
     lift += ((pointer ? 1 : 0) - lift) * 0.08;
-    const rows = 46;
+    const rows = ROWS;
     const columns = Math.round(Math.min(210, width / 6.2));
     // Back rows first. Each row clears the space under it, so near ridges
-    // cover far ones and the sun sets behind the range.
+    // cover far ones.
     for (let row = 0; row < rows; row++) {
       const depth = row / (rows - 1);
       const base = top * (0.62 + 0.35 * depth ** 1.45);
@@ -101,12 +164,41 @@ export function mountTerrain() {
       ctx.fillStyle = `rgba(19,19,18,${0.38 + depth * 0.5})`;
       const size = 0.75 + depth * 0.95;
       ctx.beginPath();
-      for (const [x, y] of points)
-        if (x > -4 && x < width + 4) {
-          ctx.moveTo(x + size, y);
-          ctx.arc(x, y, size, 0, 7);
+      const code = lines[row];
+      for (let i = 0; i <= columns; i++) {
+        const [x, y] = points[i];
+        if (x < -4 || x > width + 4) continue;
+        const kind = code[i % code.length];
+        marks.push([x, y, row, i]);
+        const dot = kind ? size : size * 0.55;
+        ctx.moveTo(x + dot, y);
+        ctx.arc(x, y, dot, 0, 7);
+        if (kind === 2 && i < columns) {
+          // A dash leans along the slope towards the next point.
+          const [nx, ny] = points[i + 1];
+          const w = dot * 0.8;
+          const ex = x + (nx - x) * 0.72;
+          const ey = y + (ny - y) * 0.72;
+          ctx.moveTo(x, y - w);
+          ctx.lineTo(ex, ey - w);
+          ctx.lineTo(ex, ey + w);
+          ctx.lineTo(x, y + w);
         }
+      }
       ctx.fill();
+    }
+    if (picked) {
+      const at = marks.find((m) => m[2] === picked[0] && m[3] === picked[1]);
+      if (at) {
+        ctx.fillStyle = '#ef3828';
+        ctx.beginPath();
+        ctx.arc(at[0], at[1], 5, 0, 7);
+        ctx.fill();
+        ctx.strokeStyle = '#ef382866';
+        ctx.beginPath();
+        ctx.arc(at[0], at[1], 11, 0, 7);
+        ctx.stroke();
+      }
     }
 
     const gap = Math.max(0.5, unit * 0.1);
@@ -127,13 +219,42 @@ export function mountTerrain() {
   function wake() {
     if (visible && cells && !frame && !calm.matches) frame = requestAnimationFrame(tick);
   }
+  const spot = (event) => {
+    const area = canvas.getBoundingClientRect();
+    return [event.clientX - area.left, event.clientY - area.top];
+  };
   host.addEventListener('pointermove', (event) => {
-    const box = canvas.getBoundingClientRect();
-    pointer = [event.clientX - box.left, event.clientY - box.top];
+    if (event.pointerType !== 'mouse') return;
+    pointer = spot(event);
+    pick(...pointer, 16);
   });
-  host.addEventListener('pointerleave', () => (pointer = null));
+  host.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointer = null;
+    hide();
+  });
+  // A tap opens the closest dot. A tap away from the slope closes it.
+  host.addEventListener('click', (event) => pick(...spot(event), 30));
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.terrain, #next-equation')) hide();
+  });
+  document.addEventListener('keydown', (event) => event.key === 'Escape' && hide());
+  // The button walks through all of them in order, for keyboards.
+  let turn = -1;
+  document.querySelector('#next-equation').addEventListener('click', () => {
+    turn = (turn + 1) % equations.length;
+    const climb = 1 - turn / (equations.length - 1);
+    const row = Math.round(climb * (ROWS - 1));
+    const inside = marks.filter((m) => m[2] === row && m[0] > width * 0.2 && m[0] < width * 0.8);
+    const mark = inside[(turn * 13) % inside.length];
+    if (!mark) return;
+    picked = [mark[2], mark[3]];
+    show(turn, mark[0], mark[1]);
+    if (calm.matches) paint(performance.now());
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible) load().catch(() => (loading = null));
     wake();
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
