@@ -1,21 +1,19 @@
 ---
-import { paris, photo } from '../photos.js';
+import { photo } from '../photos.js';
 import Photo from './Photo.astro';
+// rows: lists of photo ids or clips { video, poster, width, height, label, caption }
+const { rows } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const rows = paris.map((row) => ({
-  title: row.title,
-  shots: row.photos.map((shot) => (typeof shot === 'string' ? photo(shot) : shot)),
-}));
+const list = rows.map((row) => row.map((shot) => (typeof shot === 'string' ? photo(shot) : shot)));
 ---
 
 <div class="shots">
-  <h3>Five days in Paris</h3>
   {
-    rows.map((row) => {
-      const total = row.shots.reduce((sum, shot) => sum + shot.width / shot.height, 0);
+    list.map((shots) => {
+      const total = shots.reduce((sum, shot) => sum + shot.width / shot.height, 0);
       return (
-        <div class="shot-row" role="group" aria-label={row.title}>
-          {row.shots.map((shot) => (
+        <div class="shot-row">
+          {shots.map((shot) => (
             <figure style={`--ratio:${shot.width / shot.height}`}>
               {shot.video ? (
                 <button class="clip" type="button" aria-label={shot.label + '. Play or pause'}>

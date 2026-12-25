@@ -47,7 +47,7 @@ Most changes need one file. A field marked optional can be left out and nothing 
 | Slack, Discord, Twitter, Facebook and Roblox links | `socials` in `src/profile.js` |
 | Daily streaks | `src/ratings.js` |
 | The newspaper feature | `src/press.js` |
-| The Paris gallery in Experience | `paris` in `src/photos.js`. List photo ids by row. |
+| Where photos appear (Experience, People, Gallery) | `placement` in `src/photos.js`. Move an id between lists. |
 | Photos in the album, journey and conferences | `src/photos.js`, after running the command below. |
 | Project folders, screenshots and experience | `src/content.js` |
 

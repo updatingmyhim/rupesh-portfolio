@@ -14,6 +14,7 @@ export const stops = [
     title: 'Engineering program',
     text: 'Visits to BMW, Airbus, VW Autostadt, Porsche and the Technical University of Munich.',
     marks: ['tum', 'airbus'],
+    photo: 'munich',
   },
   {
     id: 'france-2025',
